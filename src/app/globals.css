@@ -1,13 +1,136 @@
 @import "tailwindcss";
 
 /*
- * Дизайн-токени (кольори, типографіка, відступи) додаємо тут у @theme
- * на наступному кроці. Стартових змінних create-next-app і темної теми
- * навмисно немає.
+ * Дизайн-токени портфоліо Яни Панченко — єдине джерело значень.
+ * Значення взято зі старого проєкту (css/styles.css, макет Figma 1920 px).
+ * Токени з @theme стають утилітами Tailwind: bg-canvas, text-ink, rounded-control...
+ * Стандартні палітра, радіуси й розміри тексту Tailwind скинуто (initial):
+ * працюють лише класи, описані тут.
  */
 @theme {
+  /* Кольори */
+  --color-*: initial;
+  --color-canvas: #d9c9ec;      /* тло сторінки */
+  --color-surface: #ffffff;     /* картки й поля */
+  --color-line: #836f9a;        /* декоративні лінії й рамки карток (колір сітки з Figma) */
+  --color-accent: #c6a2de;      /* акцентний лавандовий */
+  --color-ink: #140022;         /* заголовки, кнопки, основний текст */
+  --color-ink-muted: #5b4a6b;   /* другорядний текст, межа поля й кнопки без заливки (контраст >= 3:1 на canvas) */
+  --color-danger: #b3261e;      /* помилка */
+  --color-grad-from: #ab8cc4;   /* градієнт ключових слів заголовка */
+  --color-grad-mid: #6a4590;
+  --color-grad-to: #2e0f4a;
+  --color-disabled: #a6a3a8;    /* кнопка недоступна: заливка */
+  --color-disabled-ink: #7e7a82; /* кнопка недоступна: текст */
+
+  /* Радіуси */
+  --radius-*: initial;
+  --radius-control: 16px;       /* кнопки, поля */
+  --radius-card: 24px;          /* картки */
+
+  /* Розміри тексту: розмір + висота рядка + жирність + трекінг */
+  --text-*: initial;
+  --text-caption: 16px;
+  --text-caption--line-height: 24px;
+  --text-caption--font-weight: 500;
+  --text-caption--letter-spacing: 0;
+  --text-body: 20px;
+  --text-body--line-height: 24px;
+  --text-body--font-weight: 500;
+  --text-body--letter-spacing: 0;
+  --text-lead: 24px;
+  --text-lead--line-height: 28px;
+  --text-lead--font-weight: 500;
+  --text-lead--letter-spacing: 0;
+  --text-heading: 48px;
+  --text-heading--line-height: 56px;
+  --text-heading--font-weight: 700;
+  --text-heading--letter-spacing: 0;
+  --text-display: 128px;
+  --text-display--line-height: 128px;
+  --text-display--font-weight: 800;
+  --text-display--letter-spacing: 0;
+
+  /* Пропорції картинок */
+  --aspect-cover: 540 / 300;    /* обкладинка картки роботи */
+
+  /* Розміри макета 1920 px (перший екран). Беруться зі старого сайту. */
+  --spacing-page: 100px;          /* поля сторінки */
+  --spacing-menu: 64px;           /* проміжок між пунктами меню */
+  --spacing-block: 60px;          /* меню -> мова -> кнопка «Замовити» */
+  --spacing-header-top: 30px;     /* відступ шапки зверху */
+  --spacing-logo: 68px;           /* зірка логотипа */
+  --spacing-icon: 48px;           /* область іконки соцмережі */
+  --spacing-btn-height: 76px;     /* висота кнопки lg */
+  --spacing-chip-height: 70px;
+  --spacing-chip-gap: 28px;
+  --spacing-chips-width: 293px;
+  --spacing-hero-height: 1077px;  /* висота першого екрана до блоку кейсів */
+  --spacing-hero-top: 258px;      /* верх заголовка й чипсів */
+  --spacing-hero-gap: 148px;      /* підзаголовок -> кнопки */
+  --spacing-lead-width: 704px;
+  --spacing-tag-width: 112px;
+  --spacing-tag-x: 748px;         /* підпис «Аналіз. Стратегія. Дизайн.» від початку заголовка */
+  --spacing-tag-y: 57px;
+  --spacing-arrow: 60px;
+  --spacing-arrow-x: 872px;
+  --spacing-arrow-y: 64px;
+  --spacing-photo-width: 716px;
+  --spacing-photo-height: 821px;
+  --spacing-photo-top: 262px;
+  --spacing-photo-right: 256px;
+  --spacing-social-top: 943px;
+  --spacing-section: 40px;        /* верх і низ блоку кейсів */
+  --spacing-card-pad: 20px;       /* бічні відступи кейсів, відступ картинка -> заголовок */
+  --spacing-gutter: 30px;         /* проміжок між колонками сітки */
+  --spacing-card-title: 56px;     /* висота заголовка картки: два рядки */
+  --container-page: 1920px;
+
+  /* Тіні */
+  --shadow-cta: 0 6px 14px rgb(80 40 120 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  --shadow-glass: inset 2px 2px 4px rgb(255 255 255 / 0.5), inset -2px -2px 4px rgb(255 255 255 / 0.15);
+  --shadow-cases: 0 10px 40px rgb(90 60 140 / 0.1);
+}
+
+/* Шрифт: змінна --font-montserrat задає next/font (src/app/fonts.ts) */
+@theme inline {
+  --font-sans: var(--font-montserrat), "Segoe UI", system-ui, -apple-system,
+    Roboto, Arial, sans-serif;
+}
+
+/* Сітка десктопу (Figma): 12 колонок, поля 100, проміжок 30, макет 1920 px */
+:root {
+  --grid-margin: 100px;
+  --grid-gutter: 30px;
+  --grid-columns: 12;
 }
 
 body {
   margin: 0;
+}
+
+/*
+ * Макет 1920 px на екранах від xl масштабується як одне ціле, як на старому сайті:
+ * стіна завширшки 1920, zoom = ширина вікна / 1920 (не більше 1).
+ * Нижче xl сторінка перебудовується в потік без масштабу.
+ */
+@utility stage {
+  width: 1920px;
+  zoom: calc(min(100vw, 1920px) / 1920px);
+}
+
+/* Рамка 1 px, що зникає вправо (ink до 50%, далі прозора). Елемент має бути relative. */
+@utility edge-fade {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--color-ink) 0%, var(--color-ink) 50%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
 }

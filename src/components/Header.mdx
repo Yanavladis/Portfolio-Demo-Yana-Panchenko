@@ -1,0 +1,46 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as HeaderStories from "./Header.stories";
+
+<Meta of={HeaderStories} />
+
+# Header
+
+Шапка сайту: логотип із зіркою, меню, перемикач мови UA/EN і кнопка «Замовити».
+
+<Canvas of={HeaderStories.Playground} />
+
+## Параметри
+
+<Controls of={HeaderStories.Playground} />
+
+`logoName` і `logoRole`: текст логотипа. `links`: пункти меню (`label`, `href`, `marked` для пункту з крапкою). `lang` і `onLangChange`: активна мова й обробник вибору. `orderLabel` і `orderHref`: кнопка «Замовити».
+
+## Варіанти і стани
+
+- від екрана xl: один ряд із лінією знизу;
+- вужче: логотип, мова й кнопка в рядку, меню ховається за кнопкою-бургером (подивіться через Viewport у тулбарі Storybook);
+- пункти меню й мова: hover змінює колір на `ink-muted`; кнопка «Замовити» — компонент `Button`.
+
+## Токени
+
+`text-lead`, `text-body`, `text-caption`, `text-ink`, `bg-accent` (зірка й крапка), `bg-surface/60` (відкрите меню), `rounded-control`, `gap-menu`, `ml-block`, `px-page`, `pt-header-top`, `size-logo`, `h-btn-height`.
+
+## Коли використовувати
+
+Одна шапка на сторінку, зверху.
+
+## Як брати в код
+
+```tsx
+import { Header } from "@/components/Header";
+
+<Header
+  logoName="Яна Панченко"
+  logoRole="UX/UI дизайнер"
+  links={[{ label: "Роботи", href: "#cases", marked: true }]}
+  lang="uk"
+  onLangChange={setLang}
+  orderLabel="Замовити"
+  orderHref="#contact"
+/>
+```

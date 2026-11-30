@@ -1,0 +1,39 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as HomeStories from "./HomePage.stories";
+
+<Meta of={HomeStories} />
+
+# FirstScreen (HomePage)
+
+Перший екран сайту: шапка, заголовок «Дизайн, що працює на вас», фото, чипси, соцмережі, перемикач кнопок і блок «Кейси». Збирається з компонентів `Header`, `Chip`, `SocialLinks`, `CtaSwitch` і `CaseCard`. Тексти беруться зі словника `src/i18n/dictionary.ts` (українська й англійська).
+
+<Canvas of={HomeStories.Playground} />
+
+## Параметри
+
+<Controls of={HomeStories.Playground} />
+
+`lang`: мова сторінки, `uk` або `en`. За замовчуванням `uk`. Мову також перемикає відвідувач у шапці; вибір запам'ятовується в браузері.
+
+## Варіанти і стани
+
+- від екрана xl макет завширшки 1920 масштабується разом із вікном, як на старому сайті (потрібен сучасний браузер: Chrome і Edge 140+);
+- вужче: сторінка перебудовується в потік, меню ховається за бургер (Viewport у тулбарі Storybook).
+
+## Токени
+
+Усі кольори, текст і радіуси з `@theme`. Розміри макета 1920 (поля, фото, відступи) задані токенами `--spacing-*` у `@theme`, наприклад `px-page`, `w-photo-width`, `top-hero-top`.
+
+## Коли використовувати
+
+Це зміст сторінки `/`, а не елемент для повторного використання.
+
+## Як брати в код
+
+```tsx
+import { HomePage } from "@/components/HomePage";
+
+export default function Home() {
+  return <HomePage />;
+}
+```

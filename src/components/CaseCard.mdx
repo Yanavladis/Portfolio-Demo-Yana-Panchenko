@@ -1,0 +1,39 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as CardStories from "./CaseCard.stories";
+
+<Meta of={CardStories} />
+
+# CaseCard
+
+Картка кейсу: обкладинка, назва й короткий опис. Уся картка є посиланням на сторінку кейсу.
+
+<Canvas of={CardStories.Playground} />
+
+## Параметри
+
+<Controls of={CardStories.Playground} />
+
+`image`: імпортована картинка з `src/assets` (не шлях із `public`). `alt`, `title`, `text`, `href`: підпис для скрінрідерів, назва, опис і адреса.
+
+## Варіанти і стани
+
+- hover: картка трохи піднімається;
+- focus: контур `ink` при навігації клавішею Tab.
+
+## Токени
+
+`aspect-cover` (пропорції обкладинки), `rounded-control`, `text-lead` із жирністю bold (назва), `text-body` (опис), `text-ink`, `min-h-card-title` (місце під два рядки назви: тексти всіх карток починаються на одному рівні).
+
+## Коли використовувати
+
+- У сітці кейсів: три в ряд на широкому екрані, два на середньому, один на вузькому.
+- Не використовуйте для послуг чи відгуків.
+
+## Як брати в код
+
+```tsx
+import { CaseCard } from "@/components/CaseCard";
+import cover from "@/assets/case-lookatme.jpg";
+
+<CaseCard href="#" image={cover} alt="Look At Me" title="Назва" text="Опис" />
+```

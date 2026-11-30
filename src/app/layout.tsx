@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { montserrat } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,8 +13,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="uk">
-      <body>{children}</body>
+    <html lang="uk" className={montserrat.variable}>
+      <body className="bg-canvas font-sans text-ink antialiased">{children}</body>
     </html>
   );
 }

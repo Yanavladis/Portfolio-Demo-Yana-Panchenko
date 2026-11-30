@@ -1,0 +1,38 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as SocialStories from "./SocialLinks.stories";
+
+<Meta of={SocialStories} />
+
+# SocialLinks
+
+Ряд іконок соцмереж (LinkedIn, Instagram, Behance) з лінією знизу, що зникає вправо.
+
+<Canvas of={SocialStories.Playground} />
+
+## Параметри
+
+<Controls of={SocialStories.Playground} />
+
+`links`: список мереж. Кожен елемент: `network` (`linkedin`, `instagram` або `behance`) і `href`. За замовчуванням показано всі три з адресою `#`: підставте справжні адреси профілів.
+
+## Варіанти і стани
+
+- hover: іконка стає напівпрозорою;
+- focus: контур `ink` при навігації клавішею Tab.
+
+## Токени
+
+`text-ink`, `size-icon`, відступи 8 і 12 (числа 2 і 3), утиліти `from-ink`, `via-ink` для лінії.
+
+## Коли використовувати
+
+- Один раз на екран, поруч із фото чи в підвалі сторінки.
+- Не додавайте мережі, яких немає в `network`: спочатку скажіть, яку іконку додати.
+
+## Як брати в код
+
+```tsx
+import { SocialLinks } from "@/components/SocialLinks";
+
+<SocialLinks links={[{ network: "behance", href: "https://www.behance.net/..." }]} />
+```

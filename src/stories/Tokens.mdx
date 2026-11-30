@@ -1,0 +1,68 @@
+import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Tokens" />
+
+# Токени
+
+Єдине джерело значень: блок `@theme` у `src/app/globals.css`. Ця сторінка показує їх наживо, значення в ній не повторюються.
+
+## Кольори
+
+<ColorPalette>
+  <ColorItem title="canvas" subtitle="bg-canvas: тло сторінки" colors={["var(--color-canvas)"]} />
+  <ColorItem title="surface" subtitle="bg-surface: картки й поля" colors={["var(--color-surface)"]} />
+  <ColorItem title="line" subtitle="border-line: декоративні лінії й рамки карток" colors={["var(--color-line)"]} />
+  <ColorItem title="accent" subtitle="bg-accent: акцент" colors={["var(--color-accent)"]} />
+  <ColorItem title="ink" subtitle="text-ink: заголовки, кнопки, основний текст" colors={["var(--color-ink)"]} />
+  <ColorItem title="ink-muted" subtitle="text-ink-muted: другорядний текст, межа поля" colors={["var(--color-ink-muted)"]} />
+  <ColorItem title="danger" subtitle="text-danger: помилка" colors={["var(--color-danger)"]} />
+  <ColorItem title="grad-from, grad-mid, grad-to" subtitle="градієнт ключових слів заголовка" colors={["var(--color-grad-from)", "var(--color-grad-mid)", "var(--color-grad-to)"]} />
+  <ColorItem title="disabled, disabled-ink" subtitle="недоступна кнопка: заливка і текст" colors={["var(--color-disabled)", "var(--color-disabled-ink)"]} />
+</ColorPalette>
+
+## Шрифти
+
+Montserrat, підключений через `next/font` (латиниця й кирилиця).
+
+<Typeset
+  fontFamily="var(--font-montserrat), sans-serif"
+  fontSizes={[
+    "var(--text-caption)",
+    "var(--text-body)",
+    "var(--text-lead)",
+    "var(--text-heading)",
+  ]}
+  fontWeight={500}
+  sampleText="Дизайн, що працює на вас"
+/>
+
+Розміри тексту: `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display`. Висота рядка, жирність і трекінг задані парами в `@theme`.
+
+<div className="font-sans text-display uppercase">Дизайн</div>
+
+## Радіуси
+
+<div className="flex gap-6">
+  <div className="flex size-8 items-center justify-center rounded-control bg-accent" />
+  <div className="flex size-8 items-center justify-center rounded-card bg-accent" />
+</div>
+
+`rounded-control` (кнопки, поля) і `rounded-card` (картки).
+
+## Пропорції картинок
+
+<div className="aspect-cover w-64 rounded-card bg-accent" />
+
+`aspect-cover`: обкладинка картки роботи.
+
+## Відступи
+
+Дозволено лише 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`).
+
+<div className="flex items-end gap-4">
+  <div className="size-2 bg-ink" />
+  <div className="size-3 bg-ink" />
+  <div className="size-4 bg-ink" />
+  <div className="size-6 bg-ink" />
+  <div className="size-8 bg-ink" />
+</div>

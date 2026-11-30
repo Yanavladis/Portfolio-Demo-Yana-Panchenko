@@ -1,0 +1,46 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as CtaStories from "./CtaSwitch.stories";
+
+<Meta of={CtaStories} />
+
+# CtaSwitch
+
+Перемикач двох кнопок на першому екрані: «Дивитись роботи» та «Обговорити проєкт». Активна кнопка темна й зі стрілкою, друга виглядає як текст. Натискання на другу робить її активною.
+
+<Canvas of={CtaStories.Playground} />
+
+## Параметри
+
+<Controls of={CtaStories.Playground} />
+
+Значення за замовчуванням: `initial="primary"`. Кожна кнопка має текст (`primaryLabel`, `secondaryLabel`) і адресу (`primaryHref`, `secondaryHref`).
+
+## Варіанти і стани
+
+- активна кнопка: заливка `ink`, текст `surface`, стрілка;
+- hover на активній: заливка `accent` і рамка `ink`; pressed: одразу темна;
+- неактивна: тільки текст, при наведенні трохи світлішає;
+- перехід між станами триває 600 мс;
+- focus: контур `ink` при навігації клавішею Tab.
+
+## Токени
+
+`bg-accent`, `bg-ink`, `text-surface`, `text-ink`, `rounded-card` (контейнер), `rounded-control` (кнопка), `text-lead`, `h-btn-height`, `shadow-cta`.
+
+## Коли використовувати
+
+- Лише на першому екрані, для двох головних дій.
+- Для окремої кнопки використовуйте `Button`.
+
+## Як брати в код
+
+```tsx
+import { CtaSwitch } from "@/components/CtaSwitch";
+
+<CtaSwitch
+  primaryLabel="Дивитись роботи"
+  primaryHref="#cases"
+  secondaryLabel="Обговорити проєкт"
+  secondaryHref="#contact"
+/>
+```

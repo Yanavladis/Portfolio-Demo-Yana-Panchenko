@@ -1,0 +1,39 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as ChipStories from "./Chip.stories";
+
+<Meta of={ChipStories} />
+
+# Chip
+
+Чип з крапкою: коротка характеристика на першому екрані («Київ.Україна», «Дистанційно»). Це не кнопка і не посилання.
+
+<Canvas of={ChipStories.Playground} />
+
+## Параметри
+
+<Controls of={ChipStories.Playground} />
+
+`children`: текст чипса. Чип займає всю ширину контейнера (`w-full`), тому ширину задає батько.
+
+## Варіанти і стани
+
+Один вигляд, станів немає: компонент не інтерактивний.
+
+## Токени
+
+`bg-surface/20` (напівпрозора заливка), `bg-accent` (крапка), `rounded-control`, `text-lead`, `shadow-glass`, `h-chip-height`, утиліта `edge-fade` (рамка, що зникає вправо).
+
+## Коли використовувати
+
+- Короткі факти про дизайнера поруч із заголовком: місто, формат співпраці, спосіб роботи.
+- Не використовуйте як кнопку, тег чи фільтр: для дій потрібен компонент `Button`.
+
+## Як брати в код
+
+```tsx
+import { Chip } from "@/components/Chip";
+
+<div className="w-chips-width">
+  <Chip>Дистанційно</Chip>
+</div>
+```
