@@ -53,3 +53,4 @@
 ## Посилання
 
 - План сайту: `docs/PLAN.md`
+- Storybook опубліковано разом із сайтом: `https://portfolio-demo-yana-panchenko.vercel.app/storybook/` (збірка в `public/storybook`, у git не потрапляє).
