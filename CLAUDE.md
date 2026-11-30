@@ -22,7 +22,7 @@
 
 - Кольори (7): `canvas`, `surface`, `line`, `accent`, `ink`, `ink-muted`, `danger`. Класи: `bg-canvas`, `text-ink`, `border-line` тощо. Градієнт заголовка: `from-accent to-ink`, недоступний стан: `ink` з прозорістю (`bg-ink/20`).
 - Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
-- Розміри тексту: `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display` (висота рядка, жирність і трекінг задані парами в `@theme`).
+- Розміри тексту: `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display`, а також `text-title` (заголовок першого екрана на планшеті), `text-label` (логотип і чипси на планшеті), `text-tag` (підпис біля заголовка на планшеті); усього 8 (висота рядка, жирність і трекінг задані парами в `@theme`).
 - Пропорції: `aspect-cover` (обкладинка картки).
 - Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`).
 - Розміри макета 1920 для першого екрана: токени `--spacing-*` (наприклад `px-page`, `w-photo-width`, `top-hero-top`) і `--container-page`.
