@@ -22,7 +22,7 @@ export const dictionary = {
     "chip.mode": "Фріланс/ Найм",
     "chip.remote": "Дистанційно",
     "cases.title": "Кейси",
-    "case1.title": "Лендінг мерчу - для Фокстрот.",
+    "case1.title": "Лендінг мерчу - для Фокстрот",
     "case1.text":
       "Проєкт гармонійно поєднує яскравий візуальний стиль та інтуїтивно зрозумілий інтерфейс.",
     "case2.title": "Редизайн сайту для перукарні - Look At Me",
@@ -53,7 +53,7 @@ export const dictionary = {
     "chip.mode": "Freelance / Hire",
     "chip.remote": "Remote",
     "cases.title": "Case studies",
-    "case1.title": "Merch landing page - for Foxtrot.",
+    "case1.title": "Merch landing page - for Foxtrot",
     "case1.text":
       "The project blends a vivid visual style with an intuitive, easy-to-understand interface.",
     "case2.title": "Barbershop website redesign - Look At Me",

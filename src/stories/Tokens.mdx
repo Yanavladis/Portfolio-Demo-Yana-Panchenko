@@ -66,3 +66,10 @@ Montserrat, підключений через `next/font` (латиниця й �
   <div className="size-6 bg-ink" />
   <div className="size-8 bg-ink" />
 </div>
+
+## Розміри макета
+
+Іменовані токени `--spacing-*` у `@theme`, їх беруть за іменами, а не числами.
+
+- Десктоп 1920 px: `page`, `hero-top`, `photo-width`, `chips-width` та інші.
+- Планшет 768 px (сітка Figma: 5 колонок, поля 40, проміжок 20): токени з `tablet` в імені, наприклад `tablet-margin`, `photo-tablet-width`, `hero-tablet-height`. Від 768 до 1279 px сторінка масштабується як одне ціле, як десктоп.

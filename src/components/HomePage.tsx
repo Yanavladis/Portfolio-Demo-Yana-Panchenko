@@ -9,6 +9,7 @@ import { SocialLinks } from "./SocialLinks";
 import { LanguageProvider, useLanguage } from "../i18n/LanguageProvider";
 import type { Lang } from "../i18n/dictionary";
 import heroBg from "../assets/hero-bg.webp";
+import heroBgTablet from "../assets/hero-bg-tablet.webp";
 import portrait from "../assets/portrait.webp";
 import caseFoxtrot from "../assets/case-foxtrot.jpg";
 import caseLookAtMe from "../assets/case-lookatme.jpg";
@@ -32,15 +33,29 @@ function HeroDecor() {
       <defs>
         <linearGradient id="hero-line" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" style={{ stopColor: "var(--color-surface)" }} />
-          <stop offset="1" style={{ stopColor: "var(--color-surface)", stopOpacity: 0 }} />
+          <stop
+            offset="1"
+            style={{ stopColor: "var(--color-surface)", stopOpacity: 0 }}
+          />
         </linearGradient>
         <linearGradient id="hero-star" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" style={{ stopColor: "var(--color-surface)" }} />
-          <stop offset="1" style={{ stopColor: "var(--color-surface)", stopOpacity: 0 }} />
+          <stop
+            offset="1"
+            style={{ stopColor: "var(--color-surface)", stopOpacity: 0 }}
+          />
         </linearGradient>
       </defs>
       {lines.map((x) => (
-        <rect key={x} x={x} y="0" width="1" height="1324" fill="url(#hero-line)" opacity="0.5" />
+        <rect
+          key={x}
+          x={x}
+          y="0"
+          width="1"
+          height="1324"
+          fill="url(#hero-line)"
+          opacity="0.5"
+        />
       ))}
       {stars.map(([x, y]) => (
         <path
@@ -57,45 +72,54 @@ function HeroDecor() {
   );
 }
 
-const gradText = "w-max bg-linear-to-r from-grad-from via-grad-mid to-grad-to bg-clip-text text-transparent";
+const gradText =
+  "w-max bg-linear-to-r from-grad-from via-grad-mid to-grad-to bg-clip-text text-transparent";
 
 function Hero() {
   const { t } = useLanguage();
   return (
-    <section className="relative flex flex-col px-4 pt-2 xl:block xl:h-hero-height xl:p-0">
+    <section className="relative flex flex-col px-4 pt-2 md:max-xl:h-hero-tablet-height md:max-xl:px-tablet-margin md:max-xl:pt-title-top-tablet xl:block xl:h-hero-height xl:p-0">
       <HeroDecor />
 
       <Image
         src={portrait}
         alt="Яна Панченко — UX/UI дизайнер"
         priority
-        className="z-1 mx-auto mt-6 h-auto w-full max-w-lg xl:absolute xl:right-photo-right xl:top-photo-top xl:m-0 xl:h-photo-height xl:w-photo-width xl:max-w-none"
+        className="z-1 mx-auto mt-6 h-auto w-full max-w-lg md:max-xl:absolute md:max-xl:right-photo-tablet-right md:max-xl:top-photo-tablet-top md:max-xl:m-0 md:max-xl:w-photo-tablet-width md:max-xl:max-w-none xl:absolute xl:right-photo-right xl:top-photo-top xl:m-0 xl:h-photo-height xl:w-photo-width xl:max-w-none"
       />
 
-      <div className="relative z-2 order-first xl:absolute xl:left-page xl:top-hero-top">
-        <h1 className="flex flex-col whitespace-nowrap text-heading font-extrabold uppercase xl:text-display">
-          <span>{t("hero.t1")}</span>
-          <span className={`${gradText} xl:mt-4`}>{t("hero.t2")}</span>
-          <span className={gradText}>{t("hero.t3")}</span>
-        </h1>
-        <p className="mt-3 text-body xl:absolute xl:left-tag-x xl:top-tag-y xl:mt-0 xl:w-tag-width">
-          {t("hero.tag")}
+      <div className="relative z-2 order-first md:max-xl:contents xl:absolute xl:left-page xl:top-hero-top">
+        <div className="relative md:max-xl:z-2">
+          <h1 className="flex flex-col whitespace-nowrap text-heading font-extrabold uppercase md:max-xl:text-title xl:text-display">
+            <span className="md:max-xl:w-max md:max-xl:bg-linear-to-r md:max-xl:from-grad-from md:max-xl:via-grad-mid md:max-xl:to-grad-to md:max-xl:bg-clip-text md:max-xl:text-transparent">
+              {t("hero.t1")}
+            </span>
+            <span className={`${gradText} md:max-xl:mt-4 xl:mt-4`}>
+              {t("hero.t2")}
+            </span>
+            <span className={gradText}>{t("hero.t3")}</span>
+          </h1>
+          <p className="mt-3 text-body md:max-xl:absolute md:max-xl:left-tag-tablet-x md:max-xl:top-tag-tablet-y md:max-xl:mt-0 md:max-xl:w-tag-width md:max-xl:text-tag xl:absolute xl:left-tag-x xl:top-tag-y xl:mt-0 xl:w-tag-width xl:text-body">
+            {t("hero.tag")}
+          </p>
+          <svg
+            viewBox="0 0 60 60"
+            aria-hidden="true"
+            className="absolute hidden size-arrow text-grad-from md:max-xl:left-arrow-tablet-x md:max-xl:top-arrow-tablet-y md:max-xl:block md:max-xl:size-arrow-tablet xl:left-arrow-x xl:top-arrow-y xl:block"
+          >
+            <path
+              d="M6 54 L54 6 M12 6 H54 V48"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="6"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+        <p className="mt-4 max-w-lg text-body md:max-xl:relative md:max-xl:z-2 md:max-xl:mt-4 md:max-xl:max-w-lead-tablet-width xl:w-lead-width xl:max-w-none xl:text-lead">
+          {t("hero.lead")}
         </p>
-        <svg
-          viewBox="0 0 60 60"
-          aria-hidden="true"
-          className="absolute hidden size-arrow text-grad-from xl:left-arrow-x xl:top-arrow-y xl:block"
-        >
-          <path
-            d="M6 54 L54 6 M12 6 H54 V48"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="6"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <p className="mt-4 max-w-lg text-body xl:w-lead-width xl:max-w-none xl:text-lead">{t("hero.lead")}</p>
-        <div className="mt-6 max-w-lg xl:mt-hero-gap xl:max-w-none">
+        <div className="mt-6 max-w-lg md:max-xl:relative md:max-xl:z-2 md:max-xl:-ml-4 md:max-xl:mt-auto md:max-xl:max-w-none xl:mt-hero-gap xl:max-w-none">
           <CtaSwitch
             primaryLabel={t("hero.works")}
             primaryHref="#cases"
@@ -105,15 +129,15 @@ function Hero() {
         </div>
       </div>
 
-      <ul className="relative z-2 mt-6 flex flex-col items-end gap-3 xl:absolute xl:right-page xl:top-hero-top xl:mt-0 xl:w-chips-width xl:items-stretch xl:gap-chip-gap">
+      <ul className="relative z-2 mt-6 flex flex-wrap gap-3 md:max-xl:absolute md:max-xl:left-tablet-margin md:max-xl:top-chips-tablet-top md:max-xl:-ml-1 md:max-xl:mt-0 md:max-xl:w-chips-tablet-width md:max-xl:flex-col md:max-xl:flex-nowrap md:max-xl:gap-card-pad xl:absolute xl:right-page xl:top-hero-top xl:mt-0 xl:w-chips-width xl:flex-col xl:flex-nowrap xl:gap-chip-gap">
         {(["chip.city", "chip.mode", "chip.remote"] as const).map((key) => (
-          <li key={key} className="w-full max-xl:max-w-xs">
+          <li key={key} className="xl:w-full">
             <Chip>{t(key)}</Chip>
           </li>
         ))}
       </ul>
 
-      <div className="relative z-2 mt-6 flex justify-end xl:absolute xl:right-page xl:top-social-top xl:mt-0">
+      <div className="relative z-2 mt-4 flex justify-start md:max-xl:absolute md:max-xl:right-tablet-margin md:max-xl:top-social-tablet-top md:max-xl:mt-0 xl:absolute xl:right-page xl:top-social-top xl:mt-0 xl:justify-end">
         <SocialLinks />
       </div>
     </section>
@@ -126,25 +150,25 @@ function Cases() {
     <section
       id="cases"
       aria-labelledby="cases-title"
-      className="edge-fade relative z-3 mx-4 mt-8 rounded-card bg-linear-to-b from-surface/30 to-canvas/70 p-4 shadow-cases backdrop-blur-md xl:mx-page xl:mt-0 xl:px-card-pad xl:py-section"
+      className="edge-fade relative z-3 mx-4 mt-8 rounded-card bg-linear-to-b from-surface/30 to-canvas/70 p-4 shadow-cases backdrop-blur-md md:max-xl:mx-tablet-margin md:max-xl:mt-cases-tablet-top md:max-xl:px-card-pad md:max-xl:py-section xl:mx-page xl:mt-0 xl:px-card-pad xl:py-section"
     >
       <h2 id="cases-title" className="mb-card-pad text-lead font-bold">
         {t("cases.title")}
       </h2>
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-gutter">
-        <CaseCard
-          href="#"
-          image={caseFoxtrot}
-          alt="Merch landing page — Foxtrot"
-          title={t("case1.title")}
-          text={t("case1.text")}
-        />
+      <div className="grid grid-cols-1 gap-6 md:max-xl:mx-auto md:max-xl:w-card-tablet md:max-xl:gap-gutter xl:grid-cols-3 xl:gap-gutter">
         <CaseCard
           href="#"
           image={caseLookAtMe}
           alt="Look At Me — редизайн сайту перукарні"
           title={t("case2.title")}
           text={t("case2.text")}
+        />
+        <CaseCard
+          href="#"
+          image={caseFoxtrot}
+          alt="Merch landing page — Foxtrot"
+          title={t("case1.title")}
+          text={t("case1.text")}
         />
         <CaseCard
           href="#"
@@ -163,8 +187,21 @@ function Page() {
   const onLangChange = (next: Lang) => setLang(next);
   return (
     <div className="overflow-x-hidden">
-      <div id="top" className="relative isolate mx-auto overflow-hidden bg-canvas pb-8 xl:stage xl:pb-0">
-        <Image src={heroBg} alt="" priority className="absolute inset-0 -z-10 size-full object-cover" />
+      <div
+        id="top"
+        className="relative isolate mx-auto overflow-hidden bg-canvas pb-8 md:max-xl:tablet-stage md:max-xl:pb-block xl:stage xl:pb-0"
+      >
+        <Image
+          src={heroBg}
+          alt=""
+          priority
+          className="absolute inset-0 -z-10 size-full object-cover md:max-xl:hidden"
+        />
+        <Image
+          src={heroBgTablet}
+          alt=""
+          className="absolute inset-x-0 top-0 -z-10 hidden h-bg-tablet-height w-full object-cover mask-b-from-70% md:max-xl:block"
+        />
         <div className="relative z-5 xl:absolute xl:inset-x-0 xl:top-0">
           <Header
             logoName={t("logo.name")}

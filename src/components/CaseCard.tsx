@@ -24,10 +24,16 @@ export function CaseCard({ image, alt, title, text, href }: CaseCardProps) {
       href={href}
       className="flex flex-col gap-card-pad text-ink transition-transform hover:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
     >
-      <Image src={image} alt={alt} className="aspect-cover w-full rounded-control object-cover" />
+      <Image
+        src={image}
+        alt={alt}
+        className="aspect-cover w-full rounded-control object-cover"
+      />
       <div className="flex flex-col gap-2">
-        <h3 className="min-h-card-title pr-8 text-lead font-bold">{title}</h3>
-        <p className="text-body">{text}</p>
+        <h3 className="min-h-card-title pr-8 text-lead font-bold md:max-xl:pr-menu">
+          {title}
+        </h3>
+        <p className="text-body md:max-xl:pr-2">{text}</p>
       </div>
     </a>
   );

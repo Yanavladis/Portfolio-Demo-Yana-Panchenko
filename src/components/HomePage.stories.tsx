@@ -5,7 +5,7 @@ import { HomePage } from "./HomePage";
 const meta = {
   title: "Sections/FirstScreen",
   component: HomePage,
-  parameters: { layout: "fullscreen" },
+  parameters: { layout: "fullscreen", docs: { story: { inline: false, iframeHeight: 900 } } },
   argTypes: { lang: { control: "select", options: ["uk", "en"] } },
   args: { lang: "uk" },
 } satisfies Meta<typeof HomePage>;

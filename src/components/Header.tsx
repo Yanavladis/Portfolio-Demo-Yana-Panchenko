@@ -4,6 +4,10 @@ import { useState } from "react";
 import { Button } from "./Button";
 import type { Lang } from "../i18n/dictionary";
 
+// Контур фокусу для клавіатури (Tab), як у Button.
+const focusRing =
+  "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink";
+
 export type NavLink = {
   label: string;
   href: string;
@@ -30,7 +34,12 @@ export type HeaderProps = {
 
 function Star() {
   return (
-    <svg viewBox="0 0 47 49" fill="none" aria-hidden="true" className="size-8 shrink-0 xl:size-logo">
+    <svg
+      viewBox="0 0 47 49"
+      fill="none"
+      aria-hidden="true"
+      className="size-8 shrink-0 md:max-xl:ml-2 xl:size-logo"
+    >
       <path
         className="fill-accent"
         d="M22.4083 3.02777C23.5572 -1.54431 30.2877 -0.711646 30.2877 4.00255V17.3735L41.6537 14.2219C46.1189 12.9838 48.7644 19.0599 44.8159 21.485L33.2418 28.5936L39.8551 36.9808C42.6642 40.5435 38.3108 45.2914 34.5185 42.801L25.5612 36.9191L12.9035 47.5094C9.64706 50.234 4.9487 46.6769 6.68756 42.8034L13.0665 28.5936L1.40907 18.5164C-1.91139 15.646 1.14575 10.2966 5.30431 11.7004L19.0622 16.3447L22.4083 3.02777Z"
@@ -55,11 +64,15 @@ export function Header({
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="px-4 py-4 xl:px-page xl:pb-0 xl:pt-header-top">
-      <div className="flex flex-wrap items-center gap-3 xl:h-btn-height xl:flex-nowrap xl:gap-0">
-        <a href="#top" aria-label={`${logoName} — ${logoRole}`} className="mr-auto flex items-center gap-3">
+    <header className="px-4 py-4 md:max-xl:px-tablet-margin md:max-xl:pb-0 md:max-xl:pt-header-top xl:px-page xl:pb-0 xl:pt-header-top">
+      <div className="flex flex-wrap items-center gap-3 md:max-xl:min-h-btn-tablet md:max-xl:gap-x-0 xl:h-btn-height xl:flex-nowrap xl:gap-0">
+        <a
+          href="#top"
+          aria-label={`${logoName} — ${logoRole}`}
+          className={`mr-auto flex items-center gap-3 ${focusRing}`}
+        >
           <Star />
-          <span className="text-caption uppercase xl:text-lead">
+          <span className="text-caption uppercase md:max-xl:text-label xl:text-lead">
             {logoName}
             <br />
             {logoRole}
@@ -76,20 +89,29 @@ export function Header({
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="flex items-center gap-3 p-3 text-body uppercase transition-colors hover:text-ink-muted xl:p-0 xl:text-lead"
+              className={`flex items-center gap-3 p-3 text-body uppercase transition-colors hover:text-ink-muted xl:p-0 xl:text-lead ${focusRing}`}
             >
-              {link.marked ? <span aria-hidden="true" className="size-3 shrink-0 rounded-full bg-accent" /> : null}
+              {link.marked ? (
+                <span
+                  aria-hidden="true"
+                  className="size-3 shrink-0 rounded-full bg-accent"
+                />
+              ) : null}
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div role="group" aria-label="Language" className="flex items-center gap-2 text-body uppercase xl:ml-block xl:text-lead">
+        <div
+          role="group"
+          aria-label="Language"
+          className="flex items-center gap-2 text-body uppercase md:max-xl:ml-card-pad xl:ml-block xl:text-lead"
+        >
           <button
             type="button"
             aria-pressed={lang === "en"}
             onClick={() => onLangChange?.("en")}
-            className="uppercase transition-colors hover:text-ink-muted"
+            className={`uppercase transition-colors hover:text-ink-muted ${focusRing}`}
           >
             EN
           </button>
@@ -98,13 +120,17 @@ export function Header({
             type="button"
             aria-pressed={lang === "uk"}
             onClick={() => onLangChange?.("uk")}
-            className="uppercase transition-colors hover:text-ink-muted"
+            className={`uppercase transition-colors hover:text-ink-muted ${focusRing}`}
           >
             UA
           </button>
         </div>
 
-        <Button href={orderHref} size="md" className="xl:ml-block xl:p-6 xl:text-lead">
+        <Button
+          href={orderHref}
+          size="md"
+          className="md:max-xl:order-2 md:max-xl:ml-card-pad md:max-xl:h-btn-tablet md:max-xl:px-6 md:max-xl:py-0 md:max-xl:text-lead xl:ml-block xl:p-6 xl:text-lead"
+        >
           {orderLabel}
         </Button>
 
@@ -114,20 +140,23 @@ export function Header({
           aria-expanded={open}
           aria-controls="main-nav"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex size-icon items-center justify-center rounded-control bg-surface/50 text-ink xl:hidden"
+          className={`inline-flex size-burger items-center justify-center rounded-control bg-surface text-ink md:max-xl:order-1 md:max-xl:ml-card-pad xl:hidden ${focusRing}`}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6">
             <path
-              d={open ? "M5 5l14 14M19 5L5 19" : "M4 7h16M4 12h16M4 17h16"}
+              d={open ? "M5 5l14 14M19 5L5 19" : "M4 6h16M10 12h10M4 18h16"}
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
-              strokeLinecap="round"
+              strokeLinecap={open ? "round" : "butt"}
             />
           </svg>
         </button>
       </div>
-      <div aria-hidden="true" className="mt-2 hidden h-px bg-linear-to-r from-ink via-ink to-transparent xl:block" />
+      <div
+        aria-hidden="true"
+        className="mt-2 hidden h-px bg-linear-to-r from-ink via-ink to-transparent md:block"
+      />
     </header>
   );
 }

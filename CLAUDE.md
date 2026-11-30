@@ -6,7 +6,9 @@
 
 - Next.js (App Router)
 - TypeScript
-- Tailwind
+- Tailwind v4 (токени в `@theme`, файл `src/app/globals.css`)
+- Шрифт Montserrat через `next/font` (`src/app/fonts.ts`)
+- Storybook (`@storybook/nextjs-vite`): `npm run storybook`
 
 ## Робота з Git
 
@@ -16,15 +18,37 @@
 
 ## Токени
 
-Заповнимо далі.
+Єдине джерело значень: блок `@theme` у `src/app/globals.css`. Значень (hex, px) тут не повторюємо.
+
+- Кольори: `canvas`, `surface`, `line`, `accent`, `ink`, `ink-muted`, `danger`, `grad-from`, `grad-mid`, `grad-to`, `disabled`, `disabled-ink`. Класи: `bg-canvas`, `text-ink`, `border-line` тощо.
+- Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
+- Розміри тексту: `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display` (висота рядка, жирність і трекінг задані парами в `@theme`).
+- Пропорції: `aspect-cover` (обкладинка картки).
+- Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`).
+- Розміри макета 1920 для першого екрана: токени `--spacing-*` (наприклад `px-page`, `w-photo-width`, `top-hero-top`) і `--container-page`.
+- Тіні: `shadow-cta`, `shadow-glass`, `shadow-cases`.
 
 ## Компоненти
 
-Заповнимо далі.
+Лежать у `src/components`, кожен має історію (`.stories.tsx`) і документацію (`.mdx`) у Storybook.
+
+- `Button`: кнопка, варіанти `primary` і `secondary`, розміри `md` і `lg`.
+- `Chip`: чип з крапкою (місто, формат роботи).
+- `SocialLinks`: іконки LinkedIn, Instagram, Behance.
+- `CtaSwitch`: перемикач двох кнопок на першому екрані.
+- `CaseCard`: картка кейсу (обкладинка, назва, опис).
+- `Header`: шапка (логотип, меню, мова UA/EN, кнопка «Замовити»).
+- `HomePage`: перший екран і блок «Кейси», збирається з компонентів вище. Тексти UA/EN у `src/i18n/dictionary.ts`.
 
 ## Правила
 
-Заповнимо далі.
+- Стилі пиши тільки токенами з `@theme`. Заборонено hex, rgb, hsl, стандартні кольори й розміри Tailwind (`bg-blue-600`, `text-sm`, `text-white`) і значення в квадратних дужках (`p-[13px]`).
+- Якщо потрібного токена немає, не вигадуй його: перелічи, чого бракує, і запитай мене.
+- Одна історія Storybook на компонент, з перемикачами в Controls. `title` історії латиницею (`Components/Button`).
+- Стани hover, focus-visible і disabled стилізуються в самому компоненті.
+- Картинки компонентів лежать у `src/assets` і імпортуються в код.
+- Змінив компонент чи токен: оновлюй історію, документацію й сторінку «Токени» (`src/stories/Tokens.mdx`).
+- Перед пушем перевіряй `npm run build` і `npm run lint`.
 
 ## Посилання
 

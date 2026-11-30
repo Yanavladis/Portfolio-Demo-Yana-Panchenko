@@ -11,8 +11,11 @@ export type ChipProps = {
  */
 export function Chip({ children }: ChipProps) {
   return (
-    <div className="edge-fade relative flex h-chip-height w-full items-center whitespace-nowrap rounded-control bg-surface/20 pl-3 pr-6 text-lead uppercase shadow-glass backdrop-blur-md">
-      <span aria-hidden="true" className="mx-2 size-3 shrink-0 rounded-full bg-accent" />
+    <div className="edge-fade relative flex h-icon w-full items-center md:max-xl:h-chip-tablet-height whitespace-nowrap rounded-control bg-surface/20 pl-2 pr-4 text-body md:max-xl:text-label uppercase xl:h-chip-height xl:pl-3 xl:pr-6 xl:text-lead shadow-glass backdrop-blur-md">
+      <span
+        aria-hidden="true"
+        className="mx-2 size-3 shrink-0 rounded-full bg-accent"
+      />
       {children}
     </div>
   );

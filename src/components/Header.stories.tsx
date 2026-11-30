@@ -15,7 +15,16 @@ const meta = {
   title: "Components/Header",
   component: Header,
   render: (args) => <HeaderDemo key={args.lang} {...args} />,
-  parameters: { layout: "fullscreen" },
+  // Шапка розрахована на макет 1920: від xl масштабуємо її, як на сторінці.
+  decorators: [
+    (Story) => (
+      <div className="mx-auto xl:stage">
+        <Story />
+      </div>
+    ),
+  ],
+  // На вкладці Docs показуємо в окремій рамці, щоб ширина екрана була справжньою.
+  parameters: { layout: "fullscreen", docs: { story: { inline: false, iframeHeight: 420 } } },
   argTypes: {
     lang: { control: "select", options: ["uk", "en"] },
     logoName: { control: "text" },

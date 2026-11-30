@@ -50,6 +50,18 @@
   --text-display--line-height: 128px;
   --text-display--font-weight: 800;
   --text-display--letter-spacing: 0;
+  --text-title: 72px;           /* заголовок першого екрана на планшеті */
+  --text-title--line-height: 80px;
+  --text-title--font-weight: 800;
+  --text-title--letter-spacing: 0;
+  --text-label: 18px;           /* логотип і чипси на планшеті */
+  --text-label--line-height: 24px;
+  --text-label--font-weight: 500;
+  --text-label--letter-spacing: 0;
+  --text-tag: 14px;             /* підпис «Аналіз. Стратегія. Дизайн.» на планшеті */
+  --text-tag--line-height: 16px;
+  --text-tag--font-weight: 500;
+  --text-tag--letter-spacing: 0;
 
   /* Пропорції картинок */
   --aspect-cover: 540 / 300;    /* обкладинка картки роботи */
@@ -86,6 +98,31 @@
   --spacing-card-title: 56px;     /* висота заголовка картки: два рядки */
   --container-page: 1920px;
 
+  /* Розміри планшетного макета 768 px (сітка Figma: 5 колонок, поля 40, проміжок 20).
+     Вертикальні позиції рахуються від верху першого екрана (під шапкою). */
+  --container-tablet: 768px;
+  --container-card-tablet: 540px;     /* ширина картки кейсу, по центру блоку */
+  --spacing-tablet-margin: 40px;      /* поля сторінки */
+  --spacing-btn-tablet: 56px;         /* висота ряду шапки й кнопки «Замовити» */
+  --spacing-title-top-tablet: 87px;   /* верх заголовка */
+  --spacing-lead-tablet-width: 400px;
+  --spacing-tag-tablet-x: 393px;      /* підпис від початку заголовка */
+  --spacing-tag-tablet-y: 30px;
+  --spacing-arrow-tablet: 43px;
+  --spacing-arrow-tablet-x: 478px;
+  --spacing-arrow-tablet-y: 34px;
+  --spacing-chips-tablet-top: 532px;
+  --spacing-chips-tablet-width: 216px;
+  --spacing-chip-tablet-height: 54px;
+  --spacing-photo-tablet-top: 372px;
+  --spacing-photo-tablet-width: 580px;
+  --spacing-photo-tablet-right: 8px;
+  --spacing-social-tablet-top: 938px;
+  --spacing-hero-tablet-height: 1136px; /* висота першого екрана до блоку кейсів */
+  --spacing-cases-tablet-top: 48px;
+  --spacing-bg-tablet-height: 1279px;  /* висота фонової картинки планшета */
+  --spacing-burger: 44px;              /* кнопка-бургер */
+
   /* Тіні */
   --shadow-cta: 0 6px 14px rgb(80 40 120 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.35);
   --shadow-glass: inset 2px 2px 4px rgb(255 255 255 / 0.5), inset -2px -2px 4px rgb(255 255 255 / 0.15);
@@ -117,6 +154,12 @@ body {
 @utility stage {
   width: 1920px;
   zoom: calc(min(100vw, 1920px) / 1920px);
+}
+
+/* Те саме для планшета: стіна завширшки 768, zoom = ширина вікна / 768. Від md до xl. */
+@utility tablet-stage {
+  width: 768px;
+  zoom: calc(100vw / 768px);
 }
 
 /* Рамка 1 px, що зникає вправо (ink до 50%, далі прозора). Елемент має бути relative. */
