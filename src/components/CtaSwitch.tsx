@@ -52,14 +52,14 @@ export function CtaSwitch({
 
   return (
     <div
-      className={`flex w-full flex-col items-stretch gap-2 rounded-card bg-accent p-2 shadow-cta transition-[padding] duration-600 ease-out md:max-xl:justify-between md:flex-row md:items-center md:gap-6 md:py-3 xl:inline-flex xl:w-auto ${first ? "md:pl-3 md:pr-4" : "md:pl-4 md:pr-3"}`}
+      className={`flex w-full flex-col items-stretch gap-2 rounded-card bg-accent p-2 shadow-cta max-md:gap-0 max-md:p-3 max-md:pb-2 transition-[padding] duration-600 ease-out md:max-xl:justify-between md:flex-row md:items-center md:gap-6 md:py-3 xl:inline-flex xl:w-auto ${first ? "md:pl-3 md:pr-4" : "md:pl-4 md:pr-3"}`}
     >
       <Button
         href={primaryHref}
         onClick={() => setActive("primary")}
         aria-current={first ? "true" : undefined}
         variant={first ? "primary" : "ghost"}
-        className={first ? "" : "px-0"}
+        className={first ? "" : "px-0 max-md:py-3"}
       >
         {primaryLabel}
         <Arrow shown={first} />
@@ -69,7 +69,7 @@ export function CtaSwitch({
         onClick={() => setActive("secondary")}
         aria-current={!first ? "true" : undefined}
         variant={!first ? "primary" : "ghost"}
-        className={!first ? "" : "px-0"}
+        className={!first ? "" : "px-0 max-md:py-3"}
       >
         {secondaryLabel}
         <Arrow shown={!first} />

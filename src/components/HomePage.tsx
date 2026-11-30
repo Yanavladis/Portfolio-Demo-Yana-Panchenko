@@ -78,34 +78,34 @@ const gradText =
 function Hero() {
   const { t } = useLanguage();
   return (
-    <section className="relative flex flex-col px-4 pt-2 md:max-xl:h-hero-tablet-height md:max-xl:px-tablet-margin md:max-xl:pt-title-top-tablet xl:block xl:h-hero-height xl:p-0">
+    <section className="relative flex flex-col px-4 pt-2 max-md:h-hero-mobile-height max-md:pt-title-top-mobile md:max-xl:h-hero-tablet-height md:max-xl:px-tablet-margin md:max-xl:pt-title-top-tablet xl:block xl:h-hero-height xl:p-0">
       <HeroDecor />
 
       <Image
         src={portrait}
         alt="Яна Панченко — UX/UI дизайнер"
         priority
-        className="z-1 mx-auto mt-6 h-auto w-full max-w-lg md:max-xl:absolute md:max-xl:right-photo-tablet-right md:max-xl:top-photo-tablet-top md:max-xl:m-0 md:max-xl:w-photo-tablet-width md:max-xl:max-w-none xl:absolute xl:right-photo-right xl:top-photo-top xl:m-0 xl:h-photo-height xl:w-photo-width xl:max-w-none"
+        className="z-1 mx-auto mt-6 h-auto w-full max-w-lg max-md:absolute max-md:right-photo-mobile-right max-md:top-photo-mobile-top max-md:m-0 max-md:w-photo-mobile-width max-md:max-w-none md:max-xl:absolute md:max-xl:right-photo-tablet-right md:max-xl:top-photo-tablet-top md:max-xl:m-0 md:max-xl:w-photo-tablet-width md:max-xl:max-w-none xl:absolute xl:right-photo-right xl:top-photo-top xl:m-0 xl:h-photo-height xl:w-photo-width xl:max-w-none"
       />
 
-      <div className="relative z-2 order-first md:max-xl:contents xl:absolute xl:left-page xl:top-hero-top">
-        <div className="relative md:max-xl:z-2">
-          <h1 className="flex flex-col whitespace-nowrap text-heading font-extrabold uppercase md:max-xl:text-title xl:text-display">
-            <span className="md:max-xl:w-max md:max-xl:bg-linear-to-r md:max-xl:from-accent md:max-xl:to-ink md:max-xl:bg-clip-text md:max-xl:text-transparent">
+      <div className="relative z-2 order-first max-md:contents md:max-xl:contents xl:absolute xl:left-page xl:top-hero-top">
+        <div className="relative max-md:z-2 md:max-xl:z-2">
+          <h1 className="flex flex-col whitespace-nowrap text-heading font-extrabold uppercase max-md:text-heading/12 md:max-xl:text-title xl:text-display">
+            <span className="max-xl:w-max max-xl:bg-linear-to-r max-xl:from-accent max-xl:to-ink max-xl:bg-clip-text max-xl:text-transparent">
               {t("hero.t1")}
             </span>
-            <span className={`${gradText} md:max-xl:mt-4 xl:mt-4`}>
+            <span className={`${gradText} max-md:mt-2 md:max-xl:mt-4 xl:mt-4`}>
               {t("hero.t2")}
             </span>
             <span className={gradText}>{t("hero.t3")}</span>
           </h1>
-          <p className="mt-3 text-body md:max-xl:absolute md:max-xl:left-tag-tablet-x md:max-xl:top-tag-tablet-y md:max-xl:mt-0 md:max-xl:w-tag-width md:max-xl:text-tag xl:absolute xl:left-tag-x xl:top-tag-y xl:mt-0 xl:w-tag-width xl:text-body">
+          <p className="mt-3 text-body max-md:absolute max-md:left-tag-mobile-x max-md:top-tag-mobile-y max-md:mt-0 max-md:w-tag-mobile-width max-md:text-micro md:max-xl:absolute md:max-xl:left-tag-tablet-x md:max-xl:top-tag-tablet-y md:max-xl:mt-0 md:max-xl:w-tag-width md:max-xl:text-tag xl:absolute xl:left-tag-x xl:top-tag-y xl:mt-0 xl:w-tag-width xl:text-body">
             {t("hero.tag")}
           </p>
           <svg
             viewBox="0 0 60 60"
             aria-hidden="true"
-            className="absolute hidden size-arrow text-accent md:max-xl:left-arrow-tablet-x md:max-xl:top-arrow-tablet-y md:max-xl:block md:max-xl:size-arrow-tablet xl:left-arrow-x xl:top-arrow-y xl:block"
+            className="absolute hidden size-arrow text-accent max-md:left-arrow-mobile-x max-md:top-arrow-mobile-y max-md:block max-md:size-arrow-mobile md:max-xl:left-arrow-tablet-x md:max-xl:top-arrow-tablet-y md:max-xl:block md:max-xl:size-arrow-tablet xl:left-arrow-x xl:top-arrow-y xl:block"
           >
             <path
               d="M6 54 L54 6 M12 6 H54 V48"
@@ -116,10 +116,10 @@ function Hero() {
             />
           </svg>
         </div>
-        <p className="mt-4 max-w-lg text-body md:max-xl:relative md:max-xl:z-2 md:max-xl:mt-4 md:max-xl:max-w-lead-tablet-width xl:w-lead-width xl:max-w-none xl:text-lead">
+        <p className="mt-4 max-w-lg text-body max-md:hidden md:max-xl:relative md:max-xl:z-2 md:max-xl:mt-4 md:max-xl:max-w-lead-tablet-width xl:w-lead-width xl:max-w-none xl:text-lead">
           {t("hero.lead")}
         </p>
-        <div className="mt-6 max-w-lg md:max-xl:relative md:max-xl:z-2 md:max-xl:-ml-4 md:max-xl:mt-auto md:max-xl:max-w-none xl:mt-hero-gap xl:max-w-none">
+        <div className="mt-6 max-w-lg max-md:relative max-md:z-2 max-md:mt-auto max-md:max-w-none md:max-xl:relative md:max-xl:z-2 md:max-xl:-ml-4 md:max-xl:mt-auto md:max-xl:max-w-none xl:mt-hero-gap xl:max-w-none">
           <CtaSwitch
             primaryLabel={t("hero.works")}
             primaryHref="#cases"
@@ -129,7 +129,7 @@ function Hero() {
         </div>
       </div>
 
-      <ul className="relative z-2 mt-6 flex flex-wrap gap-3 md:max-xl:absolute md:max-xl:left-tablet-margin md:max-xl:top-chips-tablet-top md:max-xl:-ml-1 md:max-xl:mt-0 md:max-xl:w-chips-tablet-width md:max-xl:flex-col md:max-xl:flex-nowrap md:max-xl:gap-card-pad xl:absolute xl:right-page xl:top-hero-top xl:mt-0 xl:w-chips-width xl:flex-col xl:flex-nowrap xl:gap-chip-gap">
+      <ul className="relative z-2 mt-6 flex flex-wrap gap-3 max-md:absolute max-md:left-4 max-md:top-chips-mobile-top max-md:mt-0 max-md:w-chips-mobile-width max-md:flex-col max-md:flex-nowrap md:max-xl:absolute md:max-xl:left-tablet-margin md:max-xl:top-chips-tablet-top md:max-xl:-ml-1 md:max-xl:mt-0 md:max-xl:w-chips-tablet-width md:max-xl:flex-col md:max-xl:flex-nowrap md:max-xl:gap-card-pad xl:absolute xl:right-page xl:top-hero-top xl:mt-0 xl:w-chips-width xl:flex-col xl:flex-nowrap xl:gap-chip-gap">
         {(["chip.city", "chip.mode", "chip.remote"] as const).map((key) => (
           <li key={key} className="xl:w-full">
             <Chip>{t(key)}</Chip>
@@ -137,7 +137,7 @@ function Hero() {
         ))}
       </ul>
 
-      <div className="relative z-2 mt-4 flex justify-start md:max-xl:absolute md:max-xl:right-tablet-margin md:max-xl:top-social-tablet-top md:max-xl:mt-0 xl:absolute xl:right-page xl:top-social-top xl:mt-0 xl:justify-end">
+      <div className="relative z-2 mt-4 flex justify-start max-md:absolute max-md:right-4 max-md:top-social-mobile-top max-md:mt-0 md:max-xl:absolute md:max-xl:right-tablet-margin md:max-xl:top-social-tablet-top md:max-xl:mt-0 xl:absolute xl:right-page xl:top-social-top xl:mt-0 xl:justify-end">
         <SocialLinks />
       </div>
     </section>
@@ -150,9 +150,9 @@ function Cases() {
     <section
       id="cases"
       aria-labelledby="cases-title"
-      className="edge-fade relative z-3 mx-4 mt-8 rounded-card bg-linear-to-b from-surface/30 to-canvas/70 p-4 shadow-cases backdrop-blur-md md:max-xl:mx-tablet-margin md:max-xl:mt-cases-tablet-top md:max-xl:px-card-pad md:max-xl:py-section xl:mx-page xl:mt-0 xl:px-card-pad xl:py-section"
+      className="edge-fade relative z-3 mx-4 mt-8 max-md:mt-section max-md:px-3 rounded-card bg-linear-to-b from-surface/30 to-canvas/70 p-4 shadow-cases backdrop-blur-md md:max-xl:mx-tablet-margin md:max-xl:mt-cases-tablet-top md:max-xl:px-card-pad md:max-xl:py-section xl:mx-page xl:mt-0 xl:px-card-pad xl:py-section"
     >
-      <h2 id="cases-title" className="mb-card-pad text-lead font-bold">
+      <h2 id="cases-title" className="mb-card-pad text-lead font-bold max-md:text-label/5">
         {t("cases.title")}
       </h2>
       <div className="grid grid-cols-1 gap-6 md:max-xl:mx-auto md:max-xl:w-card-tablet md:max-xl:gap-gutter xl:grid-cols-3 xl:gap-gutter">
@@ -189,20 +189,20 @@ function Page() {
     <div className="overflow-x-hidden">
       <div
         id="top"
-        className="relative isolate mx-auto overflow-hidden bg-canvas pb-8 md:max-xl:tablet-stage md:max-xl:pb-block xl:stage xl:pb-0"
+        className="relative isolate mx-auto overflow-hidden bg-canvas pb-8 max-md:mobile-stage max-md:pb-4 md:max-xl:tablet-stage md:max-xl:pb-block xl:stage xl:pb-0"
       >
         <Image
           src={heroBg}
           alt=""
           priority
-          className="absolute inset-0 -z-10 size-full object-cover md:max-xl:hidden"
+          className="absolute inset-0 -z-10 size-full object-cover max-md:bottom-auto max-md:h-bg-mobile-height max-md:mask-b-from-80% md:max-xl:hidden"
         />
         <Image
           src={heroBgTablet}
           alt=""
           className="absolute inset-x-0 top-0 -z-10 hidden h-bg-tablet-height w-full object-cover mask-b-from-70% md:max-xl:block"
         />
-        <div className="relative z-5 px-4 py-4 md:max-xl:px-tablet-margin md:max-xl:pb-0 md:max-xl:pt-header-top xl:absolute xl:inset-x-0 xl:top-0 xl:px-page xl:pb-0 xl:pt-header-top">
+        <div className="relative z-5 px-4 py-4 max-md:pb-0 md:max-xl:px-tablet-margin md:max-xl:pb-0 md:max-xl:pt-header-top xl:absolute xl:inset-x-0 xl:top-0 xl:px-page xl:pb-0 xl:pt-header-top">
           <Header
             logoName={t("logo.name")}
             logoRole={t("logo.role")}

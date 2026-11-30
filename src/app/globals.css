@@ -57,6 +57,10 @@
   --text-tag--line-height: 16px;
   --text-tag--font-weight: 500;
   --text-tag--letter-spacing: 0;
+  --text-micro: 12px;           /* підпис біля заголовка на мобільному */
+  --text-micro--line-height: 14px;
+  --text-micro--font-weight: 500;
+  --text-micro--letter-spacing: 0;
 
   /* Пропорції картинок */
   --aspect-cover: 540 / 300;    /* обкладинка картки роботи */
@@ -118,6 +122,28 @@
   --spacing-bg-tablet-height: 1279px;  /* висота фонової картинки планшета */
   --spacing-burger: 44px;              /* кнопка-бургер */
 
+  /* Мобільний макет 390 px (до md): координати від верху першого екрана */
+  --container-mobile: 390px;
+  --spacing-btn-mobile: 44px;          /* кнопка «Замовити» */
+  --spacing-burger-mobile: 36px;
+  --spacing-title-top-mobile: 38px;    /* верх заголовка */
+  --spacing-tag-mobile-x: 257px;       /* підпис від початку заголовка */
+  --spacing-tag-mobile-y: 6px;
+  --spacing-tag-mobile-width: 72px;
+  --spacing-bg-mobile-height: 880px;   /* висота фонової картинки мобільного */
+  --spacing-arrow-mobile: 28px;
+  --spacing-arrow-mobile-x: 328px;
+  --spacing-arrow-mobile-y: 17px;
+  --spacing-chips-mobile-top: 405px;
+  --spacing-chips-mobile-width: 162px;
+  --spacing-chip-mobile-height: 36px;
+  --spacing-photo-mobile-top: 160px;
+  --spacing-photo-mobile-width: 330px;
+  --spacing-photo-mobile-right: -23px;
+  --spacing-social-mobile-top: 495px;
+  --spacing-hero-mobile-height: 694px; /* висота першого екрана до блоку кейсів */
+  --spacing-card-title-mobile: 40px;   /* висота заголовка картки: два рядки по 20 */
+
   /* Тіні */
   --shadow-cta: 0 6px 14px rgb(80 40 120 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.35);
   --shadow-glass: inset 2px 2px 4px rgb(255 255 255 / 0.5), inset -2px -2px 4px rgb(255 255 255 / 0.15);
@@ -155,6 +181,12 @@ body {
 @utility tablet-stage {
   width: 768px;
   zoom: calc(100vw / 768px);
+}
+
+/* Те саме для мобільного: стіна завширшки 390, zoom = ширина вікна / 390. До md. */
+@utility mobile-stage {
+  width: 390px;
+  zoom: calc(100vw / 390px);
 }
 
 /* Рамка 1 px, що зникає вправо (ink до 50%, далі прозора). Елемент має бути relative. */

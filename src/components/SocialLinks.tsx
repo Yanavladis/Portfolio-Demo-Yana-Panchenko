@@ -97,7 +97,7 @@ export function SocialLinks({ links = defaultLinks }: SocialLinksProps) {
     <div className="relative">
       <ul
         aria-label="Social"
-        className="flex items-center gap-2 p-2 pb-3 md:max-xl:pb-2"
+        className="flex items-center gap-2 p-2 pb-3 max-md:gap-3 max-md:pb-2 md:max-xl:pb-2"
       >
         {links.map(({ network, href }) => (
           <li key={network}>
@@ -105,7 +105,7 @@ export function SocialLinks({ links = defaultLinks }: SocialLinksProps) {
               href={href}
               aria-label={labels[network]}
               rel="noopener"
-              className="block size-icon p-3 text-ink transition-opacity hover:opacity-60 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
+              className="block size-icon p-3 text-ink max-md:size-6 max-md:p-0 transition-opacity hover:opacity-60 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
             >
               <span className="block size-full md:max-xl:scale-115">
                 <Icon network={network} />

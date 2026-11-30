@@ -38,7 +38,7 @@ function Star() {
       viewBox="0 0 47 49"
       fill="none"
       aria-hidden="true"
-      className="size-8 shrink-0 md:max-xl:ml-2 xl:size-logo"
+      className="size-8 shrink-0 max-md:ml-1 max-md:size-6 md:max-xl:ml-2 xl:size-logo"
     >
       <path
         className="fill-accent"
@@ -64,15 +64,15 @@ export function Header({
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="px-4 py-4 md:max-xl:px-tablet-margin md:max-xl:pb-0 md:max-xl:pt-header-top xl:px-page xl:pb-0 xl:pt-header-top">
-      <div className="flex flex-wrap items-center gap-3 md:max-xl:min-h-btn-tablet md:max-xl:gap-x-0 xl:h-btn-height xl:flex-nowrap xl:gap-0">
+    <header>
+      <div className="flex flex-wrap items-center gap-3 max-md:gap-x-6 max-md:gap-y-4 md:max-xl:min-h-btn-tablet md:max-xl:gap-x-0 xl:h-btn-height xl:flex-nowrap xl:gap-0">
         <a
           href="#top"
           aria-label={`${logoName} — ${logoRole}`}
-          className={`mr-auto flex items-center gap-3 ${focusRing}`}
+          className={`mr-auto flex items-center gap-3 max-md:gap-2 ${focusRing}`}
         >
           <Star />
-          <span className="text-caption uppercase md:max-xl:text-label xl:text-lead">
+          <span className="text-caption uppercase max-md:text-tag/4.5 md:max-xl:text-label xl:text-lead">
             {logoName}
             <br />
             {logoRole}
@@ -82,7 +82,7 @@ export function Header({
         <nav
           id="main-nav"
           aria-label="Main"
-          className={`${open ? "flex" : "hidden"} basis-full flex-col rounded-control bg-surface/60 p-2 xl:ml-0 xl:flex xl:basis-auto xl:flex-row xl:gap-menu xl:bg-transparent xl:py-4`}
+          className={`${open ? "flex" : "hidden"} order-3 basis-full xl:order-0 flex-col rounded-control bg-surface/60 p-2 xl:ml-0 xl:flex xl:basis-auto xl:flex-row xl:gap-menu xl:bg-transparent xl:py-4`}
         >
           {links.map((link) => (
             <a
@@ -105,7 +105,7 @@ export function Header({
         <div
           role="group"
           aria-label="Language"
-          className="flex items-center gap-2 text-body uppercase md:max-xl:ml-card-pad xl:ml-block xl:text-lead"
+          className="flex items-center gap-2 text-body uppercase max-md:text-tag/4.5 md:max-xl:ml-6 xl:ml-block xl:text-lead"
         >
           <button
             type="button"
@@ -129,7 +129,7 @@ export function Header({
         <Button
           href={orderHref}
           size="md"
-          className="md:max-xl:order-2 md:max-xl:ml-card-pad md:max-xl:h-btn-tablet md:max-xl:px-6 md:max-xl:py-0 md:max-xl:text-lead xl:ml-block xl:p-6 xl:text-lead"
+          className="max-md:order-2 max-md:ml-auto max-md:h-btn-mobile max-md:px-4 max-md:py-0 max-md:text-label/5 md:max-xl:order-2 md:max-xl:ml-6 md:max-xl:h-btn-tablet md:max-xl:px-6 md:max-xl:py-0 md:max-xl:text-lead xl:ml-block xl:p-6 xl:text-lead"
         >
           {orderLabel}
         </Button>
@@ -140,7 +140,7 @@ export function Header({
           aria-expanded={open}
           aria-controls="main-nav"
           onClick={() => setOpen((v) => !v)}
-          className={`inline-flex size-burger items-center justify-center rounded-control bg-surface text-ink md:max-xl:order-1 md:max-xl:ml-card-pad xl:hidden ${focusRing}`}
+          className={`inline-flex size-burger items-center justify-center rounded-control bg-surface text-ink max-md:order-1 max-md:size-burger-mobile md:max-xl:order-1 md:max-xl:ml-6 xl:hidden ${focusRing}`}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6">
             <path
@@ -155,7 +155,7 @@ export function Header({
       </div>
       <div
         aria-hidden="true"
-        className="mt-2 hidden h-px bg-linear-to-r from-ink via-ink to-transparent md:block"
+        className="mt-2 h-px bg-linear-to-r from-ink via-ink to-transparent"
       />
     </header>
   );

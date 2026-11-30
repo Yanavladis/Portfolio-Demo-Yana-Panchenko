@@ -27,7 +27,10 @@ Montserrat, підключений через `next/font` (латиниця й �
 <Typeset
   fontFamily="var(--font-montserrat), sans-serif"
   fontSizes={[
+    "var(--text-micro)",
+    "var(--text-tag)",
     "var(--text-caption)",
+    "var(--text-label)",
     "var(--text-body)",
     "var(--text-lead)",
     "var(--text-heading)",
@@ -36,7 +39,7 @@ Montserrat, підключений через `next/font` (латиниця й �
   sampleText="Дизайн, що працює на вас"
 />
 
-Розміри тексту: `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display`. Висота рядка, жирність і трекінг задані парами в `@theme`.
+Розміри тексту (9): `text-micro` (12, підпис біля заголовка на мобільному), `text-tag` (14), `text-caption` (16), `text-label` (18), `text-body` (20), `text-lead` (24), `text-heading` (48), `text-title` (72, заголовок на планшеті), `text-display` (128). Висота рядка, жирність і трекінг задані парами в `@theme`.
 
 <div className="font-sans text-display uppercase">Дизайн</div>
 
@@ -72,4 +75,5 @@ Montserrat, підключений через `next/font` (латиниця й �
 Іменовані токени `--spacing-*` у `@theme`, їх беруть за іменами, а не числами.
 
 - Десктоп 1920 px: `page`, `hero-top`, `photo-width`, `chips-width` та інші.
+- Мобільний 390 px (до 768 px): токени з `mobile` в імені, наприклад `hero-mobile-height`, `photo-mobile-width`. Макет масштабується як одне ціле, як планшет і десктоп.
 - Планшет 768 px (сітка Figma: 5 колонок, поля 40, проміжок 20): токени з `tablet` в імені, наприклад `tablet-margin`, `photo-tablet-width`, `hero-tablet-height`. Від 768 до 1279 px сторінка масштабується як одне ціле, як десктоп.
