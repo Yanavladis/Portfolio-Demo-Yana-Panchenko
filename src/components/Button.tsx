@@ -13,15 +13,15 @@ const variants = {
     "bg-ink text-surface",
     "hover:bg-accent hover:text-ink hover:inset-ring-1 hover:inset-ring-ink",
     "active:bg-ink active:text-surface active:inset-ring-0 active:duration-0",
-    "disabled:bg-disabled disabled:text-disabled-ink disabled:inset-ring-0",
-    "aria-disabled:bg-disabled aria-disabled:text-disabled-ink aria-disabled:inset-ring-0",
+    "disabled:bg-ink/20 disabled:text-ink/50 disabled:inset-ring-0",
+    "aria-disabled:bg-ink/20 aria-disabled:text-ink/50 aria-disabled:inset-ring-0",
   ].join(" "),
   secondary: [
     "border-2 border-ink-muted bg-transparent text-ink",
     "hover:border-ink hover:bg-accent",
     "active:bg-transparent active:duration-0",
-    "disabled:border-disabled-ink disabled:bg-transparent disabled:text-disabled-ink",
-    "aria-disabled:border-disabled-ink aria-disabled:bg-transparent aria-disabled:text-disabled-ink",
+    "disabled:border-ink/30 disabled:bg-transparent disabled:text-ink/50",
+    "aria-disabled:border-ink/30 aria-disabled:bg-transparent aria-disabled:text-ink/50",
   ].join(" "),
 } as const;
 
@@ -50,11 +50,18 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink;
  */
 export function Button(props: ButtonProps) {
   const { variant = "primary", size = "lg", className = "", ...rest } = props;
-  const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`.trim();
+  const classes =
+    `${base} ${variants[variant]} ${sizes[size]} ${className}`.trim();
 
   if ("href" in rest && rest.href !== undefined) {
-    return <a className={classes} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)} />;
+    return (
+      <a
+        className={classes}
+        {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
+      />
+    );
   }
-  const { type = "button", ...buttonRest } = rest as ButtonHTMLAttributes<HTMLButtonElement>;
+  const { type = "button", ...buttonRest } =
+    rest as ButtonHTMLAttributes<HTMLButtonElement>;
   return <button type={type} className={classes} {...buttonRest} />;
 }

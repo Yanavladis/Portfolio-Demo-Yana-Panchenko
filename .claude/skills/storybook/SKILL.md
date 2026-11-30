@@ -18,7 +18,7 @@ Storybook показує токени й компоненти дизайн-си�
 
 Цей розділ описує токени саме цього проєкту. Якщо назви тут не збігаються з `@theme`, правдою вважай `@theme` і скажи студенту, що розділ треба оновити.
 
-- Кольори (12): `canvas` (фон сторінки), `surface` (картки й поля), `line` (декоративні лінії й рамки карток), `accent`, `ink`, `ink-muted`, `danger` (помилка), `grad-from`, `grad-mid`, `grad-to` (градієнт ключових слів заголовка), `disabled`, `disabled-ink` (недоступна кнопка: заливка й текст). Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `text-ink`, `text-ink-muted`, `text-danger`, `border-danger`, `bg-disabled`, `text-disabled-ink`, `from-grad-from`, `via-grad-mid`, `to-grad-to`. Напівпрозорість задавай модифікатором (`bg-surface/20`), а не новим кольором.
+- Кольори (7): `canvas` (фон сторінки), `surface` (картки й поля), `line` (декоративні лінії й рамки карток), `accent`, `ink`, `ink-muted`, `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `text-ink`, `text-ink-muted`, `text-danger`, `border-danger`. Градієнт ключових слів заголовка: `from-accent to-ink`. Недоступний стан: `ink` з прозорістю (`bg-ink/20`, `text-ink/50`). Напівпрозорість задавай модифікатором (`bg-surface/20`), а не новим кольором.
 - Межа поля форми й кнопки без заливки: `ink-muted` (контраст не менше 3:1), не `line`.
 - Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
 - Розміри тексту: `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).

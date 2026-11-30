@@ -13,15 +13,10 @@
   --color-canvas: #d9c9ec;      /* тло сторінки */
   --color-surface: #ffffff;     /* картки й поля */
   --color-line: #836f9a;        /* декоративні лінії й рамки карток (колір сітки з Figma) */
-  --color-accent: #c6a2de;      /* акцентний лавандовий */
-  --color-ink: #140022;         /* заголовки, кнопки, основний текст */
-  --color-ink-muted: #5b4a6b;   /* другорядний текст, межа поля й кнопки без заливки (контраст >= 3:1 на canvas) */
-  --color-danger: #b3261e;      /* помилка */
-  --color-grad-from: #ab8cc4;   /* градієнт ключових слів заголовка */
-  --color-grad-mid: #6a4590;
-  --color-grad-to: #2e0f4a;
-  --color-disabled: #a6a3a8;    /* кнопка недоступна: заливка */
-  --color-disabled-ink: #7e7a82; /* кнопка недоступна: текст */
+  --color-accent: #c5a1dd;      /* акцентний лавандовий (Violet у Figma) */
+  --color-ink: #140022;         /* заголовки, кнопки, основний текст (Darck Violet у Figma) */
+  --color-ink-muted: #71448f;   /* другорядний текст, межа поля й кнопки без заливки (Lite_Violet у Figma, контраст 4,6:1 на canvas) */
+  --color-danger: #a01e17;      /* помилка (контраст >= 4,5:1 на canvas і surface) */
 
   /* Радіуси */
   --radius-*: initial;

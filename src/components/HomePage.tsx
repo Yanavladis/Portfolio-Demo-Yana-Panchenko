@@ -73,7 +73,7 @@ function HeroDecor() {
 }
 
 const gradText =
-  "w-max bg-linear-to-r from-grad-from via-grad-mid to-grad-to bg-clip-text text-transparent";
+  "w-max bg-linear-to-r from-accent to-ink bg-clip-text text-transparent";
 
 function Hero() {
   const { t } = useLanguage();
@@ -91,7 +91,7 @@ function Hero() {
       <div className="relative z-2 order-first md:max-xl:contents xl:absolute xl:left-page xl:top-hero-top">
         <div className="relative md:max-xl:z-2">
           <h1 className="flex flex-col whitespace-nowrap text-heading font-extrabold uppercase md:max-xl:text-title xl:text-display">
-            <span className="md:max-xl:w-max md:max-xl:bg-linear-to-r md:max-xl:from-grad-from md:max-xl:via-grad-mid md:max-xl:to-grad-to md:max-xl:bg-clip-text md:max-xl:text-transparent">
+            <span className="md:max-xl:w-max md:max-xl:bg-linear-to-r md:max-xl:from-accent md:max-xl:to-ink md:max-xl:bg-clip-text md:max-xl:text-transparent">
               {t("hero.t1")}
             </span>
             <span className={`${gradText} md:max-xl:mt-4 xl:mt-4`}>
@@ -105,7 +105,7 @@ function Hero() {
           <svg
             viewBox="0 0 60 60"
             aria-hidden="true"
-            className="absolute hidden size-arrow text-grad-from md:max-xl:left-arrow-tablet-x md:max-xl:top-arrow-tablet-y md:max-xl:block md:max-xl:size-arrow-tablet xl:left-arrow-x xl:top-arrow-y xl:block"
+            className="absolute hidden size-arrow text-accent md:max-xl:left-arrow-tablet-x md:max-xl:top-arrow-tablet-y md:max-xl:block md:max-xl:size-arrow-tablet xl:left-arrow-x xl:top-arrow-y xl:block"
           >
             <path
               d="M6 54 L54 6 M12 6 H54 V48"

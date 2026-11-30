@@ -20,7 +20,7 @@
 
 Єдине джерело значень: блок `@theme` у `src/app/globals.css`. Значень (hex, px) тут не повторюємо.
 
-- Кольори: `canvas`, `surface`, `line`, `accent`, `ink`, `ink-muted`, `danger`, `grad-from`, `grad-mid`, `grad-to`, `disabled`, `disabled-ink`. Класи: `bg-canvas`, `text-ink`, `border-line` тощо.
+- Кольори (7): `canvas`, `surface`, `line`, `accent`, `ink`, `ink-muted`, `danger`. Класи: `bg-canvas`, `text-ink`, `border-line` тощо. Градієнт заголовка: `from-accent to-ink`, недоступний стан: `ink` з прозорістю (`bg-ink/20`).
 - Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
 - Розміри тексту: `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display` (висота рядка, жирність і трекінг задані парами в `@theme`).
 - Пропорції: `aspect-cover` (обкладинка картки).
