@@ -8,9 +8,10 @@ const meta = {
   title: "Components/Button",
   component: Button,
   argTypes: {
-    variant: { control: "select", options: ["primary", "secondary"] },
+    variant: { control: "select", options: ["primary", "secondary", "ghost"] },
     size: { control: "select", options: ["md", "lg"] },
     disabled: { control: "boolean" },
+    disabledReason: { control: "text" },
     children: { control: "text" },
   },
   args: {
@@ -18,6 +19,7 @@ const meta = {
     variant: "primary",
     size: "lg",
     disabled: false,
+    disabledReason: "Спершу заповніть форму",
   },
 } satisfies Meta<typeof Button>;
 

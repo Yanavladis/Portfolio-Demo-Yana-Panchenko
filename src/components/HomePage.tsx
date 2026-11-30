@@ -202,7 +202,7 @@ function Page() {
           alt=""
           className="absolute inset-x-0 top-0 -z-10 hidden h-bg-tablet-height w-full object-cover mask-b-from-70% md:max-xl:block"
         />
-        <div className="relative z-5 xl:absolute xl:inset-x-0 xl:top-0">
+        <div className="relative z-5 px-4 py-4 md:max-xl:px-tablet-margin md:max-xl:pb-0 md:max-xl:pt-header-top xl:absolute xl:inset-x-0 xl:top-0 xl:px-page xl:pb-0 xl:pt-header-top">
           <Header
             logoName={t("logo.name")}
             logoRole={t("logo.role")}

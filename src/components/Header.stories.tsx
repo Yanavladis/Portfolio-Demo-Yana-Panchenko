@@ -18,13 +18,16 @@ const meta = {
   // Шапка розрахована на макет 1920: від xl масштабуємо її, як на сторінці.
   decorators: [
     (Story) => (
-      <div className="mx-auto xl:stage">
+      <div className="mx-auto px-4 py-4 md:max-xl:px-tablet-margin md:max-xl:pb-0 md:max-xl:pt-header-top xl:stage xl:px-page xl:pb-0 xl:pt-header-top">
         <Story />
       </div>
     ),
   ],
   // На вкладці Docs показуємо в окремій рамці, щоб ширина екрана була справжньою.
-  parameters: { layout: "fullscreen", docs: { story: { inline: false, iframeHeight: 420 } } },
+  parameters: {
+    layout: "fullscreen",
+    docs: { story: { inline: false, iframeHeight: 420 } },
+  },
   argTypes: {
     lang: { control: "select", options: ["uk", "en"] },
     logoName: { control: "text" },

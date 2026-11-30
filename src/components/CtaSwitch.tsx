@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "./Button";
 
 export type CtaSwitchProps = {
   /** Текст першої кнопки (головна дія). */
@@ -34,12 +35,6 @@ function Arrow({ shown }: { shown: boolean }) {
   );
 }
 
-const item =
-  "inline-flex h-btn-height items-center justify-center whitespace-nowrap md:justify-start rounded-control text-lead font-semibold uppercase transition-[background-color,color,padding,box-shadow,opacity] duration-600 ease-out focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink";
-const itemActive =
-  "bg-ink px-6 text-surface hover:bg-accent hover:text-ink hover:inset-ring-1 hover:inset-ring-ink active:bg-ink active:text-surface active:inset-ring-0 active:duration-0";
-const itemIdle = "px-0 text-ink hover:opacity-70";
-
 /**
  * Перемикач двох кнопок на першому екрані: «Дивитись роботи» та «Обговорити проєкт».
  * Активна кнопка стає темною і показує стрілку, друга лишається текстом.
@@ -59,24 +54,26 @@ export function CtaSwitch({
     <div
       className={`flex w-full flex-col items-stretch gap-2 rounded-card bg-accent p-2 shadow-cta transition-[padding] duration-600 ease-out md:max-xl:justify-between md:flex-row md:items-center md:gap-6 md:py-3 xl:inline-flex xl:w-auto ${first ? "md:pl-3 md:pr-4" : "md:pl-4 md:pr-3"}`}
     >
-      <a
+      <Button
         href={primaryHref}
         onClick={() => setActive("primary")}
         aria-current={first ? "true" : undefined}
-        className={`${item} ${first ? itemActive : itemIdle}`}
+        variant={first ? "primary" : "ghost"}
+        className={first ? "" : "px-0"}
       >
         {primaryLabel}
         <Arrow shown={first} />
-      </a>
-      <a
+      </Button>
+      <Button
         href={secondaryHref}
         onClick={() => setActive("secondary")}
         aria-current={!first ? "true" : undefined}
-        className={`${item} ${!first ? itemActive : itemIdle}`}
+        variant={!first ? "primary" : "ghost"}
+        className={!first ? "" : "px-0"}
       >
         {secondaryLabel}
         <Arrow shown={!first} />
-      </a>
+      </Button>
     </div>
   );
 }

@@ -13,15 +13,17 @@ import * as ButtonStories from "./Button.stories";
 
 <Controls of={ButtonStories.Playground} />
 
-Значення за замовчуванням: `variant="primary"`, `size="lg"`. Усі стандартні атрибути `<button>` (`onClick`, `type`, `disabled`) або `<a>` (`href`, `target`) працюють як зазвичай. Тип кнопки за замовчуванням `button`.
+Значення за замовчуванням: `variant="primary"`, `size="lg"`. Усі стандартні атрибути `<button>` (`onClick`, `type`) або `<a>` (`href`, `target`) працюють як зазвичай. Тип кнопки за замовчуванням `button`. Вимкнути кнопку можна параметром `disabled`, а пояснення для скрінрідера передати в `disabledReason`.
 
 ## Варіанти і стани
 
 - **primary:** заливка `ink`, текст `surface`. Для головної дії на екрані.
+- **ghost:** лише текст без заливки й рамки, при наведенні світлішає. Для неактивної кнопки в CtaSwitch.
 - **secondary:** без заливки, рамка `ink-muted`, текст `ink`. Для другої дії поруч із головною.
 - **size lg:** за макетом Figma, для великих кнопок (відступ 24, текст `text-lead`).
 - **size md:** щільніша, для місць із малим простором (текст `text-body`).
 - **Стани:** hover (заливка `accent`, рамка `ink`), pressed (повертається темна заливка, одразу), focus (контур `ink` при навігації клавішею Tab), disabled (`ink` з прозорістю: `bg-ink/20`, `text-ink/50`, не реагує на мишу). Зміна стану триває 600 мс.
+- **Вимкнена кнопка:** робиться через `aria-disabled`, а не атрибут `disabled`. Вона лишається в порядку Tab, дія не виконується, а скрінрідер прочитає пояснення з `disabledReason` (воно прив'язане через `aria-describedby`).
 
 ## Токени
 
@@ -42,5 +44,5 @@ import { Button } from "@/components/Button";
 
 <Button>Дивитись роботи</Button>
 <Button variant="secondary" href="#contacts">Обговорити проєкт</Button>
-<Button size="md" disabled>Недоступна</Button>
+<Button size="md" disabled disabledReason="Спершу заповніть форму">Недоступна</Button>
 ```
