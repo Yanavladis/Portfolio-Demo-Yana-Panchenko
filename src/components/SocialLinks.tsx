@@ -116,7 +116,7 @@ export function SocialLinks({ links = defaultLinks }: SocialLinksProps) {
       </ul>
       <span
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-ink via-ink to-transparent"
+        className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-ink via-ink to-ink/0"
       />
     </div>
   );

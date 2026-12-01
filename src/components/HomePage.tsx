@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { AboutSection } from "./AboutSection";
 import { CaseCard } from "./CaseCard";
 import { CaseList } from "./CaseList";
 import { Chip } from "./Chip";
@@ -11,6 +12,7 @@ import { LanguageProvider, useLanguage } from "../i18n/LanguageProvider";
 import type { Lang } from "../i18n/dictionary";
 import heroBg from "../assets/hero-bg.webp";
 import heroBgTablet from "../assets/hero-bg-tablet.webp";
+import aboutCubes from "../assets/about-cubes.webp";
 import portrait from "../assets/portrait.webp";
 import caseFoxtrot from "../assets/case-foxtrot.jpg";
 import caseKinder from "../assets/case-kinder.jpg";
@@ -190,6 +192,27 @@ function Cases() {
   );
 }
 
+function About() {
+  const { t } = useLanguage();
+  return (
+    <AboutSection
+      title={t("about.title")}
+      name={t("about.name")}
+      role={t("about.role")}
+      text={t("about.text")}
+      stats={([1, 2, 3] as const).map((n) => ({
+        value: t(`about.stat${n}.value`),
+        label: t(`about.stat${n}.label`),
+      }))}
+      principles={([1, 2, 3] as const).map((n) => ({
+        title: t(`about.p${n}.title`),
+        text: t(`about.p${n}.text`),
+      }))}
+      image={aboutCubes}
+    />
+  );
+}
+
 function Page() {
   const { t, lang, setLang } = useLanguage();
   const onLangChange = (next: Lang) => setLang(next);
@@ -229,6 +252,7 @@ function Page() {
         <main>
           <Hero />
           <Cases />
+          <About />
         </main>
       </div>
     </div>

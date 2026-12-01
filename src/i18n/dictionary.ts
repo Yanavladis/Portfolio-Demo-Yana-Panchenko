@@ -42,6 +42,26 @@ export const dictionary = {
     "cases.start": "Це початок списку",
     "cases.end": "Це кінець списку",
     "cases.list": "Список кейсів",
+    "about.title": "Про мене",
+    "about.name": "Яна Панченко",
+    "about.role": "UX/UI Дизайнер",
+    "about.text":
+      "Мій шлях у дизайні базується на унікальному фундаменті: 8 років власного бізнесу в ритейлі. Це дає мені глибоке розуміння комерційних цілей, болів підприємців, поведінки покупців та бізнес-процесів ізсередини.",
+    "about.stat1.value": "8",
+    "about.stat1.label": "років власного бізнесу в ритейлі",
+    "about.stat2.value": "5",
+    "about.stat2.label": "проєктів",
+    "about.stat3.value": "1,5",
+    "about.stat3.label": "року в UX/UI",
+    "about.p1.title": "Бізнес-мислення",
+    "about.p1.text":
+      "Дивлюся на проєкт очима власника, фокусуючись на зручності користувача та прибутку компанії.",
+    "about.p2.title": "Естетика і функціональність",
+    "about.p2.text":
+      "Поєдную привабливий візуальний стиль з інтуїтивно зрозумілою логікою.",
+    "about.p3.title": "Комунікація та відповідальність",
+    "about.p3.text":
+      "Завжди на зв'язку, дотримуюся дедлайнів та супроводжую проєкт на всіх етапах.",
     "page.title": "Яна Панченко — UX/UI дизайнер",
   },
   en: {
@@ -83,6 +103,26 @@ export const dictionary = {
     "cases.start": "This is the start of the list",
     "cases.end": "This is the end of the list",
     "cases.list": "List of case studies",
+    "about.title": "About me",
+    "about.name": "Yana Panchenko",
+    "about.role": "UX/UI Designer",
+    "about.text":
+      "My path in design rests on a unique foundation: 8 years of running my own retail business. It gives me a deep understanding of commercial goals, the pains of entrepreneurs, buyer behaviour and business processes from the inside.",
+    "about.stat1.value": "8",
+    "about.stat1.label": "years of my own retail business",
+    "about.stat2.value": "5",
+    "about.stat2.label": "projects",
+    "about.stat3.value": "1.5",
+    "about.stat3.label": "years in UX/UI",
+    "about.p1.title": "Business thinking",
+    "about.p1.text":
+      "I look at a project through the owner's eyes, focusing on user convenience and company profit.",
+    "about.p2.title": "Aesthetics and function",
+    "about.p2.text":
+      "I combine an attractive visual style with intuitive logic.",
+    "about.p3.title": "Communication and responsibility",
+    "about.p3.text":
+      "Always in touch, I keep deadlines and support the project at every stage.",
     "page.title": "Yana Panchenko — UX/UI designer",
   },
 } as const satisfies Record<Lang, Record<string, string>>;
