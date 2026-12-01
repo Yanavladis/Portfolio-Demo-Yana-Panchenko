@@ -53,4 +53,5 @@
 ## Посилання
 
 - План сайту: `docs/PLAN.md`
+- Опис головної сторінки (секції, `id`, зміст, поведінка на ширинах): `docs/homepage.md`. Сторінку збирай за ним.
 - Storybook опубліковано разом із сайтом: `https://portfolio-demo-yana-panchenko.vercel.app/storybook/` (збірка в `public/storybook`, у git не потрапляє).
