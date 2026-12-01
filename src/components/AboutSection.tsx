@@ -50,7 +50,7 @@ export function AboutSection({
     <section
       id="about"
       aria-labelledby="about-title"
-      className="edge-fade relative z-3 mx-4 mt-8 mb-8 rounded-card bg-linear-to-b from-surface/30 to-canvas/70 p-4 shadow-cases backdrop-blur-md max-md:px-3 md:max-xl:mx-tablet-margin md:max-xl:px-card-pad md:max-xl:py-section xl:mx-page xl:px-card-pad xl:py-section"
+      className="edge-fade relative z-3 mx-4 mt-8 mb-8 rounded-card p-4 max-md:px-3 md:max-xl:mx-tablet-margin md:max-xl:px-card-pad md:max-xl:py-section xl:mx-page xl:px-card-pad xl:py-section"
     >
       <div className="mb-6 flex items-center justify-between gap-4 rule-b pb-3 xl:mb-about-stats">
         <h2
@@ -61,48 +61,53 @@ export function AboutSection({
         </h2>
         <Star className="size-8 shrink-0 max-md:size-6" />
       </div>
-      <dl className="mb-8 grid grid-cols-3 gap-4 max-md:mb-6 xl:mb-about-body">
-        {stats.map((stat) => (
-          <div
-            key={stat.label}
-            className="flex flex-col gap-2 xl:flex-row xl:items-end xl:gap-3"
-          >
-            <dd className="order-1 flex items-start gap-1 text-title max-xl:text-heading max-md:text-lead">
-              <span aria-hidden="true" className="mt-2 size-2 shrink-0 bg-ink-muted" />
-              {stat.value}
-            </dd>
-            <dt className="order-2 text-caption uppercase max-md:text-micro xl:pb-2">
-              {stat.label}
-            </dt>
-          </div>
-        ))}
-      </dl>
-      <div className="grid grid-cols-1 gap-8 max-md:gap-6 xl:grid-cols-12 xl:gap-gutter">
-        <Image
-          src={image}
-          alt=""
-          className="aspect-square w-full rounded-card object-cover xl:col-span-4 xl:aspect-auto xl:h-full"
-        />
-        <div className="flex flex-col gap-6 xl:col-span-4 xl:justify-between">
-          <p className="text-heading max-md:text-lead">
-            {name}
-            <br />
-            <span className="w-max bg-linear-to-r from-ink-muted to-ink bg-clip-text text-transparent">
-              {role}
-            </span>
-          </p>
-          <p className="text-lead max-md:text-label/5">{text}</p>
-        </div>
-        <ul className="flex flex-col gap-6 max-md:gap-4 xl:col-span-4 xl:justify-between">
-          {principles.map((item) => (
-            <li key={item.title} className="flex flex-col gap-2">
-              <h3 className="rule-b pb-2 text-label font-bold">
-                {item.title}
-              </h3>
-              <p className="text-caption max-md:text-micro">{item.text}</p>
-            </li>
+      <div className="xl:mx-auto xl:w-about">
+        <dl className="mb-8 grid grid-cols-2 gap-x-3 gap-y-4 max-md:mb-6 xl:mb-about-body xl:grid-cols-3 xl:gap-x-4">
+          {stats.map((stat, i) => (
+            <div
+              key={stat.label}
+              className={`flex items-start gap-2 ${i === 0 ? "max-xl:col-span-2" : ""}`}
+            >
+              <dd className="order-1 flex items-start gap-about-mark text-title max-md:text-heading">
+                <span
+                  aria-hidden="true"
+                  className="mt-4 size-2 shrink-0 bg-ink-muted max-md:mt-3"
+                />
+                {stat.value}
+              </dd>
+              <dt className="order-2 max-w-about-label pt-3 text-tag uppercase max-md:pt-2 max-md:text-micro">
+                {stat.label}
+              </dt>
+            </div>
           ))}
-        </ul>
+        </dl>
+        <div className="grid grid-cols-1 gap-8 max-md:gap-6 xl:h-about-columns xl:grid-cols-12 xl:gap-gutter">
+          <Image
+            src={image}
+            alt=""
+            className="mx-auto h-auto w-full object-contain max-md:w-4/5 md:max-xl:w-3/5 xl:col-span-4 xl:h-full xl:min-h-0 xl:object-left"
+          />
+          <div className="flex flex-col gap-6 xl:col-span-4 xl:justify-between">
+            <p className="text-heading max-xl:text-center max-md:text-lead">
+              {name}
+              <br />
+              <span className="w-max bg-linear-to-r from-ink-muted to-ink bg-clip-text text-transparent">
+                {role}
+              </span>
+            </p>
+            <p className="text-lead max-md:text-label/5">{text}</p>
+          </div>
+          <ul className="flex flex-col gap-6 max-md:gap-4 xl:col-span-4 xl:justify-between">
+            {principles.map((item) => (
+              <li key={item.title} className="flex flex-col gap-2">
+                <h3 className="rule-b pb-2 text-label font-bold">
+                  {item.title}
+                </h3>
+                <p className="text-caption max-md:text-micro">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
