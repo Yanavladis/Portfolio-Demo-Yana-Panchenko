@@ -49,6 +49,7 @@
   --text-title--line-height: 80px;
   --text-title--font-weight: 800;
   --text-title--letter-spacing: 0;
+  --tracking-caps: 0.02em;      /* підписи Caps_24 (Figma): великі літери, трекінг 2% */
   --text-label: 18px;           /* логотип і чипси на планшеті */
   --text-label--line-height: 24px;
   --text-label--font-weight: 500;
@@ -98,7 +99,7 @@
   --container-about: 1430px;      /* «Про мене»: ширина блоку з цифрами й колонками (десктоп) */
   --spacing-about-columns: 450px; /* «Про мене»: висота рядка з ілюстрацією й текстом (десктоп), разом із цифрами блок 650 */
   --spacing-about-mark: 10px;     /* «Про мене»: квадратик -> цифра */
-  --container-about-label: 192px; /* «Про мене»: ширина підпису біля цифри, переноситься на два рядки */
+  --container-about-label: 300px; /* «Про мене»: ширина підпису біля цифри, переноситься на два рядки */
   --spacing-gutter: 30px;         /* проміжок між колонками сітки */
   --spacing-card-title: 56px;     /* висота заголовка картки: два рядки */
   --container-page: 1920px;

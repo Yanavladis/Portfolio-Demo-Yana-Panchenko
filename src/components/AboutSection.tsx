@@ -68,14 +68,14 @@ export function AboutSection({
               key={stat.label}
               className={`flex items-start gap-2 ${i === 0 ? "max-xl:col-span-2" : ""}`}
             >
-              <dd className="order-1 flex items-start gap-about-mark text-title max-md:text-heading">
+              <dd className="order-1 flex items-start gap-about-mark text-title max-md:text-heading xl:text-display">
                 <span
                   aria-hidden="true"
-                  className="mt-4 size-2 shrink-0 bg-ink-muted max-md:mt-3"
+                  className="mt-3.5 size-2.5 shrink-0 bg-accent max-md:mt-2.5 max-md:size-2 xl:mt-5 xl:size-3"
                 />
                 {stat.value}
               </dd>
-              <dt className="order-2 max-w-about-label pt-3 text-tag uppercase max-md:pt-2 max-md:text-micro">
+              <dt className="order-2 max-w-about-label pt-3 text-tag uppercase max-md:pt-2 max-md:text-micro xl:pt-4 xl:text-lead xl:tracking-caps">
                 {stat.label}
               </dt>
             </div>
