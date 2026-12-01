@@ -71,7 +71,7 @@ export function AboutSection({
               <dd className="order-1 flex items-start gap-about-mark text-title max-md:text-heading xl:text-display">
                 <span
                   aria-hidden="true"
-                  className="mt-3.5 size-2.5 shrink-0 bg-accent max-md:mt-2.5 max-md:size-2 xl:mt-5 xl:size-3"
+                  className="mt-3.5 size-2.5 shrink-0 bg-ink-muted max-md:mt-2.5 max-md:size-2 xl:mt-5 xl:size-3"
                 />
                 {stat.value}
               </dd>
