@@ -31,6 +31,17 @@ export const dictionary = {
     "case3.title": "Лендінг для кав'ярні - Park Coffee",
     "case3.text":
       "Зручні сценарії бронювання столика та перегляду відгуків допомагають гостям швидко обрати час для візиту.",
+    "case4.title": "Сервіс для пошуку дитячих гуртків - Kinder Clubs",
+    "case4.text":
+      "Зроблено пошук та бронювання дитячих гуртків простим, швидким та наочним.",
+    "case5.title": "Мобільний застосунок для подорожей - TravelPlan",
+    "case5.text":
+      "Концепт застосунку для легкого планування подорожей і бронювання житла.",
+    "cases.prev": "Попередні кейси",
+    "cases.next": "Наступні кейси",
+    "cases.start": "Це початок списку",
+    "cases.end": "Це кінець списку",
+    "cases.list": "Список кейсів",
     "page.title": "Яна Панченко — UX/UI дизайнер",
   },
   en: {
@@ -61,6 +72,17 @@ export const dictionary = {
     "case3.title": "Landing page for a coffee shop - Park Coffee",
     "case3.text":
       "Convenient scenarios for booking a table and viewing reviews help guests quickly choose a time to visit.",
+    "case4.title": "Kids' clubs search service - Kinder Clubs",
+    "case4.text":
+      "Searching and booking kids' clubs made simple, fast and clear.",
+    "case5.title": "Mobile travel app - TravelPlan",
+    "case5.text":
+      "A concept of an app for easy trip planning and accommodation booking.",
+    "cases.prev": "Previous case studies",
+    "cases.next": "Next case studies",
+    "cases.start": "This is the start of the list",
+    "cases.end": "This is the end of the list",
+    "cases.list": "List of case studies",
     "page.title": "Yana Panchenko — UX/UI designer",
   },
 } as const satisfies Record<Lang, Record<string, string>>;

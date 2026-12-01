@@ -183,6 +183,32 @@ body {
   zoom: calc(100vw / 768px);
 }
 
+/* Список кейсів: картки в один ряд, решта за краєм, зсув вбік з прив'язкою. */
+@utility cases-track {
+  display: flex;
+  gap: var(--spacing-gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 8px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & > * {
+    flex: 0 0 calc((100% - 2 * var(--spacing-gutter)) / 3);
+    scroll-snap-align: start;
+  }
+  /* Планшет і мобільний: одна картка на всю ширину, сусідніх збоку не видно. */
+  @media (max-width: 1279px) {
+    & > * {
+      flex-basis: 100%;
+    }
+  }
+  @media (max-width: 767px) {
+    gap: 24px;
+  }
+}
+
 /* Те саме для мобільного: стіна завширшки 390, zoom = ширина вікна / 390. До md. */
 @utility mobile-stage {
   width: 390px;
