@@ -106,14 +106,14 @@ export function ServicesSection({
       className="relative z-3 mx-4 mt-8 mb-8 rounded-card p-4 max-md:px-3 md:max-xl:mx-tablet-margin md:max-xl:px-card-pad md:max-xl:py-section xl:mx-page xl:px-card-pad xl:py-section"
     >
       <div className="grid grid-cols-1 gap-10 xl:grid-cols-12 xl:items-stretch xl:gap-x-gutter">
-        <div className="xl:col-span-6">
+        <div className="flex flex-col xl:col-span-6">
           <PartTitle id="services-title">{servicesTitle}</PartTitle>
-          <ul className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-x-gutter xl:gap-y-10">
+          <ul className="grid flex-1 grid-cols-1 gap-8 md:grid-cols-2 md:gap-x-gutter xl:content-between xl:gap-y-10">
             {services.map((item) => (
               <li key={item.title} className="flex items-start gap-4">
                 <span
                   aria-hidden="true"
-                  className="flex size-14 shrink-0 items-center justify-center rounded-control bg-accent text-ink [&>svg]:size-7"
+                  className="flex size-14 shrink-0 items-center justify-center rounded-control border-2 border-ink-muted bg-accent text-ink [&>svg]:size-7"
                 >
                   {item.icon}
                 </span>
@@ -154,7 +154,7 @@ export function ServicesSection({
             </span>
             <div className="flex flex-col items-start">
               <h3 className="mb-2 text-body font-bold">{certificateTitle}</h3>
-              <p className="mb-4 text-caption font-medium">{certificateText}</p>
+              <p className="mb-4 text-label font-medium">{certificateText}</p>
               <Button
                 href={certificateHref}
                 size="md"

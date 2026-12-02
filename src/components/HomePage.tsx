@@ -235,7 +235,7 @@ const SERVICE_ICONS = [
     <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
   </ServiceIcon>,
   <ServiceIcon key="s4">
-    <path d="M3 3l7.1 17.5 2.5-7.4 7.4-2.5L3 3z" />
+    <path transform="translate(1 1)" d="M3 3l7.1 17.5 2.5-7.4 7.4-2.5L3 3z" />
   </ServiceIcon>,
   <ServiceIcon key="s5">
     <path d="M12 2l10 5-10 5L2 7l10-5z" />
