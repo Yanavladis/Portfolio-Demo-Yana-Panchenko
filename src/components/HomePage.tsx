@@ -336,8 +336,8 @@ function Page() {
         <main>
           <Hero />
           <Cases />
-          <Services />
           <About />
+          <Services />
         </main>
       </div>
     </div>

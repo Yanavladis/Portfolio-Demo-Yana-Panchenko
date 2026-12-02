@@ -50,7 +50,7 @@ export function AboutSection({
     <section
       id="about"
       aria-labelledby="about-title"
-      className="edge-fade relative z-3 mx-4 mt-8 mb-8 rounded-card p-4 max-md:px-3 md:max-xl:mx-tablet-margin md:max-xl:px-card-pad md:max-xl:py-section xl:mx-page xl:px-card-pad xl:py-section"
+      className="relative z-3 mx-4 mt-8 mb-8 rounded-card p-4 max-md:px-3 md:max-xl:mx-tablet-margin md:max-xl:px-card-pad md:max-xl:py-section xl:mx-page xl:px-card-pad xl:py-section"
     >
       <div className="mb-6 flex items-center justify-between gap-4 rule-b pb-3 xl:mb-about-stats">
         <h2
