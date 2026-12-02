@@ -105,7 +105,7 @@ export function ServicesSection({
       aria-labelledby="services-title"
       className="relative z-3 mx-4 mt-8 mb-8 rounded-card p-4 max-md:px-3 md:max-xl:mx-tablet-margin md:max-xl:px-card-pad md:max-xl:py-section xl:mx-page xl:px-card-pad xl:py-section"
     >
-      <div className="grid grid-cols-1 gap-10 xl:mx-auto xl:w-about xl:grid-cols-12 xl:items-stretch xl:gap-x-gutter">
+      <div className="grid grid-cols-1 gap-10 xl:grid-cols-12 xl:items-stretch xl:gap-x-gutter">
         <div className="xl:col-span-6">
           <PartTitle id="services-title">{servicesTitle}</PartTitle>
           <ul className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-x-gutter xl:gap-y-10">
