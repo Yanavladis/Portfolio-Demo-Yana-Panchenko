@@ -211,7 +211,7 @@ function ServiceIcon({ children }: { children: React.ReactNode }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="1.25"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
@@ -243,7 +243,11 @@ const SERVICE_ICONS = [
     <path d="M2 17l10 5 10-5" />
   </ServiceIcon>,
   <ServiceIcon key="s6">
-    <path d="M6 2v20M18 2v20M2 6h20M2 18h20" />
+    <path d="M6.5 5h11M6.5 19h11M5 6.5v11M19 6.5v11" />
+    <rect x="2.5" y="2.5" width="3.5" height="3.5" />
+    <rect x="18" y="2.5" width="3.5" height="3.5" />
+    <rect x="2.5" y="18" width="3.5" height="3.5" />
+    <rect x="18" y="18" width="3.5" height="3.5" />
   </ServiceIcon>,
 ];
 

@@ -113,7 +113,7 @@ export function ServicesSection({
               <li key={item.title} className="flex items-start gap-4">
                 <span
                   aria-hidden="true"
-                  className="flex size-14 shrink-0 items-center justify-center rounded-control border-2 border-ink-muted bg-accent text-ink [&>svg]:size-7"
+                  className="size-[54px] shrink-0 text-ink-muted max-md:size-12 [&>svg]:size-full"
                 >
                   {item.icon}
                 </span>
