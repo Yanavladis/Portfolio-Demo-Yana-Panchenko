@@ -62,6 +62,29 @@ export const dictionary = {
     "about.p3.title": "Комунікація та відповідальність",
     "about.p3.text":
       "Завжди на зв'язку, дотримуюся дедлайнів та супроводжую проєкт на всіх етапах.",
+    "services.title": "Послуги",
+    "services.s1.title": "UI/UX Дизайн",
+    "services.s1.text":
+      "Створення інтуїтивно зрозумілих, орієнтованих на користувача інтерфейсів, що залучають та приносять задоволення.",
+    "services.s2.title": "Вебдизайн",
+    "services.s2.text":
+      "Побудова масштабованих дизайн-систем, що забезпечують цілісність та ефективність.",
+    "services.s3.title": "Брендинг",
+    "services.s3.text":
+      "Побудова візуальної айдентики, яка об'єднує, надихає та залишає незабутнє враження.",
+    "services.s4.title": "Інтерактивний дизайн",
+    "services.s4.text":
+      "Створення плавної, осмисленої взаємодії, що покращує користувацький досвід.",
+    "services.s5.title": "Дизайн-системи",
+    "services.s5.text":
+      "Побудова візуальних дизайн-систем, що забезпечують цілісність та ефективність.",
+    "services.s6.title": "Прототипування",
+    "services.s6.text":
+      "Перетворення ідей на інтерактивні прототипи для швидкої перевірки.",
+    "tools.title": "Інструменти",
+    "certificate.title": "Сертифікат",
+    "certificate.text": "Курси UX/UI Дизайн від GoIT",
+    "certificate.button": "Переглянути сертифікат",
     "page.title": "Яна Панченко — UX/UI дизайнер",
   },
   en: {
@@ -123,6 +146,29 @@ export const dictionary = {
     "about.p3.title": "Communication and responsibility",
     "about.p3.text":
       "Always in touch, I keep deadlines and support the project at every stage.",
+    "services.title": "Services",
+    "services.s1.title": "UI/UX design",
+    "services.s1.text":
+      "Creating intuitive, user-focused interfaces that engage and delight.",
+    "services.s2.title": "Web design",
+    "services.s2.text":
+      "Building scalable design systems that keep products consistent and efficient.",
+    "services.s3.title": "Branding",
+    "services.s3.text":
+      "Building a visual identity that unites, inspires and leaves a lasting impression.",
+    "services.s4.title": "Interactive design",
+    "services.s4.text":
+      "Creating smooth, meaningful interactions that improve the user experience.",
+    "services.s5.title": "Design systems",
+    "services.s5.text":
+      "Building visual design systems that ensure consistency and efficiency.",
+    "services.s6.title": "Prototyping",
+    "services.s6.text":
+      "Turning ideas into interactive prototypes for quick validation.",
+    "tools.title": "Tools",
+    "certificate.title": "Certificate",
+    "certificate.text": "UX/UI Design courses by GoIT",
+    "certificate.button": "View certificate",
     "page.title": "Yana Panchenko — UX/UI designer",
   },
 } as const satisfies Record<Lang, Record<string, string>>;
