@@ -132,40 +132,42 @@ export function ServicesSection({
             className="grid flex-1 grid-cols-2 content-between gap-x-4 gap-y-6 rounded-card bg-surface/45 p-4 md:p-8"
           >
             {tools.map((tool) => (
-              <li key={tool.name} className="flex items-center gap-3">
+              <li key={tool.name} className="flex min-w-0 items-center gap-3 max-md:gap-2">
                 <span
                   aria-hidden="true"
-                  className="flex size-12 shrink-0 items-center justify-center text-ink-muted [&>svg]:size-12"
+                  className="box-border flex size-12 shrink-0 items-center justify-center border-2 border-ink-muted text-ink-muted max-md:size-10 [&>svg]:size-full"
                 >
                   {tool.icon}
                 </span>
-                <span className="text-body font-bold">
+                <span className="min-w-0 text-body font-bold max-md:text-caption">
                   {tool.name}
                 </span>
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex items-start gap-6 rounded-card bg-accent p-4 max-md:flex-col max-md:gap-4 md:p-8">
+          <div className="mt-6 grid grid-cols-[auto_1fr] items-start gap-x-4 rounded-card bg-accent p-4 md:gap-x-6 md:p-8">
             <span
               aria-hidden="true"
-              className="flex size-14 shrink-0 items-center justify-center rounded-control bg-ink text-surface"
+              className="flex size-14 shrink-0 items-center justify-center rounded-control bg-ink text-surface md:row-span-3"
             >
               <CertificateIcon />
             </span>
-            <div className="flex flex-col items-start">
-              <h3 className="mb-2 text-body font-bold">{certificateTitle}</h3>
-              <p className="mb-4 text-label font-medium">{certificateText}</p>
-              <Button
-                href={certificateHref}
-                size="md"
-                className="max-md:px-3 max-md:text-caption"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {certificateButton}
-                <Arrow />
-              </Button>
-            </div>
+            <h3 className="self-center text-body font-bold md:mb-2 md:self-start">
+              {certificateTitle}
+            </h3>
+            <p className="col-span-2 mt-4 mb-4 text-label font-medium md:col-span-1 md:col-start-2 md:mt-0">
+              {certificateText}
+            </p>
+            <Button
+              href={certificateHref}
+              size="md"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="col-span-2 justify-self-start max-md:px-3 max-md:text-caption md:col-span-1 md:col-start-2"
+            >
+              {certificateButton}
+              <Arrow />
+            </Button>
           </div>
         </div>
       </div>
