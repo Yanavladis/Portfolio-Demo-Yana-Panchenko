@@ -161,6 +161,7 @@
   --shadow-cta: 0 6px 14px rgb(80 40 120 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.35);
   --shadow-glass: inset 2px 2px 4px rgb(255 255 255 / 0.5), inset -2px -2px 4px rgb(255 255 255 / 0.15);
   --shadow-cases: 0 10px 40px rgb(90 60 140 / 0.1);
+  --shadow-process: 0 28px 44px rgb(113 68 143 / 0.28); /* картки секції «Процес» (як у макеті) */
 }
 
 /* Шрифт: змінна --font-montserrat задає next/font (src/app/fonts.ts) */

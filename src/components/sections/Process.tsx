@@ -37,7 +37,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
  * Секція «Процес» (id: process): сім кроків роботи карточками в перспективі.
- * Активна картка по центру, сусідні нахилені збоку. Картки самі змінюються кожні кілька секунд
+ * Активна картка по центру, менші сусідні збоку. Картки самі змінюються кожні кілька секунд
  * (пауза при клавіатурному фокусі, коли блок поза екраном і при «менше руху»; курсор і клік автопрогортання не зупиняють),
  * а ще гортаються кліком по бічній картці. Над картками великий підпис кроку у два рядки.
  */
@@ -46,7 +46,7 @@ export function Process() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(true);
-  const stageRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLUListElement>(null);
 
   const active = ((index % COUNT) + COUNT) % COUNT;
   const activeN = STEPS[active].n;
@@ -116,43 +116,45 @@ export function Process() {
           </span>
         </p>
 
-        <div ref={stageRef} className="process-stage">
-          <ul aria-label={t("process.list")}>
-            {STEPS.map(({ n, image }, i) => {
-              const pos = ((i - active + 3 + COUNT) % COUNT) - 3;
-              const title = t(`process.s${n}.title`);
-              const text = t(`process.s${n}.text`);
-              return (
-                <li key={n} data-pos={pos} className="process-card">
-                  {pos === 0 ? (
+        <ul
+          ref={stageRef}
+          aria-label={t("process.list")}
+          className="process-stage"
+        >
+          {STEPS.map(({ n, image }, i) => {
+            const pos = ((i - active + 3 + COUNT) % COUNT) - 3;
+            const title = t(`process.s${n}.title`);
+            const text = t(`process.s${n}.text`);
+            return (
+              <li key={n} data-pos={pos} className="process-card">
+                {pos === 0 ? (
+                  <Image
+                    src={image}
+                    alt={`${n} / ${COUNT}. ${title}. ${text}`}
+                    sizes="(max-width: 767px) 240px, (max-width: 1279px) 300px, 420px"
+                    draggable={false}
+                    className="size-full select-none rounded-card shadow-process"
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    aria-label={`${t("process.goto")} ${n}: ${title}`}
+                    onClick={() => setIndex((cur) => cur + pos)}
+                    className="size-full cursor-pointer rounded-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  >
                     <Image
                       src={image}
-                      alt={`${n} / ${COUNT}. ${title}. ${text}`}
+                      alt=""
                       sizes="(max-width: 767px) 240px, (max-width: 1279px) 300px, 420px"
                       draggable={false}
-                      className="size-full select-none rounded-card shadow-cases"
+                      className="size-full select-none rounded-card shadow-process"
                     />
-                  ) : (
-                    <button
-                      type="button"
-                      aria-label={`${t("process.goto")} ${n}: ${title}`}
-                      onClick={() => setIndex((cur) => cur + pos)}
-                      className="size-full cursor-pointer rounded-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                    >
-                      <Image
-                        src={image}
-                        alt=""
-                        sizes="(max-width: 767px) 240px, (max-width: 1279px) 300px, 420px"
-                        draggable={false}
-                        className="size-full select-none rounded-card shadow-cases"
-                      />
-                    </button>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+                  </button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
 
         <div className="mt-6 flex items-center justify-between gap-6 xl:mt-8">
           <div className="flex min-w-0 flex-1 items-center gap-6">
