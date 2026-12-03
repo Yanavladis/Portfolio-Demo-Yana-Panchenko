@@ -130,25 +130,11 @@ export function Process() {
                 {pos === 0 ? (
                   <div className="process-face">
                     <Image
-                      src={bg}
-                      alt=""
-                      sizes="420px"
-                      draggable={false}
-                      className="absolute inset-0 size-full scale-125 object-cover blur-md"
-                      style={{
-                        objectPosition: `${(n * 37) % 100}% ${(n * 53) % 100}%`,
-                      }}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-surface/35"
-                    />
-                    <Image
                       src={image}
                       alt=""
                       sizes="(max-width: 767px) 240px, (max-width: 1279px) 300px, 420px"
                       draggable={false}
-                      className="relative size-full select-none"
+                      className="size-full select-none"
                     />
                     <div className="process-card-text">
                       <p className="process-card-title">
@@ -167,25 +153,11 @@ export function Process() {
                   >
                     <span aria-hidden="true" className="process-face">
                       <Image
-                        src={bg}
-                        alt=""
-                        sizes="420px"
-                        draggable={false}
-                        className="absolute inset-0 size-full scale-125 object-cover blur-md"
-                        style={{
-                          objectPosition: `${(n * 37) % 100}% ${(n * 53) % 100}%`,
-                        }}
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-surface/35"
-                      />
-                      <Image
                         src={image}
                         alt=""
                         sizes="(max-width: 767px) 240px, (max-width: 1279px) 300px, 420px"
                         draggable={false}
-                        className="relative size-full select-none"
+                        className="size-full select-none"
                       />
                       <span className="process-card-text block">
                         <span className="process-card-title block">
