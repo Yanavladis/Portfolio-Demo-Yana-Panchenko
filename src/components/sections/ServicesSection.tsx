@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Button } from "./Button";
+import { Button } from "../Button";
 
 export type ServiceItem = {
   /** Назва послуги. */
@@ -103,7 +103,7 @@ export function ServicesSection({
     <section
       id="services"
       aria-labelledby="services-title"
-      className="relative z-3 mx-4 mt-8 mb-8 rounded-card p-4 max-md:px-3 md:max-xl:mx-tablet-margin md:max-xl:px-card-pad md:max-xl:py-section xl:mx-page xl:px-card-pad xl:py-section"
+      className="relative z-3 mx-4 mt-sections rounded-card p-4 max-md:px-3 md:max-xl:mx-tablet-margin md:max-xl:px-card-pad md:max-xl:py-section xl:mx-auto xl:max-w-content xl:px-card-pad xl:py-section"
     >
       <div className="grid grid-cols-1 gap-10 xl:grid-cols-12 xl:items-stretch xl:gap-x-gutter">
         <div className="flex flex-col xl:col-span-6">
@@ -113,7 +113,7 @@ export function ServicesSection({
               <li key={item.title} className="flex items-start gap-4">
                 <span
                   aria-hidden="true"
-                  className="size-[54px] shrink-0 text-ink-muted max-md:size-12 [&>svg]:size-full"
+                  className="size-service-icon shrink-0 text-ink-muted max-md:size-12"
                 >
                   {item.icon}
                 </span>
@@ -135,7 +135,7 @@ export function ServicesSection({
               <li key={tool.name} className="flex min-w-0 items-center gap-3 max-md:gap-2">
                 <span
                   aria-hidden="true"
-                  className="box-border flex size-12 shrink-0 items-center justify-center border-2 border-ink-muted text-ink-muted max-md:size-10 [&>svg]:size-full"
+                  className="box-border flex size-12 shrink-0 items-center justify-center border-2 border-ink-muted text-ink-muted max-md:size-10"
                 >
                   {tool.icon}
                 </span>
@@ -145,7 +145,7 @@ export function ServicesSection({
               </li>
             ))}
           </ul>
-          <div className="mt-6 grid grid-cols-[auto_1fr] items-start gap-x-4 rounded-card bg-accent p-4 md:gap-x-6 md:p-8">
+          <div className="mt-6 grid grid-cols-icon-text items-start gap-x-4 rounded-card bg-accent p-4 md:gap-x-6 md:p-8">
             <span
               aria-hidden="true"
               className="flex size-14 shrink-0 items-center justify-center rounded-control bg-ink text-surface md:row-span-3"
