@@ -15,7 +15,7 @@ import card6 from "../../assets/process-06.webp";
 import card7 from "../../assets/process-07.webp";
 
 /**
- * Кроки процесу в порядку показу. Картинки картки (фон, іконка, номер, заголовок, текст) намальовані у Figma.
+ * Кроки процесу в порядку показу. Картинка картки (рамка, іконка, номер) намальована у Figma, а заголовок і текст виводяться кодом, тому перекладаються.
  * Щоб додати крок: додай картинку, рядок сюди й ключі `process.sN.title/text/cap1/cap2` у словник.
  */
 const STEPS = [
@@ -128,13 +128,36 @@ export function Process() {
             return (
               <li key={n} data-pos={pos} className="process-card">
                 {pos === 0 ? (
-                  <Image
-                    src={image}
-                    alt={`${n} / ${COUNT}. ${title}. ${text}`}
-                    sizes="(max-width: 767px) 240px, (max-width: 1279px) 300px, 420px"
-                    draggable={false}
-                    className="size-full select-none rounded-card shadow-process"
-                  />
+                  <div className="process-face">
+                    <Image
+                      src={bg}
+                      alt=""
+                      sizes="420px"
+                      draggable={false}
+                      className="absolute inset-0 size-full scale-125 object-cover blur-md"
+                      style={{
+                        objectPosition: `${(n * 37) % 100}% ${(n * 53) % 100}%`,
+                      }}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-surface/35"
+                    />
+                    <Image
+                      src={image}
+                      alt=""
+                      sizes="(max-width: 767px) 240px, (max-width: 1279px) 300px, 420px"
+                      draggable={false}
+                      className="relative size-full select-none"
+                    />
+                    <div className="process-card-text">
+                      <p className="process-card-title">
+                        <span className="sr-only">{`${n} / ${COUNT}. `}</span>
+                        {title}
+                      </p>
+                      <p className="process-card-body">{text}</p>
+                    </div>
+                  </div>
                 ) : (
                   <button
                     type="button"
@@ -142,13 +165,35 @@ export function Process() {
                     onClick={() => setIndex((cur) => cur + pos)}
                     className="size-full cursor-pointer rounded-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                   >
-                    <Image
-                      src={image}
-                      alt=""
-                      sizes="(max-width: 767px) 240px, (max-width: 1279px) 300px, 420px"
-                      draggable={false}
-                      className="size-full select-none rounded-card shadow-process"
-                    />
+                    <span aria-hidden="true" className="process-face">
+                      <Image
+                        src={bg}
+                        alt=""
+                        sizes="420px"
+                        draggable={false}
+                        className="absolute inset-0 size-full scale-125 object-cover blur-md"
+                        style={{
+                          objectPosition: `${(n * 37) % 100}% ${(n * 53) % 100}%`,
+                        }}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-surface/35"
+                      />
+                      <Image
+                        src={image}
+                        alt=""
+                        sizes="(max-width: 767px) 240px, (max-width: 1279px) 300px, 420px"
+                        draggable={false}
+                        className="relative size-full select-none"
+                      />
+                      <span className="process-card-text block">
+                        <span className="process-card-title block">
+                          {title}
+                        </span>
+                        <span className="process-card-body block">{text}</span>
+                      </span>
+                    </span>
                   </button>
                 )}
               </li>

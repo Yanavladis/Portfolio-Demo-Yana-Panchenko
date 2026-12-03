@@ -10,18 +10,18 @@
 @theme {
   /* Кольори */
   --color-*: initial;
-  --color-canvas: #d9c9ec;      /* тло сторінки */
-  --color-surface: #ffffff;     /* картки й поля */
-  --color-line: #836f9a;        /* декоративні лінії й рамки карток (колір сітки з Figma) */
-  --color-accent: #c5a1dd;      /* акцентний лавандовий (Violet у Figma) */
-  --color-ink: #140022;         /* заголовки, кнопки, основний текст (Darck Violet у Figma) */
-  --color-ink-muted: #71448f;   /* другорядний текст, межа поля й кнопки без заливки (Lite_Violet у Figma, контраст 4,6:1 на canvas) */
-  --color-danger: #a01e17;      /* помилка (контраст >= 4,5:1 на canvas і surface) */
+  --color-canvas: #d9c9ec; /* тло сторінки */
+  --color-surface: #ffffff; /* картки й поля */
+  --color-line: #836f9a; /* декоративні лінії й рамки карток (колір сітки з Figma) */
+  --color-accent: #c5a1dd; /* акцентний лавандовий (Violet у Figma) */
+  --color-ink: #140022; /* заголовки, кнопки, основний текст (Darck Violet у Figma) */
+  --color-ink-muted: #71448f; /* другорядний текст, межа поля й кнопки без заливки (Lite_Violet у Figma, контраст 4,6:1 на canvas) */
+  --color-danger: #a01e17; /* помилка (контраст >= 4,5:1 на canvas і surface) */
 
   /* Радіуси */
   --radius-*: initial;
-  --radius-control: 16px;       /* кнопки, поля */
-  --radius-card: 24px;          /* картки */
+  --radius-control: 16px; /* кнопки, поля */
+  --radius-card: 24px; /* картки */
 
   /* Розміри тексту: розмір + висота рядка + жирність + трекінг */
   --text-*: initial;
@@ -45,44 +45,44 @@
   --text-display--line-height: 128px;
   --text-display--font-weight: 800;
   --text-display--letter-spacing: 0;
-  --text-title: 72px;           /* заголовок першого екрана на планшеті */
+  --text-title: 72px; /* заголовок першого екрана на планшеті */
   --text-title--line-height: 80px;
   --text-title--font-weight: 800;
   --text-title--letter-spacing: 0;
-  --tracking-caps: 0.02em;      /* підписи Caps_24 (Figma): великі літери, трекінг 2% */
-  --text-label: 18px;           /* логотип і чипси на планшеті */
+  --tracking-caps: 0.02em; /* підписи Caps_24 (Figma): великі літери, трекінг 2% */
+  --text-label: 18px; /* логотип і чипси на планшеті */
   --text-label--line-height: 24px;
   --text-label--font-weight: 500;
   --text-label--letter-spacing: 0;
-  --text-tag: 14px;             /* підпис «Аналіз. Стратегія. Дизайн.» на планшеті */
+  --text-tag: 14px; /* підпис «Аналіз. Стратегія. Дизайн.» на планшеті */
   --text-tag--line-height: 16px;
   --text-tag--font-weight: 500;
   --text-tag--letter-spacing: 0;
-  --text-micro: 12px;           /* підпис біля заголовка на мобільному */
+  --text-micro: 12px; /* підпис біля заголовка на мобільному */
   --text-micro--line-height: 14px;
   --text-micro--font-weight: 500;
   --text-micro--letter-spacing: 0;
 
   /* Пропорції картинок */
-  --aspect-cover: 540 / 300;    /* обкладинка картки роботи */
+  --aspect-cover: 540 / 300; /* обкладинка картки роботи */
 
   /* Розміри макета 1920 px (перший екран). Беруться зі старого сайту. */
-  --spacing-page: 100px;          /* поля сторінки */
-  --spacing-menu: 64px;           /* проміжок між пунктами меню */
-  --spacing-block: 60px;          /* меню -> мова -> кнопка «Замовити» */
-  --spacing-header-top: 30px;     /* відступ шапки зверху */
-  --spacing-logo: 68px;           /* зірка логотипа */
-  --spacing-icon: 48px;           /* область іконки соцмережі */
-  --spacing-btn-height: 76px;     /* висота кнопки lg */
+  --spacing-page: 100px; /* поля сторінки */
+  --spacing-menu: 64px; /* проміжок між пунктами меню */
+  --spacing-block: 60px; /* меню -> мова -> кнопка «Замовити» */
+  --spacing-header-top: 30px; /* відступ шапки зверху */
+  --spacing-logo: 68px; /* зірка логотипа */
+  --spacing-icon: 48px; /* область іконки соцмережі */
+  --spacing-btn-height: 76px; /* висота кнопки lg */
   --spacing-chip-height: 70px;
   --spacing-chip-gap: 28px;
   --spacing-chips-width: 293px;
-  --spacing-hero-height: 1077px;  /* висота першого екрана до блоку кейсів */
-  --spacing-hero-top: 258px;      /* верх заголовка й чипсів */
-  --spacing-hero-gap: 148px;      /* підзаголовок -> кнопки */
+  --spacing-hero-height: 1077px; /* висота першого екрана до блоку кейсів */
+  --spacing-hero-top: 258px; /* верх заголовка й чипсів */
+  --spacing-hero-gap: 148px; /* підзаголовок -> кнопки */
   --spacing-lead-width: 704px;
   --spacing-tag-width: 112px;
-  --spacing-tag-x: 748px;         /* підпис «Аналіз. Стратегія. Дизайн.» від початку заголовка */
+  --spacing-tag-x: 748px; /* підпис «Аналіз. Стратегія. Дизайн.» від початку заголовка */
   --spacing-tag-y: 57px;
   --spacing-arrow: 60px;
   --spacing-arrow-x: 872px;
@@ -92,33 +92,33 @@
   --spacing-photo-top: 262px;
   --spacing-photo-right: 256px;
   --spacing-social-top: 943px;
-  --spacing-section: 40px;        /* верх і низ блоку кейсів */
-  --spacing-card-pad: 20px;       /* бічні відступи кейсів, відступ картинка -> заголовок */
-  --spacing-about-stats: 64px;    /* «Про мене»: лінія заголовка -> цифри (десктоп) */
-  --spacing-about-body: 120px;    /* «Про мене»: цифри -> ілюстрація й текст (десктоп) */
-  --container-about: 1430px;      /* «Про мене»: ширина блоку з цифрами й колонками (десктоп) */
+  --spacing-section: 40px; /* верх і низ блоку кейсів */
+  --spacing-card-pad: 20px; /* бічні відступи кейсів, відступ картинка -> заголовок */
+  --spacing-about-stats: 64px; /* «Про мене»: лінія заголовка -> цифри (десктоп) */
+  --spacing-about-body: 120px; /* «Про мене»: цифри -> ілюстрація й текст (десктоп) */
+  --container-about: 1430px; /* «Про мене»: ширина блоку з цифрами й колонками (десктоп) */
   --spacing-about-columns: 450px; /* «Про мене»: висота рядка з ілюстрацією й текстом (десктоп), разом із цифрами блок 650 */
-  --spacing-about-mark: 10px;     /* «Про мене»: квадратик -> цифра */
+  --spacing-about-mark: 10px; /* «Про мене»: квадратик -> цифра */
   --container-about-label: 300px; /* «Про мене»: ширина підпису біля цифри, переноситься на два рядки */
-  --spacing-gutter: 30px;         /* проміжок між колонками сітки */
-  --spacing-card-title: 56px;     /* висота заголовка картки: два рядки */
+  --spacing-gutter: 30px; /* проміжок між колонками сітки */
+  --spacing-card-title: 56px; /* висота заголовка картки: два рядки */
   --container-page: 1920px;
 
   /* Токени розкладки сторінок: ширина контенту й відстань між секціями.
      Лише для розкладки сторінок, не для компонентів. Сітка Figma: 12 колонок, поля 100, проміжок 30. */
-  --container-content: 1720px;    /* ширина контенту: 1920 мінус поля по 100 */
-  --spacing-service-icon: 54px;   /* «Послуги»: іконка послуги (десктоп і планшет), на мобільному 48 */
-  --spacing-sections: 32px;       /* відстань між секціями на сторінці */
+  --container-content: 1720px; /* ширина контенту: 1920 мінус поля по 100 */
+  --spacing-service-icon: 54px; /* «Послуги»: іконка послуги (десктоп і планшет), на мобільному 48 */
+  --spacing-sections: 32px; /* відстань між секціями на сторінці */
 
   /* Розміри планшетного макета 768 px (сітка Figma: 5 колонок, поля 40, проміжок 20).
      Вертикальні позиції рахуються від верху першого екрана (під шапкою). */
   --container-tablet: 768px;
-  --container-card-tablet: 540px;     /* ширина картки кейсу, по центру блоку */
-  --spacing-tablet-margin: 40px;      /* поля сторінки */
-  --spacing-btn-tablet: 56px;         /* висота ряду шапки й кнопки «Замовити» */
-  --spacing-title-top-tablet: 87px;   /* верх заголовка */
+  --container-card-tablet: 540px; /* ширина картки кейсу, по центру блоку */
+  --spacing-tablet-margin: 40px; /* поля сторінки */
+  --spacing-btn-tablet: 56px; /* висота ряду шапки й кнопки «Замовити» */
+  --spacing-title-top-tablet: 87px; /* верх заголовка */
   --spacing-lead-tablet-width: 400px;
-  --spacing-tag-tablet-x: 393px;      /* підпис від початку заголовка */
+  --spacing-tag-tablet-x: 393px; /* підпис від початку заголовка */
   --spacing-tag-tablet-y: 30px;
   --spacing-arrow-tablet: 43px;
   --spacing-arrow-tablet-x: 478px;
@@ -132,18 +132,18 @@
   --spacing-social-tablet-top: 938px;
   --spacing-hero-tablet-height: 1136px; /* висота першого екрана до блоку кейсів */
   --spacing-cases-tablet-top: 48px;
-  --spacing-bg-tablet-height: 1279px;  /* висота фонової картинки планшета */
-  --spacing-burger: 44px;              /* кнопка-бургер */
+  --spacing-bg-tablet-height: 1279px; /* висота фонової картинки планшета */
+  --spacing-burger: 44px; /* кнопка-бургер */
 
   /* Мобільний макет 390 px (до md): координати від верху першого екрана */
   --container-mobile: 390px;
-  --spacing-btn-mobile: 44px;          /* кнопка «Замовити» */
+  --spacing-btn-mobile: 44px; /* кнопка «Замовити» */
   --spacing-burger-mobile: 36px;
-  --spacing-title-top-mobile: 38px;    /* верх заголовка */
-  --spacing-tag-mobile-x: 257px;       /* підпис від початку заголовка */
+  --spacing-title-top-mobile: 38px; /* верх заголовка */
+  --spacing-tag-mobile-x: 257px; /* підпис від початку заголовка */
   --spacing-tag-mobile-y: 6px;
   --spacing-tag-mobile-width: 72px;
-  --spacing-bg-mobile-height: 880px;   /* висота фонової картинки мобільного */
+  --spacing-bg-mobile-height: 880px; /* висота фонової картинки мобільного */
   --spacing-arrow-mobile: 28px;
   --spacing-arrow-mobile-x: 328px;
   --spacing-arrow-mobile-y: 17px;
@@ -155,19 +155,23 @@
   --spacing-photo-mobile-right: -23px;
   --spacing-social-mobile-top: 495px;
   --spacing-hero-mobile-height: 694px; /* висота першого екрана до блоку кейсів */
-  --spacing-card-title-mobile: 40px;   /* висота заголовка картки: два рядки по 20 */
+  --spacing-card-title-mobile: 40px; /* висота заголовка картки: два рядки по 20 */
 
   /* Тіні */
-  --shadow-cta: 0 6px 14px rgb(80 40 120 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.35);
-  --shadow-glass: inset 2px 2px 4px rgb(255 255 255 / 0.5), inset -2px -2px 4px rgb(255 255 255 / 0.15);
+  --shadow-cta:
+    0 6px 14px rgb(80 40 120 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  --shadow-glass:
+    inset 2px 2px 4px rgb(255 255 255 / 0.5),
+    inset -2px -2px 4px rgb(255 255 255 / 0.15);
   --shadow-cases: 0 10px 40px rgb(90 60 140 / 0.1);
   --shadow-process: 0 28px 44px rgb(113 68 143 / 0.28); /* картки секції «Процес» (як у макеті) */
 }
 
 /* Шрифт: змінна --font-montserrat задає next/font (src/app/fonts.ts) */
 @theme inline {
-  --font-sans: var(--font-montserrat), "Segoe UI", system-ui, -apple-system,
-    Roboto, Arial, sans-serif;
+  --font-sans:
+    var(--font-montserrat), "Segoe UI", system-ui, -apple-system, Roboto, Arial,
+    sans-serif;
 }
 
 /* Сітка десктопу (Figma): 12 колонок, поля 100, проміжок 30, макет 1920 px */
@@ -206,7 +210,11 @@ body {
     inset-inline: 0;
     bottom: 0;
     height: 1px;
-    background: linear-gradient(to right, var(--color-ink) 50%, rgb(20 0 34 / 0));
+    background: linear-gradient(
+      to right,
+      var(--color-ink) 50%,
+      rgb(20 0 34 / 0)
+    );
   }
 }
 
@@ -251,10 +259,19 @@ body {
     padding: 1px;
     border-radius: inherit;
     pointer-events: none;
-    background: linear-gradient(90deg, var(--color-ink) 0%, var(--color-ink) 50%, rgb(20 0 34 / 0) 100%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    background: linear-gradient(
+      90deg,
+      var(--color-ink) 0%,
+      var(--color-ink) 50%,
+      rgb(20 0 34 / 0) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
   }
 }
 
@@ -290,7 +307,10 @@ body {
   height: 560px;
   margin-left: -210px;
   list-style: none;
-  transition: transform 1s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 1s;
+  container-type: inline-size;
+  transition:
+    transform 1s cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 1s;
   &[data-pos="0"] {
     z-index: 7;
   }
@@ -327,22 +347,28 @@ body {
     height: 400px;
     margin-left: -150px;
     &[data-pos="1"] {
-      transform: translateX(200px) translateZ(-100px) rotateY(-34deg) scale(0.86);
+      transform: translateX(200px) translateZ(-100px) rotateY(-34deg)
+        scale(0.86);
     }
     &[data-pos="-1"] {
-      transform: translateX(-200px) translateZ(-100px) rotateY(34deg) scale(0.86);
+      transform: translateX(-200px) translateZ(-100px) rotateY(34deg)
+        scale(0.86);
     }
     &[data-pos="2"] {
-      transform: translateX(285px) translateZ(-220px) rotateY(-46deg) scale(0.74);
+      transform: translateX(285px) translateZ(-220px) rotateY(-46deg)
+        scale(0.74);
     }
     &[data-pos="-2"] {
-      transform: translateX(-285px) translateZ(-220px) rotateY(46deg) scale(0.74);
+      transform: translateX(-285px) translateZ(-220px) rotateY(46deg)
+        scale(0.74);
     }
     &[data-pos="3"] {
-      transform: translateX(330px) translateZ(-320px) rotateY(-52deg) scale(0.64);
+      transform: translateX(330px) translateZ(-320px) rotateY(-52deg)
+        scale(0.64);
     }
     &[data-pos="-3"] {
-      transform: translateX(-330px) translateZ(-320px) rotateY(52deg) scale(0.64);
+      transform: translateX(-330px) translateZ(-320px) rotateY(52deg)
+        scale(0.64);
     }
   }
   @media (max-width: 767px) {
@@ -366,4 +392,34 @@ body {
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
+}
+
+/* Текст на картці «Процес»: розміри в частках ширини картки, щоб однаково виглядали на 240, 300 і 420 px */
+@utility process-face {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-canvas);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-process);
+}
+@utility process-card-text {
+  position: absolute;
+  left: 15.8cqw;
+  right: 12cqw;
+  top: 65%;
+  color: var(--color-ink);
+  text-align: left;
+}
+@utility process-card-title {
+  font-size: 5.4cqw;
+  font-weight: 700;
+  line-height: 1.2;
+}
+@utility process-card-body {
+  margin-top: 3.4cqw;
+  font-size: 4.4cqw;
+  line-height: 1.3;
 }
