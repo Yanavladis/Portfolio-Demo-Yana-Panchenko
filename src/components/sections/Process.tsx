@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Star } from "../Star";
 import { useLanguage } from "../../i18n/LanguageProvider";
 import bg from "../../assets/hero-bg.webp";
 import bgTablet from "../../assets/hero-bg-tablet.webp";
@@ -193,7 +192,6 @@ export function Process() {
               />
             </div>
           </div>
-          <Star tone="ink" className="size-8 shrink-0 max-md:size-6" />
         </div>
       </section>
     </div>

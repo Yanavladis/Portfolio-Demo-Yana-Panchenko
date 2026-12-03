@@ -150,7 +150,7 @@ export function Contact() {
             className="flex w-full flex-col gap-4 justify-center px-3 py-6 md:px-6 xl:p-8"
           >
             <div className="mb-2 flex flex-col items-center gap-4 text-center">
-              <Star tone="ink" className="size-8" />
+              <Star className="size-icon" />
               <h2
                 id="contact-title"
                 className="text-lead font-bold xl:text-heading"
