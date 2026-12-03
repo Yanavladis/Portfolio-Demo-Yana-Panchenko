@@ -38,7 +38,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 /**
  * Секція «Процес» (id: process): сім кроків роботи карточками в перспективі.
  * Активна картка по центру, сусідні нахилені збоку. Картки самі змінюються кожні кілька секунд
- * (пауза, поки на блоці курсор чи фокус, коли блок поза екраном і при «менше руху»),
+ * (пауза при клавіатурному фокусі, коли блок поза екраном і при «менше руху»; курсор і клік автопрогортання не зупиняють),
  * а ще гортаються кліком по бічній картці. Над картками великий підпис кроку у два рядки.
  */
 export function Process() {
@@ -88,9 +88,7 @@ export function Process() {
         id="process"
         aria-labelledby="process-title"
         className="relative z-3 mx-4 max-md:px-3 max-md:py-section md:max-xl:mx-tablet-margin md:max-xl:px-card-pad md:max-xl:py-section xl:mx-auto xl:max-w-content xl:px-card-pad xl:py-section"
-        onPointerEnter={() => setPaused(true)}
-        onPointerLeave={() => setPaused(false)}
-        onFocus={() => setPaused(true)}
+        onFocus={(e) => setPaused(e.target.matches(":focus-visible"))}
         onBlur={() => setPaused(false)}
       >
         <div className="mb-6 rule-b pb-3 xl:mb-8">
@@ -176,7 +174,7 @@ export function Process() {
               />
             </div>
           </div>
-          <Star gradient className="size-8 shrink-0 max-md:size-6" />
+          <Star tone="ink" className="size-8 shrink-0 max-md:size-6" />
         </div>
       </section>
     </div>
