@@ -133,7 +133,7 @@ export function Contact() {
       <section
         id="contact"
         aria-labelledby="contact-title"
-        className="relative z-3 mx-4 max-md:py-section md:max-xl:mx-tablet-margin md:max-xl:py-section xl:mx-auto xl:max-w-content xl:py-section"
+        className="relative z-3 mx-4 max-md:py-section md:max-xl:mx-tablet-margin md:max-xl:py-section xl:mx-auto xl:max-w-about xl:py-section"
       >
         <div className="grid gap-3 rounded-card bg-surface p-3 shadow-process md:grid-cols-2">
           <Image
