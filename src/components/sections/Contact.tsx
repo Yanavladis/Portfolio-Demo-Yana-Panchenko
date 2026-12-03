@@ -141,7 +141,7 @@ export function Contact() {
             alt={t("contact.note")}
             sizes="(max-width: 767px) 100vw, (max-width: 1279px) 340px, 860px"
             draggable={false}
-            className="h-72 w-full select-none rounded-card object-cover object-center md:h-full"
+            className="h-72 w-full select-none rounded-card object-cover object-center md:h-full xl:h-contact-photo"
           />
 
           <form

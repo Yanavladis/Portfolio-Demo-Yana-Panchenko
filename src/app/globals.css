@@ -80,6 +80,7 @@
   --spacing-hero-height: 1077px; /* висота першого екрана до блоку кейсів */
   --spacing-hero-top: 258px; /* верх заголовка й чипсів */
   --spacing-hero-gap: 148px; /* підзаголовок -> кнопки */
+  --spacing-contact-photo: 720px; /* «Заявка»: висота фото (і картки) на десктопі */
   --spacing-lead-width: 704px;
   --spacing-tag-width: 112px;
   --spacing-tag-x: 748px; /* підпис «Аналіз. Стратегія. Дизайн.» від початку заголовка */
