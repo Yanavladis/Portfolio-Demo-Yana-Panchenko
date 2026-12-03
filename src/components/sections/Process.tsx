@@ -103,7 +103,7 @@ export function Process() {
         {/* Підпис кроку: прикраса, зміст кроку є в картці, а для скрінрідерів нижче. */}
         <p
           aria-hidden="true"
-          className="mb-6 text-center text-lead uppercase md:text-heading xl:mb-8 xl:text-title"
+          className="mb-6 text-center text-lead font-extrabold uppercase md:text-heading xl:mb-8 xl:text-title"
         >
           <span
             key={activeN}
