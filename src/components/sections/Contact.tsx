@@ -6,6 +6,7 @@ import type { ChangeEvent, FormEvent } from "react";
 import { Button } from "../Button";
 import { Star } from "../Star";
 import { useLanguage } from "../../i18n/LanguageProvider";
+import { sendRequest } from "../../lib/sendRequest";
 import bg from "../../assets/hero-bg.webp";
 import bgTablet from "../../assets/hero-bg-tablet.webp";
 import photoUk from "../../assets/contact-photo.webp";
@@ -21,17 +22,6 @@ import {
 type Status = "idle" | "sending" | "success" | "failure";
 
 const EMPTY: RequestFields = { name: "", email: "", message: "" };
-
-/**
- * ВРЕМЕННА відправка: нічого нікуди не надсилає, лише чекає і каже «успіх».
- * На кроці з Resend цю функцію замінює Server Action, який перевіряє заявку ще раз (`validateRequest`)
- * і надсилає лист. Форма від цього не змінюється: їй потрібне лише `{ ok: boolean }`.
- */
-async function sendRequest(fields: RequestFields): Promise<{ ok: boolean }> {
-  void fields;
-  await new Promise((resolve) => setTimeout(resolve, 800));
-  return { ok: true };
-}
 
 const fieldClass = [
   "w-full rounded-control border-2 border-transparent bg-accent/15 px-4 py-3 text-body text-ink",
