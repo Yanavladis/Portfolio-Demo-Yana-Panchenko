@@ -30,7 +30,7 @@ const fieldClass = [
 ].join(" ");
 
 const labelClass = "mb-2 block text-body font-semibold";
-const messageClass = "mt-2 text-caption";
+const messageClass = "mt-hint text-caption";
 
 /**
  * Секція «Заявка» (id: contact): біла картка з фото (написом про відповідь протягом одного робочого дня) і формою «Ім’я, Ваша пошта, Повідомлення».
@@ -137,10 +137,10 @@ export function Contact() {
           <form
             noValidate
             onSubmit={onSubmit}
-            className="flex w-full flex-col gap-4 justify-center px-3 py-6 md:px-6 xl:p-8"
+            className="flex w-full flex-col justify-center gap-2 px-3 py-4 md:gap-4 md:px-6 md:py-6 xl:p-8"
           >
-            <div className="mb-2 flex flex-col items-center gap-4 text-center">
-              <Star className="size-icon" />
+            <div className="mb-2 flex flex-col items-center gap-2 text-center md:gap-4">
+              <Star className="size-8 md:size-icon" />
               <h2
                 id="contact-title"
                 className="text-lead font-bold xl:text-heading"
@@ -226,7 +226,7 @@ export function Contact() {
               <textarea
                 id={ids.message}
                 name="message"
-                rows={4}
+                rows={3}
                 value={values.message}
                 onChange={onChange("message")}
                 aria-invalid={errors.message ? true : undefined}
