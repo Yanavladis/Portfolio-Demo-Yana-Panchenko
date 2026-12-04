@@ -12,7 +12,7 @@ export function Footer() {
       className="relative z-3 mx-4 mt-sections flex flex-col items-center gap-4 pb-8 md:max-xl:mx-tablet-margin md:max-xl:flex-row md:max-xl:justify-between xl:mx-auto xl:max-w-content xl:flex-row xl:justify-between"
     >
       <p className="text-body font-semibold">
-        © {new Date().getFullYear()} {t("about.name")}
+        © 2026 {t("about.name")}
       </p>
       <SocialLinks />
     </footer>
