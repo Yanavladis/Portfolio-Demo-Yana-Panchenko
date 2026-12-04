@@ -1,0 +1,37 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as StarStories from "./Star.stories";
+
+<Meta of={StarStories} />
+
+# Star
+
+Зірка з логотипа: декоративна прикраса поруч із заголовками секцій («Заявка») і в шапці. Для скрінрідерів прихована (`aria-hidden`), сама по собі нічого не означає.
+
+<Canvas of={StarStories.Playground} />
+
+## Параметри
+
+<Controls of={StarStories.Playground} />
+
+`tone`: колір заливки, `accent` (за замовчуванням) або `ink` (темна). `className`: розмір і відступи, наприклад `size-icon` або `size-8`.
+
+## Варіанти і стани
+
+Два кольори, станів немає: компонент не інтерактивний.
+
+## Токени
+
+`fill-accent`, `fill-ink`, розмір задає батько через токени відступів (`size-icon`, `size-8`).
+
+## Коли використовувати
+
+- Як акцент над заголовком секції.
+- Не використовуйте як маркер списку чи іконку дії: для дій потрібен `Button`.
+
+## Як брати в код
+
+```tsx
+import { Star } from "@/components/Star";
+
+<Star className="size-icon" />
+```

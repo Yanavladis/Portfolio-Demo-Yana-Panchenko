@@ -36,10 +36,11 @@
 - `Button`: кнопка, варіанти `primary` і `secondary`, розміри `md` і `lg`.
 - `Chip`: чип з крапкою (місто, формат роботи).
 - `SocialLinks`: іконки LinkedIn, Instagram, Behance.
+- `Star`: декоративна зірка з логотипа, колір `accent` або `ink`.
 - `CtaSwitch`: перемикач двох кнопок на першому екрані.
 - `CaseCard`: картка кейсу (обкладинка, назва, опис).
 - `Header`: шапка (логотип, меню, мова UA/EN, кнопка «Замовити»).
-- `HomePage`: збирає сторінку з секцій у `src/components/sections/` (`Hero`, `Cases`, `About`, `Services`, `Contact`, `Footer`) і компонентів вище. Тексти UA/EN у `src/i18n/dictionary.ts`.
+- `HomePage`: збирає сторінку з секцій у `src/components/sections/` (`Hero`, `Cases`, `About`, `Services`, `Process`, `Contact`, `Footer`) і компонентів вище. Тексти UA/EN у `src/i18n/dictionary.ts`.
 
 ## Правила
 
@@ -52,6 +53,18 @@
 - Перед пушем перевіряй `npm run build` і `npm run lint`.
 - Ширини курсу в класах Tailwind: 375 без префікса, 768 `md:`, 1024 `lg:`, 1440 `xl:` (діє від 1280). `sm:` і `2xl:` не використовуємо.
 - Секції сторінки лежать у `src/components/sections/`, це не компоненти системи: історій у Storybook вони не потребують.
+
+## Форма заявки
+
+Секція `Contact` (`src/components/sections/Contact.tsx`) надсилає заявку листом через Resend.
+
+- Перевірка полів лежить в одному файлі `src/lib/validateRequest.ts`: її викликають і форма в браузері, і сервер.
+- Відправка: Server Action `src/lib/sendRequest.ts`. Він ще раз перевіряє заявку, відкидає заявки, де заповнене поле-пастка `details`, і надсилає лист на адресу з `CONTACT_TO_EMAIL`. Тема листа «Заявка з сайту від …», у тексті ім'я, пошта, дата й час, а відповідь іде на пошту з форми.
+- Ключ Resend: змінна `RESEND_API_KEY`, адреса отримувача: `CONTACT_TO_EMAIL`. Локально вони лежать у `.env.local`, на сайті в Vercel (Settings → Environment Variables). У коді, в історії комітів, у здачі й у змінних із префіксом `NEXT_PUBLIC_` ключа немає і бути не повинно.
+- Файли `.env*` в `.gitignore`, Git їх не відстежує. Не читати й не друкувати їх.
+- Правила дозволів у `.claude/settings.json` не змінювати.
+- Поки немає власного домену, лист іде від `onboarding@resend.dev` і лише на пошту власника акаунта Resend.
+- Тексти форми (підписи, підказка, помилки, успіх, збій) лежать у `src/i18n/dictionary.ts`, ключі `contact.*`.
 
 ## Посилання
 

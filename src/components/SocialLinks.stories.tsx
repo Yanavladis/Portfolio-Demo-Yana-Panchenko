@@ -8,9 +8,15 @@ const meta = {
   argTypes: { links: { control: "object" } },
   args: {
     links: [
-      { network: "linkedin", href: "#" },
-      { network: "instagram", href: "#" },
-      { network: "behance", href: "#" },
+      {
+        network: "linkedin",
+        href: "https://www.linkedin.com/in/yana-panchenko-designer",
+      },
+      {
+        network: "instagram",
+        href: "https://www.instagram.com/design_yanavladis",
+      },
+      { network: "behance", href: "https://www.behance.net/yanapanchenko2" },
     ],
   },
 } satisfies Meta<typeof SocialLinks>;

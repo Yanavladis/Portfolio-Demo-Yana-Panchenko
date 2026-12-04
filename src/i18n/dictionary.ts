@@ -141,7 +141,7 @@ export const dictionary = {
     "contact.summary": "Перевірте форму",
     "contact.sending": "Надсилаю…",
     "contact.success": "Дякую, заявку отримала. Відповім на вашу пошту протягом одного робочого дня",
-    "contact.failure": "Заявка не надіслалась. Спробуйте ще раз або напишіть мені на hello@example.com",
+    "contact.failure": "Заявка не надіслалась. Спробуйте ще раз або напишіть мені на yanavladis2026@gmail.com",
     "page.title": "Яна Панченко — UX/UI дизайнер",
   },
   en: {
@@ -282,7 +282,7 @@ export const dictionary = {
     "contact.summary": "Check the form",
     "contact.sending": "Sending…",
     "contact.success": "Thank you, I got your request. I will reply to your email within one business day",
-    "contact.failure": "The request was not sent. Please try again or write to me at hello@example.com",
+    "contact.failure": "The request was not sent. Please try again or write to me at yanavladis2026@gmail.com",
     "page.title": "Yana Panchenko — UX/UI designer",
   },
 } as const satisfies Record<Lang, Record<string, string>>;

@@ -9,8 +9,11 @@ import { validateRequest, type RequestFields } from "./validateRequest";
  * Ключ і адреса отримувача лежать у змінних середовища (.env.local на комп'ютері, Vercel → Environment Variables на сайті).
  */
 export async function sendRequest(
-  fields: RequestFields,
+  fields: RequestFields & { details?: string },
 ): Promise<{ ok: boolean }> {
+  // Поле-пастка заповнене: це бот. Відповідаємо «успіхом», але лист не надсилаємо.
+  if (fields.details) return { ok: true };
+
   // Перевірка в браузері обходиться, тому сервер перевіряє заявку ще раз.
   if (Object.keys(validateRequest(fields)).length > 0) return { ok: false };
 
@@ -27,6 +30,13 @@ export async function sendRequest(
   const name = fields.name.trim();
   const email = fields.email.trim();
   const message = fields.message.trim();
+  // У темі листа не буває переносів рядка, інакше в неї можна підсунути зайві заголовки.
+  const subjectName = name.replace(/[\r\n]+/g, " ").slice(0, 100);
+  const sent = new Date().toLocaleString("uk-UA", {
+    timeZone: "Europe/Kyiv",
+    dateStyle: "short",
+    timeStyle: "short",
+  });
 
   try {
     const resend = new Resend(apiKey);
@@ -35,9 +45,10 @@ export async function sendRequest(
       // й лише на пошту власника акаунта.
       from: "Портфоліо <onboarding@resend.dev>",
       to,
+      // Відповідь на лист іде на пошту з форми.
       replyTo: email,
-      subject: "Нова заявка з портфоліо",
-      text: `Ім'я: ${name}\nПошта: ${email}\n\n${message}`,
+      subject: `Заявка з сайту від ${subjectName}`,
+      text: `Ім'я: ${name}\nПошта: ${email}\nДата й час: ${sent}\n\n${message}`,
     });
     if (error)
       console.error("sendRequest: Resend відхилив лист:", error.message);

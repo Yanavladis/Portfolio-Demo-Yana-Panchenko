@@ -187,7 +187,7 @@ export function Process() {
             </p>
             <div aria-hidden="true" className="h-px flex-1 bg-line/40">
               <div
-                className="h-px bg-ink transition-[width] duration-700"
+                className="h-px bg-ink transition-all duration-700"
                 style={{ width: `${((active + 1) / COUNT) * 100}%` }}
               />
             </div>

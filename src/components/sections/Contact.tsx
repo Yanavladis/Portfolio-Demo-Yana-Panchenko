@@ -48,6 +48,10 @@ export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [attempt, setAttempt] = useState(0);
   const summaryRef = useRef<HTMLDivElement>(null);
+  // Захист від подвійного натискання: стан React оновлюється із затримкою, а ref змінюється одразу.
+  const sendingRef = useRef(false);
+  // Поле-пастка: людина його не бачить і не заповнює, а бот зазвичай заповнює.
+  const [trap, setTrap] = useState("");
 
   const ids = {
     name: `${uid}-name`,
@@ -78,7 +82,7 @@ export function Contact() {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "sending") return;
+    if (sendingRef.current) return;
     const found = validateRequest(values);
     setErrors(found);
     setAttempt((n) => n + 1);
@@ -86,9 +90,10 @@ export function Contact() {
       setStatus("idle");
       return;
     }
+    sendingRef.current = true;
     setStatus("sending");
     try {
-      const result = await sendRequest(values);
+      const result = await sendRequest({ ...values, details: trap });
       if (result.ok) {
         setValues(EMPTY);
         setStatus("success");
@@ -97,6 +102,8 @@ export function Contact() {
       }
     } catch {
       setStatus("failure");
+    } finally {
+      sendingRef.current = false;
     }
   }
 
@@ -128,7 +135,7 @@ export function Contact() {
         <div className="grid gap-3 rounded-card bg-surface p-3 shadow-process md:grid-cols-2">
           <Image
             src={lang === "en" ? photoEn : photoUk}
-            alt={t("contact.note")}
+            alt=""
             sizes="(max-width: 767px) 100vw, (max-width: 1279px) 340px, 860px"
             draggable={false}
             className="h-72 w-full select-none rounded-card object-cover object-center md:h-full xl:h-contact-photo"
@@ -250,6 +257,17 @@ export function Contact() {
               )}
             </div>
 
+            <div aria-hidden="true" className="sr-only">
+              <input
+                type="text"
+                name="details"
+                value={trap}
+                onChange={(event) => setTrap(event.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
+
             <div>
               <Button
                 type="submit"
@@ -260,6 +278,9 @@ export function Contact() {
                   ? t("contact.sending")
                   : t("contact.submit")}
               </Button>
+              <p className="mt-2 text-center text-caption text-ink-muted">
+                {t("contact.note")}
+              </p>
             </div>
 
             <p role="status" className="text-body font-semibold">

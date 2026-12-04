@@ -13,9 +13,15 @@ export type SocialLinksProps = {
 };
 
 const defaultLinks: SocialLink[] = [
-  { network: "linkedin", href: "#" },
-  { network: "instagram", href: "#" },
-  { network: "behance", href: "#" },
+  {
+    network: "linkedin",
+    href: "https://www.linkedin.com/in/yana-panchenko-designer",
+  },
+  {
+    network: "instagram",
+    href: "https://www.instagram.com/design_yanavladis",
+  },
+  { network: "behance", href: "https://www.behance.net/yanapanchenko2" },
 ];
 
 const labels: Record<SocialNetwork, string> = {
@@ -104,7 +110,8 @@ export function SocialLinks({ links = defaultLinks }: SocialLinksProps) {
             <a
               href={href}
               aria-label={labels[network]}
-              rel="noopener"
+              target="_blank"
+              rel="noopener noreferrer"
               className="block size-icon p-3 text-ink max-md:size-6 max-md:p-0 transition-opacity hover:opacity-60 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
             >
               <span className="block size-full md:max-xl:scale-115">
