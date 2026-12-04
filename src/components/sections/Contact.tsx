@@ -254,7 +254,7 @@ export function Contact() {
               <Button
                 type="submit"
                 disabled={status === "sending"}
-                className="w-full"
+                className="w-full md:max-xl:text-body"
               >
                 {status === "sending"
                   ? t("contact.sending")
