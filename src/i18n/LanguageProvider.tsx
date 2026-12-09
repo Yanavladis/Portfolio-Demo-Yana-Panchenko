@@ -45,7 +45,12 @@ export function LanguageProvider({ children, initialLang = "uk" }: LanguageProvi
   const saved = useSyncExternalStore(subscribe, getSaved, () => null);
   const lang = saved ?? initialLang;
   const pathname = usePathname();
-  const titleKey: DictionaryKey = pathname === "/about" ? "page.title.about" : "page.title";
+  const titleKey: DictionaryKey =
+    pathname === "/about"
+      ? "page.title.about"
+      : pathname === "/contact"
+        ? "page.title.contact"
+        : "page.title";
 
   useEffect(() => {
     document.documentElement.lang = lang;

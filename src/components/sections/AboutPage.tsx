@@ -50,7 +50,7 @@ function Intro() {
     <section
       id="about-intro"
       aria-labelledby="about-intro-title"
-      className={`${SECTION} grid grid-cols-1 items-center gap-8 xl:grid-cols-12 xl:gap-x-gutter xl:pt-page`}
+      className={`${SECTION} grid grid-cols-1 items-center gap-8 xl:grid-cols-12 xl:gap-x-gutter xl:pt-hero-gap`}
     >
       <div className="flex flex-col gap-4 xl:col-span-7">
         <p className="w-fit rounded-control bg-surface/20 px-4 py-3 text-label uppercase shadow-glass">
@@ -196,7 +196,7 @@ function Facts() {
   );
 }
 
-/** Закличний блок: картка по центру з кнопкою. Поки кнопка веде до форми на головній. */
+/** Закличний блок: картка по центру з кнопкою на сторінку «Контакти». */
 function Cta() {
   const { t } = useLanguage();
   return (
@@ -212,7 +212,7 @@ function Cta() {
         {t("aboutPage.cta.title")}
       </h2>
       <p className="text-body max-md:text-caption">{t("aboutPage.cta.text")}</p>
-      <Button href="/#contact" size="md" className="max-md:w-full">
+      <Button href="/contact" size="md" className="max-md:w-full">
         {t("aboutPage.cta.button")}
         <Arrow />
       </Button>
