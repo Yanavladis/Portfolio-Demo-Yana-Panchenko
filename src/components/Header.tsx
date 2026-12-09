@@ -12,7 +12,7 @@ const focusRing =
 export type NavLink = {
   label: string;
   href: string;
-  /** Пункт із крапкою (поточний розділ). */
+  /** Поточна сторінка: пункт із крапкою й `aria-current="page"`. */
   marked?: boolean;
 };
 
@@ -37,7 +37,8 @@ export type HeaderProps = {
 
 /**
  * Шапка сайту: логотип, меню, перемикач мови UA/EN і кнопка «Замовити».
- * На екрані від xl показується в один ряд з лінією знизу; на вужчих меню ховається за кнопкою-бургером.
+ * На екрані від xl показується в один ряд з лінією знизу; на вужчих меню ховається за кнопкою-бургером (44 × 44 px), яку закриває й Esc.
+ * Поточну сторінку позначає пункт з `marked`: крапка й `aria-current="page"`.
  */
 export function Header({
   logoName,
@@ -52,7 +53,11 @@ export function Header({
   const [open, setOpen] = useState(false);
 
   return (
-    <header>
+    <header
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setOpen(false);
+      }}
+    >
       <div className="flex flex-wrap items-center gap-3 max-md:gap-x-6 max-md:gap-y-4 md:max-xl:min-h-btn-tablet md:max-xl:gap-x-0 xl:h-btn-height xl:flex-nowrap xl:gap-0">
         <a
           href={logoHref}
@@ -76,8 +81,9 @@ export function Header({
             <a
               key={link.href}
               href={link.href}
+              aria-current={link.marked ? "page" : undefined}
               onClick={() => setOpen(false)}
-              className={`flex items-center gap-3 p-3 text-body uppercase transition-colors hover:text-ink-muted xl:p-0 xl:text-lead ${focusRing}`}
+              className={`flex items-center gap-3 p-3 text-body uppercase transition-colors hover:text-ink-muted xl:px-0 xl:py-2 xl:text-lead ${focusRing}`}
             >
               {link.marked ? (
                 <span
@@ -93,13 +99,13 @@ export function Header({
         <div
           role="group"
           aria-label="Language"
-          className="flex items-center gap-2 text-body uppercase max-md:text-tag/4.5 md:max-xl:ml-6 xl:ml-block xl:text-lead"
+          className="flex items-center text-body uppercase max-md:text-tag/4.5 md:max-xl:ml-6 xl:ml-block xl:text-lead"
         >
           <button
             type="button"
             aria-pressed={lang === "en"}
             onClick={() => onLangChange?.("en")}
-            className={`uppercase transition-colors hover:text-ink-muted ${focusRing}`}
+            className={`p-2 uppercase transition-colors hover:text-ink-muted ${focusRing}`}
           >
             EN
           </button>
@@ -108,7 +114,7 @@ export function Header({
             type="button"
             aria-pressed={lang === "uk"}
             onClick={() => onLangChange?.("uk")}
-            className={`uppercase transition-colors hover:text-ink-muted ${focusRing}`}
+            className={`p-2 uppercase transition-colors hover:text-ink-muted ${focusRing}`}
           >
             UA
           </button>
@@ -128,7 +134,7 @@ export function Header({
           aria-expanded={open}
           aria-controls="main-nav"
           onClick={() => setOpen((v) => !v)}
-          className={`inline-flex size-burger items-center justify-center rounded-control bg-surface text-ink max-md:order-1 max-md:size-burger-mobile md:max-xl:order-1 md:max-xl:ml-6 xl:hidden ${focusRing}`}
+          className={`inline-flex size-burger items-center justify-center rounded-control bg-surface text-ink max-md:order-1 md:max-xl:order-1 md:max-xl:ml-6 xl:hidden ${focusRing}`}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6">
             <path

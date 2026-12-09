@@ -34,10 +34,7 @@ function Arrow() {
 /** Заголовок секції з градієнтною лінією внизу. */
 function SectionTitle({ id, children }: { id: string; children: string }) {
   return (
-    <h2
-      id={id}
-      className="rule-b pb-3 text-lead font-bold max-md:text-label/5"
-    >
+    <h2 id={id} className="rule-b pb-3 text-lead font-bold max-md:text-label/5">
       {children}
     </h2>
   );
@@ -129,9 +126,7 @@ function Principles() {
       <ul className="grid grid-cols-1 gap-8 max-md:gap-6 xl:grid-cols-3 xl:gap-x-gutter">
         {items.map((item) => (
           <li key={item.n} className="flex flex-col gap-3">
-            <span className="text-lead font-bold text-ink-muted">
-              {item.n}
-            </span>
+            <span className="text-lead font-bold text-ink-muted">{item.n}</span>
             <h3 className="rule-b pb-2 text-label font-bold">{item.title}</h3>
             <p className="text-caption">{item.text}</p>
           </li>
@@ -185,7 +180,7 @@ function Facts() {
             size="md"
             target="_blank"
             rel="noopener noreferrer"
-            className="max-md:w-full"
+            className="max-md:w-full max-md:px-3 max-md:text-caption"
           >
             {t("certificate.button")}
             <Arrow />
@@ -205,14 +200,15 @@ function Cta() {
       aria-labelledby="about-cta-title"
       className={`${SECTION} edge-fade mb-8 flex flex-col items-center gap-4 rounded-card bg-accent p-8 text-center max-md:p-4`}
     >
-      <h2
-        id="about-cta-title"
-        className="text-lead font-bold md:text-heading"
-      >
+      <h2 id="about-cta-title" className="text-lead font-bold md:text-heading">
         {t("aboutPage.cta.title")}
       </h2>
       <p className="text-body max-md:text-caption">{t("aboutPage.cta.text")}</p>
-      <Button href="/contact" size="md" className="max-md:w-full">
+      <Button
+        href="/contact"
+        size="md"
+        className="max-md:w-full max-md:px-3 max-md:text-caption"
+      >
         {t("aboutPage.cta.button")}
         <Arrow />
       </Button>

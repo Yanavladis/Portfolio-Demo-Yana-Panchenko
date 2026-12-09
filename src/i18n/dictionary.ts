@@ -5,6 +5,7 @@ export const dictionary = {
   uk: {
     "logo.name": "Яна Панченко",
     "logo.role": "UX/UI дизайнер",
+    "nav.home": "Головна",
     "nav.works": "Роботи",
     "nav.services": "Послуги",
     "nav.contact": "Контакти",
@@ -184,6 +185,7 @@ export const dictionary = {
   en: {
     "logo.name": "Yana Panchenko",
     "logo.role": "UX/UI designer",
+    "nav.home": "Home",
     "nav.works": "Works",
     "nav.services": "Services",
     "nav.contact": "Contacts",

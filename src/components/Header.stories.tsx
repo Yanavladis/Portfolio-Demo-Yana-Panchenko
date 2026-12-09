@@ -38,14 +38,15 @@ const meta = {
     logoName: "Яна Панченко",
     logoRole: "UX/UI дизайнер",
     links: [
-      { label: "Роботи", href: "#cases", marked: true },
-      { label: "Послуги", href: "#services" },
-      { label: "Процес", href: "#process" },
-      { label: "Про мене", href: "#about" },
+      { label: "Головна", href: "/" },
+      { label: "Роботи", href: "/#cases" },
+      { label: "Послуги", href: "/#services" },
+      { label: "Про мене", href: "/about", marked: true },
+      { label: "Контакти", href: "/contact" },
     ],
     lang: "uk",
     orderLabel: "Замовити",
-    orderHref: "#contact",
+    orderHref: "/contact",
   },
 } satisfies Meta<typeof Header>;
 

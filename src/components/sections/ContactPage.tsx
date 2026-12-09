@@ -46,7 +46,7 @@ function CopyEmailButton() {
         variant="secondary"
         size="md"
         onClick={copy}
-        className="max-md:w-full"
+        className="max-md:w-full max-md:px-3 max-md:text-caption md:self-start"
       >
         {t("contactPage.copy")}
       </Button>
@@ -105,7 +105,7 @@ function Intro() {
                 size="md"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="max-md:w-full"
+                className="max-md:w-full max-md:px-3 max-md:text-caption"
               >
                 {TELEGRAM_NAME}
               </Button>

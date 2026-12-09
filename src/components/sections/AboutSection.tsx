@@ -115,12 +115,12 @@ export function AboutSection({
             ))}
           </ul>
         </div>
-        <div className="mt-8 flex max-xl:justify-center">
+        <div className="mt-8 flex">
           <Button
             href={moreHref}
             variant="secondary"
             size="md"
-            className="max-md:w-full"
+            className="max-md:w-full max-md:px-3 max-md:text-caption"
           >
             {moreLabel}
             <svg

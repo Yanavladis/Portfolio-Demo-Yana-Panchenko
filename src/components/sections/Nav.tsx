@@ -1,14 +1,18 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { Header } from "../Header";
 import { useLanguage } from "../../i18n/LanguageProvider";
 
 /**
  * Навігація (id: nav): шапка з пунктами меню, перемикачем мови й кнопкою «Замовити».
+ * Пункти ведуть лише на наявні сторінки (`/`, `/about`, `/contact`) і секції головної (`/#cases`, `/#services`).
+ * Поточну сторінку позначає крапка й `aria-current="page"`.
  * Якорі пишуться з `/`, щоб працювати з будь-якої сторінки.
  */
 export function Nav() {
   const { t, lang, setLang } = useLanguage();
+  const pathname = usePathname();
   return (
     <div
       id="nav"
@@ -19,15 +23,24 @@ export function Nav() {
         logoRole={t("logo.role")}
         logoHref="/#hero"
         links={[
-          { label: t("nav.works"), href: "/#cases", marked: true },
-          { label: t("nav.about"), href: "/#about" },
+          { label: t("nav.home"), href: "/", marked: pathname === "/" },
+          { label: t("nav.works"), href: "/#cases" },
           { label: t("nav.services"), href: "/#services" },
-          { label: t("nav.contact"), href: "/#contact" },
+          {
+            label: t("nav.about"),
+            href: "/about",
+            marked: pathname === "/about",
+          },
+          {
+            label: t("nav.contact"),
+            href: "/contact",
+            marked: pathname === "/contact",
+          },
         ]}
         lang={lang}
         onLangChange={setLang}
         orderLabel={t("nav.order")}
-        orderHref="/#contact"
+        orderHref="/contact"
       />
     </div>
   );
