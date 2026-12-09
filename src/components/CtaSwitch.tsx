@@ -59,7 +59,11 @@ export function CtaSwitch({
         onClick={() => setActive("primary")}
         aria-current={first ? "true" : undefined}
         variant={first ? "primary" : "ghost"}
-        className={first ? "" : "px-0 max-md:py-3"}
+        className={
+          first
+            ? "max-md:p-3 max-md:text-caption md:max-xl:px-4 md:max-xl:py-3 md:max-xl:text-body"
+            : "px-0 max-md:py-3 max-md:text-caption md:max-xl:py-3 md:max-xl:text-body"
+        }
       >
         {primaryLabel}
         <Arrow shown={first} />
@@ -69,7 +73,11 @@ export function CtaSwitch({
         onClick={() => setActive("secondary")}
         aria-current={!first ? "true" : undefined}
         variant={!first ? "primary" : "ghost"}
-        className={!first ? "" : "px-0 max-md:py-3"}
+        className={
+          !first
+            ? "max-md:p-3 max-md:text-caption md:max-xl:px-4 md:max-xl:py-3 md:max-xl:text-body"
+            : "px-0 max-md:py-3 max-md:text-caption md:max-xl:py-3 md:max-xl:text-body"
+        }
       >
         {secondaryLabel}
         <Arrow shown={!first} />
