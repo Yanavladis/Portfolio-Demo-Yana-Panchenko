@@ -10,7 +10,7 @@ import type {
 const base = [
   "inline-flex items-center justify-center whitespace-nowrap",
   "rounded-control font-semibold uppercase",
-  "transition-[background-color,color,padding,box-shadow,opacity] duration-600 ease-out",
+  "transition-button duration-600 ease-out",
   "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink",
   "aria-disabled:pointer-events-none",
 ].join(" ");

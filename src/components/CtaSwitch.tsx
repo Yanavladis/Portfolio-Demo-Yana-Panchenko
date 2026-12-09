@@ -21,7 +21,7 @@ function Arrow({ shown }: { shown: boolean }) {
     <svg
       viewBox="0 0 24 24"
       aria-hidden="true"
-      className={`h-6 shrink-0 transition-[width,margin,opacity] duration-600 ease-out ${shown ? "ml-3 w-6 opacity-100" : "ml-0 w-0 opacity-0"}`}
+      className={`h-6 shrink-0 transition-grow duration-600 ease-out ${shown ? "ml-3 w-6 opacity-100" : "ml-0 w-0 opacity-0"}`}
     >
       <path
         d="M3 12h17M13 5l7 7-7 7"
@@ -52,7 +52,7 @@ export function CtaSwitch({
 
   return (
     <div
-      className={`flex w-full flex-col items-stretch gap-2 rounded-card bg-accent p-2 shadow-cta max-md:gap-0 max-md:p-3 max-md:pb-2 transition-[padding] duration-600 ease-out md:max-xl:justify-between md:flex-row md:items-center md:gap-6 md:py-3 xl:inline-flex xl:w-auto ${first ? "md:pl-3 md:pr-4" : "md:pl-4 md:pr-3"}`}
+      className={`flex w-full flex-col items-stretch gap-2 rounded-card bg-accent p-2 shadow-cta max-md:gap-0 max-md:p-3 max-md:pb-2 transition-pad duration-600 ease-out md:max-xl:justify-between md:flex-row md:items-center md:gap-6 md:py-3 xl:inline-flex xl:w-auto ${first ? "md:pl-3 md:pr-4" : "md:pl-4 md:pr-3"}`}
     >
       <Button
         href={primaryHref}

@@ -202,6 +202,17 @@ body {
   zoom: calc(100vw / 768px);
 }
 
+/* Перехід властивостей, що змінюються в компонентах (замість значень у квадратних дужках). */
+@utility transition-button {
+  transition-property: background-color, color, padding, box-shadow, opacity;
+}
+@utility transition-grow {
+  transition-property: width, margin, opacity;
+}
+@utility transition-pad {
+  transition-property: padding;
+}
+
 /* Лінія під блоком, як Gradient_Line у Figma: суцільна до середини, далі згасає до прозорої. */
 @utility rule-b {
   position: relative;

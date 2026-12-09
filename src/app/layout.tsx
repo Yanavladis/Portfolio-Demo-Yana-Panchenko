@@ -7,7 +7,7 @@ import { Nav } from "../components/sections/Nav";
 import { LanguageProvider } from "../i18n/LanguageProvider";
 
 export const metadata: Metadata = {
-  title: "Яна Панченко — UX/UI Designer",
+  title: "Яна Панченко — UX/UI дизайнер",
   description: "Портфоліо UX/UI дизайнерки Яни Панченко",
 };
 
