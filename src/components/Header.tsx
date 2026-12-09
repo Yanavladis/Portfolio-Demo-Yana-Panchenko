@@ -31,6 +31,8 @@ export type HeaderProps = {
   orderLabel: string;
   /** Куди веде кнопка «Замовити». */
   orderHref: string;
+  /** Куди веде логотип. За замовчуванням на початок цієї сторінки. */
+  logoHref?: string;
 };
 
 /**
@@ -45,6 +47,7 @@ export function Header({
   onLangChange,
   orderLabel,
   orderHref,
+  logoHref = "#hero",
 }: HeaderProps) {
   const [open, setOpen] = useState(false);
 
@@ -52,7 +55,7 @@ export function Header({
     <header>
       <div className="flex flex-wrap items-center gap-3 max-md:gap-x-6 max-md:gap-y-4 md:max-xl:min-h-btn-tablet md:max-xl:gap-x-0 xl:h-btn-height xl:flex-nowrap xl:gap-0">
         <a
-          href="#hero"
+          href={logoHref}
           aria-label={`${logoName} — ${logoRole}`}
           className={`mr-auto flex items-center gap-3 max-md:gap-2 ${focusRing}`}
         >
