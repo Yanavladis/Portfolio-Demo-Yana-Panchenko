@@ -21,6 +21,8 @@ export function About() {
         text: t(`about.p${n}.text`),
       }))}
       image={aboutCubes}
+      moreLabel={t("home.about.more")}
+      moreHref="/about"
     />
   );
 }

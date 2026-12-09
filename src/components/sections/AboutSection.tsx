@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { StaticImageData } from "next/image";
+import { Button } from "../Button";
 import { Star } from "../Star";
 
 export type AboutStat = {
@@ -31,11 +32,15 @@ export type AboutSectionProps = {
   principles: AboutPrinciple[];
   /** Ілюстрація блоку. */
   image: StaticImageData;
+  /** Текст посилання під блоком, що каже, куди воно веде («Більше про мене»). */
+  moreLabel: string;
+  /** Адреса сторінки, куди веде посилання. */
+  moreHref: string;
 };
 
 /**
  * Блок «Про мене»: заголовок з лінією, ряд цифр, ілюстрація, ім'я з посадою і абзац, принципи.
- * Десктоп: під цифрами три колонки (ілюстрація, текст, принципи). Планшет і мобільний: все одне під одним.
+ * Десктоп: під цифрами три колонки (ілюстрація, текст, принципи). Планшет і мобільний: все одне під одним. Унизу кнопка-посилання на сторінку «Про мене».
  */
 export function AboutSection({
   title,
@@ -45,6 +50,8 @@ export function AboutSection({
   stats,
   principles,
   image,
+  moreLabel,
+  moreHref,
 }: AboutSectionProps) {
   return (
     <section
@@ -107,6 +114,28 @@ export function AboutSection({
               </li>
             ))}
           </ul>
+        </div>
+        <div className="mt-8 flex max-xl:justify-center">
+          <Button
+            href={moreHref}
+            variant="secondary"
+            size="md"
+            className="max-md:w-full"
+          >
+            {moreLabel}
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="ml-2 size-6"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </Button>
         </div>
       </div>
     </section>

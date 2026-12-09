@@ -178,6 +178,8 @@ export const dictionary = {
     "contactPage.city.label": "Місто",
     "contactPage.city.value": "Київ, Україна",
     "page.title.contact": "Контакти — Яна Панченко, UX/UI дизайнер",
+    "home.about.more": "Більше про мене",
+    "home.contact.more": "Інші способи зв’язку на сторінці «Контакти»",
   },
   en: {
     "logo.name": "Yana Panchenko",
@@ -354,6 +356,8 @@ export const dictionary = {
     "contactPage.city.label": "City",
     "contactPage.city.value": "Kyiv, Ukraine",
     "page.title.contact": "Contacts — Yana Panchenko, UX/UI designer",
+    "home.about.more": "More about me",
+    "home.contact.more": "Other ways to reach me on the Contacts page",
   },
 } as const satisfies Record<Lang, Record<string, string>>;
 
