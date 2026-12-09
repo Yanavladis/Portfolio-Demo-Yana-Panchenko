@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { montserrat } from "./fonts";
 import "./globals.css";
-import { PageFrame } from "../components/PageFrame";
+import { SiteShell } from "../components/SiteShell";
 import { Footer } from "../components/sections/Footer";
 import { Nav } from "../components/sections/Nav";
-import { LanguageProvider } from "../i18n/LanguageProvider";
 
 export const metadata: Metadata = {
   title: "Яна Панченко — UX/UI дизайнер",
@@ -19,11 +19,11 @@ export default function RootLayout({
   return (
     <html lang="uk" className={montserrat.variable}>
       <body className="bg-canvas font-sans text-ink antialiased">
-        <LanguageProvider>
-          <PageFrame header={<Nav />} footer={<Footer />}>
+        <Suspense fallback={null}>
+          <SiteShell header={<Nav />} footer={<Footer />}>
             {children}
-          </PageFrame>
-        </LanguageProvider>
+          </SiteShell>
+        </Suspense>
       </body>
     </html>
   );
