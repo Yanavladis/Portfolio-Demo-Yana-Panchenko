@@ -1,0 +1,234 @@
+"use client";
+
+import Image from "next/image";
+import { Button } from "../Button";
+import { Chip } from "../Chip";
+import { useLanguage } from "../../i18n/LanguageProvider";
+import aboutPhoto from "../../assets/about-photo-2.webp";
+
+const CERTIFICATE_URL =
+  "https://docs.google.com/document/d/1qCOdJOiGG_Fs3zGsIclE8sX-hOJrafu_w2bOfwv2wuw/edit?usp=sharing";
+
+/** Однакові поля й ширина всіх секцій сторінки (як у секціях головної). */
+const SECTION =
+  "relative z-3 mx-4 mt-sections md:max-xl:mx-tablet-margin xl:mx-auto xl:max-w-about";
+
+/** Стрілка на кнопках, як на сайті. */
+function Arrow() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="ml-2 size-6"
+    >
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+/** Заголовок секції з градієнтною лінією внизу. */
+function SectionTitle({ id, children }: { id: string; children: string }) {
+  return (
+    <h2
+      id={id}
+      className="rule-b pb-3 text-lead font-bold max-md:text-label/5"
+    >
+      {children}
+    </h2>
+  );
+}
+
+/** Шапка сторінки: ім'я, посада, чипси й фото. */
+function Intro() {
+  const { t } = useLanguage();
+  return (
+    <section
+      id="about-intro"
+      aria-labelledby="about-intro-title"
+      className={`${SECTION} grid grid-cols-1 items-center gap-8 xl:grid-cols-12 xl:gap-x-gutter xl:pt-page`}
+    >
+      <div className="flex flex-col gap-4 xl:col-span-7">
+        <p className="w-fit rounded-control bg-surface/20 px-4 py-3 text-label uppercase shadow-glass">
+          {t("about.title")}
+        </p>
+        <h1
+          id="about-intro-title"
+          className="w-fit bg-linear-to-r from-accent to-ink bg-clip-text text-heading font-extrabold uppercase text-transparent md:text-title"
+        >
+          {t("about.name")}
+        </h1>
+        <p className="text-lead text-ink-muted">{t("about.role")}</p>
+        <div className="flex w-full max-w-chips-width flex-col gap-3">
+          <Chip>{t("chip.city")}</Chip>
+          <Chip>{t("chip.mode")}</Chip>
+          <Chip>{t("chip.remote")}</Chip>
+        </div>
+      </div>
+      <div className="relative pb-6 pr-6 md:max-xl:mx-auto md:max-xl:w-3/5 xl:col-span-5">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 left-6 top-6 rounded-card bg-accent"
+        />
+        <Image
+          src={aboutPhoto}
+          alt={t("aboutPage.photoAlt")}
+          priority
+          className="relative h-auto w-full rounded-card"
+        />
+      </div>
+    </section>
+  );
+}
+
+/** «Моя історія»: основний абзац і картка з другим абзацом. */
+function Story() {
+  const { t } = useLanguage();
+  return (
+    <section
+      id="about-story"
+      aria-labelledby="about-story-title"
+      className={`${SECTION} grid grid-cols-1 items-start gap-8 xl:grid-cols-2 xl:gap-x-gutter`}
+    >
+      <div className="flex flex-col gap-4">
+        <SectionTitle id="about-story-title">
+          {t("aboutPage.story.title")}
+        </SectionTitle>
+        <p className="text-body max-md:text-caption">
+          {t("aboutPage.story.p1")}
+        </p>
+      </div>
+      <div className="edge-fade relative rounded-card bg-surface/60 p-6 md:p-8">
+        <p className="text-lead max-md:text-body">{t("aboutPage.story.p2")}</p>
+      </div>
+    </section>
+  );
+}
+
+/** «Як я працюю»: три принципи в ряд (на планшеті й телефоні один під одним). */
+function Principles() {
+  const { t } = useLanguage();
+  const items = [
+    { n: "01", title: t("about.p1.title"), text: t("aboutPage.p1.text") },
+    { n: "02", title: t("about.p2.title"), text: t("aboutPage.p2.text") },
+    { n: "03", title: t("about.p3.title"), text: t("aboutPage.p3.text") },
+  ];
+  return (
+    <section
+      id="about-principles"
+      aria-labelledby="about-principles-title"
+      className={`${SECTION} flex flex-col gap-6`}
+    >
+      <SectionTitle id="about-principles-title">
+        {t("aboutPage.principles.title")}
+      </SectionTitle>
+      <ul className="grid grid-cols-1 gap-8 max-md:gap-6 xl:grid-cols-3 xl:gap-x-gutter">
+        {items.map((item) => (
+          <li key={item.n} className="flex flex-col gap-3">
+            <span className="text-lead font-bold text-ink-muted">
+              {item.n}
+            </span>
+            <h3 className="rule-b pb-2 text-label font-bold">{item.title}</h3>
+            <p className="text-caption">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** «Коротко про мене»: чотири факти й сертифікат. */
+function Facts() {
+  const { t } = useLanguage();
+  const facts = [1, 2, 3, 4].map((i) => ({
+    value: t(`aboutPage.fact${i}.value` as "aboutPage.fact1.value"),
+    label: t(`aboutPage.fact${i}.label` as "aboutPage.fact1.label"),
+    text: t(`aboutPage.fact${i}.text` as "aboutPage.fact1.text"),
+  }));
+  return (
+    <section
+      id="about-facts"
+      aria-labelledby="about-facts-title"
+      className={`${SECTION} edge-fade rounded-card bg-surface p-6 max-md:p-4 md:p-8`}
+    >
+      <div className="flex flex-col gap-6">
+        <SectionTitle id="about-facts-title">
+          {t("aboutPage.facts.title")}
+        </SectionTitle>
+        <dl className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4 xl:gap-x-gutter">
+          {facts.map((fact) => (
+            <div key={fact.label} className="flex flex-col gap-2">
+              <dd className="order-1 text-heading max-md:text-lead">
+                {fact.value}
+              </dd>
+              <dt className="order-2 text-label font-bold uppercase">
+                {fact.label}
+              </dt>
+              <dd className="order-3 text-caption text-ink-muted">
+                {fact.text}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <div className="rule-b" aria-hidden="true" />
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-1">
+            <span className="text-caption">{t("certificate.title")}</span>
+            <span className="text-body font-bold">{t("certificate.text")}</span>
+          </div>
+          <Button
+            href={CERTIFICATE_URL}
+            size="md"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="max-md:w-full"
+          >
+            {t("certificate.button")}
+            <Arrow />
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Закличний блок: картка по центру з кнопкою. Поки кнопка веде до форми на головній. */
+function Cta() {
+  const { t } = useLanguage();
+  return (
+    <section
+      id="about-cta"
+      aria-labelledby="about-cta-title"
+      className={`${SECTION} edge-fade mb-8 flex flex-col items-center gap-4 rounded-card bg-accent p-8 text-center max-md:p-4`}
+    >
+      <h2
+        id="about-cta-title"
+        className="text-lead font-bold md:text-heading"
+      >
+        {t("aboutPage.cta.title")}
+      </h2>
+      <p className="text-body max-md:text-caption">{t("aboutPage.cta.text")}</p>
+      <Button href="/#contact" size="md" className="max-md:w-full">
+        {t("aboutPage.cta.button")}
+        <Arrow />
+      </Button>
+    </section>
+  );
+}
+
+/** Сторінка «Про мене»: п'ять секцій одна під одною. Шапку й футер дає layout. */
+export function AboutPage() {
+  return (
+    <>
+      <Intro />
+      <Story />
+      <Principles />
+      <Facts />
+      <Cta />
+    </>
+  );
+}

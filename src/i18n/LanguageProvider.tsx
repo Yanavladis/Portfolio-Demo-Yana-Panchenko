@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { dictionary, type DictionaryKey, type Lang } from "./dictionary";
 
 type LanguageContextValue = {
@@ -43,11 +44,13 @@ type LanguageProviderProps = {
 export function LanguageProvider({ children, initialLang = "uk" }: LanguageProviderProps) {
   const saved = useSyncExternalStore(subscribe, getSaved, () => null);
   const lang = saved ?? initialLang;
+  const pathname = usePathname();
+  const titleKey: DictionaryKey = pathname === "/about" ? "page.title.about" : "page.title";
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = dictionary[lang]["page.title"];
-  }, [lang]);
+    document.title = dictionary[lang][titleKey];
+  }, [lang, titleKey]);
 
   const setLang = useCallback((next: Lang) => {
     try {
