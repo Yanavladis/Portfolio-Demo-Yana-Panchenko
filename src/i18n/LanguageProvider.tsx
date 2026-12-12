@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { dictionary, type DictionaryKey, type Lang } from "./dictionary";
@@ -41,7 +48,10 @@ type LanguageProviderProps = {
 };
 
 /** Дає компонентам поточну мову й функцію `t` для перекладу ключів зі словника. */
-export function LanguageProvider({ children, initialLang = "uk" }: LanguageProviderProps) {
+export function LanguageProvider({
+  children,
+  initialLang = "uk",
+}: LanguageProviderProps) {
   const saved = useSyncExternalStore(subscribe, getSaved, () => null);
   const lang = saved ?? initialLang;
   const pathname = usePathname();
@@ -50,12 +60,16 @@ export function LanguageProvider({ children, initialLang = "uk" }: LanguageProvi
       ? "page.title.about"
       : pathname === "/contact"
         ? "page.title.contact"
-        : "page.title";
+        : pathname === "/work"
+          ? "page.title.work"
+          : "page.title";
+  // Сторінки кейсів мають свій заголовок із даних (`generateMetadata`), його не перебиваємо.
+  const ownTitle = pathname.startsWith("/work/");
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = dictionary[lang][titleKey];
-  }, [lang, titleKey]);
+    if (!ownTitle) document.title = dictionary[lang][titleKey];
+  }, [lang, titleKey, ownTitle]);
 
   const setLang = useCallback((next: Lang) => {
     try {
@@ -71,11 +85,16 @@ export function LanguageProvider({ children, initialLang = "uk" }: LanguageProvi
     [lang, setLang],
   );
 
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+  return (
+    <LanguageContext.Provider value={value}>
+      {children}
+    </LanguageContext.Provider>
+  );
 }
 
 export function useLanguage() {
   const ctx = useContext(LanguageContext);
-  if (!ctx) throw new Error("useLanguage треба викликати всередині LanguageProvider");
+  if (!ctx)
+    throw new Error("useLanguage треба викликати всередині LanguageProvider");
   return ctx;
 }

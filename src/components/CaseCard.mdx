@@ -5,7 +5,7 @@ import * as CardStories from "./CaseCard.stories";
 
 # CaseCard
 
-Картка кейсу: обкладинка, назва й короткий опис. Уся картка є посиланням на сторінку кейсу.
+Картка кейсу: обкладинка, назва, роль і рік, теги та короткий опис. Уся картка є посиланням на сторінку кейсу.
 
 <Canvas of={CardStories.Playground} />
 
@@ -13,7 +13,7 @@ import * as CardStories from "./CaseCard.stories";
 
 <Controls of={CardStories.Playground} />
 
-`image`: імпортована картинка з `src/assets` (не шлях із `public`). `alt`, `title`, `text`, `href`: підпис для скрінрідерів, назва, опис і адреса.
+`image`: імпортована картинка з `src/assets` або об'єкт `{ src, width, height }`, де width і height справжні розміри файлу. `alt`, `title`, `text`, `href`: підпис для скрінрідерів, назва, опис і адреса. Необов'язкові `role`, `year`, `tags`: роль і рік показуються однією строчкою під назвою, теги окремими мітками. Без них картка виглядає як раніше.
 
 ## Варіанти і стани
 
@@ -22,7 +22,7 @@ import * as CardStories from "./CaseCard.stories";
 
 ## Токени
 
-`aspect-cover` (пропорції обкладинки), `rounded-control`, `text-lead` із жирністю bold (назва), `text-body` (опис), `text-ink`, `min-h-card-title` (місце під два рядки назви: тексти всіх карток починаються на одному рівні).
+`aspect-cover` (пропорції обкладинки), `rounded-control`, `text-lead` із жирністю bold (назва), `text-body` (опис), `text-caption` із `text-ink-muted` (роль і рік), `text-tag` і `border-line` (теги), `text-ink`, `min-h-card-title` (місце під два рядки назви: тексти всіх карток починаються на одному рівні).
 
 ## Коли використовувати
 
@@ -35,5 +35,14 @@ import * as CardStories from "./CaseCard.stories";
 import { CaseCard } from "@/components/CaseCard";
 import cover from "@/assets/case-lookatme.jpg";
 
-<CaseCard href="#" image={cover} alt="Look At Me" title="Назва" text="Опис" />
+<CaseCard
+  href="/work/look-at-me"
+  image={cover}
+  alt="Look At Me"
+  title="Назва"
+  text="Опис"
+  role="UX/UI designer"
+  year={2026}
+  tags={["Website"]}
+/>;
 ```

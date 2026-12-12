@@ -6,7 +6,7 @@ import { useLanguage } from "../../i18n/LanguageProvider";
 
 /**
  * Навігація (id: nav): шапка з пунктами меню, перемикачем мови й кнопкою «Замовити».
- * Пункти ведуть лише на наявні сторінки (`/`, `/about`, `/contact`) і секції головної (`/#cases`, `/#services`).
+ * Пункти ведуть лише на наявні сторінки (`/`, `/work`, `/about`, `/contact`) і секцію головної (`/#services`).
  * Поточну сторінку позначає крапка й `aria-current="page"`.
  * Якорі пишуться з `/`, щоб працювати з будь-якої сторінки.
  */
@@ -24,7 +24,11 @@ export function Nav() {
         logoHref="/#hero"
         links={[
           { label: t("nav.home"), href: "/", marked: pathname === "/" },
-          { label: t("nav.works"), href: "/#cases" },
+          {
+            label: t("nav.works"),
+            href: "/work",
+            marked: pathname.startsWith("/work"),
+          },
           { label: t("nav.services"), href: "/#services" },
           {
             label: t("nav.about"),

@@ -3,23 +3,15 @@
 import { CaseCard } from "../CaseCard";
 import { CaseList } from "../CaseList";
 import { useLanguage } from "../../i18n/LanguageProvider";
-import caseFoxtrot from "../../assets/case-foxtrot.jpg";
-import caseKinder from "../../assets/case-kinder.jpg";
-import caseLookAtMe from "../../assets/case-lookatme.jpg";
-import caseParkCoffee from "../../assets/case-parkcoffee.jpg";
-import caseTravelPlan from "../../assets/case-travelplan.jpg";
+import type { WorkSummary } from "../../lib/work";
 
-/** Кейси в порядку показу. Щоб додати проєкт, додай сюди рядок і ключі `caseN.title` / `caseN.text` у словник. */
-const CASES = [
-  { n: 2, image: caseLookAtMe, alt: "Look At Me — редизайн сайту перукарні" },
-  { n: 1, image: caseFoxtrot, alt: "Merch landing page — Foxtrot" },
-  { n: 3, image: caseParkCoffee, alt: "Park Coffee — лендінг для кав'ярні" },
-  { n: 4, image: caseKinder, alt: "Kinder Clubs — сервіс для пошуку дитячих гуртків" },
-  { n: 5, image: caseTravelPlan, alt: "TravelPlan — мобільний застосунок для подорожей" },
-] as const;
-
-export function Cases() {
+/**
+ * Блок «Кейси» на головній (id: cases): опубліковані кейси з Keystatic за порядком.
+ * Кожна картка веде на сторінку кейсу. Якщо опублікованих кейсів немає, блок не показується.
+ */
+export function Cases({ works }: { works: WorkSummary[] }) {
   const { t } = useLanguage();
+  if (works.length === 0) return null;
   return (
     <section
       id="cases"
@@ -37,14 +29,14 @@ export function Cases() {
           list: t("cases.list"),
         }}
       >
-        {CASES.map(({ n, image, alt }) => (
+        {works.map((work) => (
           <CaseCard
-            key={n}
-            href="#"
-            image={image}
-            alt={alt}
-            title={t(`case${n}.title`)}
-            text={t(`case${n}.text`)}
+            key={work.slug}
+            href={`/work/${work.slug}`}
+            image={work.cover}
+            alt={work.coverAlt}
+            title={work.title}
+            text={work.summary}
           />
         ))}
       </CaseList>

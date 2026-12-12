@@ -1,8 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { StaticImageData } from "next/image";
 
 export type CaseCardProps = {
-  /** Обкладинка кейсу (імпортований файл з `src/assets`). */
+  /** Обкладинка кейсу: імпортований файл з `src/assets` або об'єкт `{ src, width, height }` з справжніми розмірами. */
   image: StaticImageData;
   /** Опис обкладинки для скрінрідерів. */
   alt: string;
@@ -12,17 +13,33 @@ export type CaseCardProps = {
   text: string;
   /** Куди веде картка. */
   href: string;
+  /** Роль у проєкті. Показується під назвою разом із роком. */
+  role?: string;
+  /** Рік проєкту. */
+  year?: number;
+  /** Теги: платформа й індустрія. */
+  tags?: string[];
 };
 
 /**
- * Картка кейсу: обкладинка, назва й опис. Вся картка є посиланням.
+ * Картка кейсу: обкладинка, назва, роль і рік, теги та опис. Вся картка є посиланням.
  * При наведенні трохи піднімається.
  */
-export function CaseCard({ image, alt, title, text, href }: CaseCardProps) {
+export function CaseCard({
+  image,
+  alt,
+  title,
+  text,
+  href,
+  role,
+  year,
+  tags,
+}: CaseCardProps) {
+  const meta = [role, year].filter(Boolean).join(" · ");
   return (
-    <a
+    <Link
       href={href}
-      className="flex flex-col gap-6 text-ink max-md:gap-3 transition-transform hover:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
+      className="flex flex-col gap-card-pad text-ink transition-transform hover:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
     >
       <Image
         src={image}
@@ -30,11 +47,24 @@ export function CaseCard({ image, alt, title, text, href }: CaseCardProps) {
         className="aspect-cover w-full rounded-control object-cover"
       />
       <div className="flex flex-col gap-2">
-        <h3 className="min-h-card-title pr-8 text-lead font-bold max-md:min-h-card-title-mobile max-md:pr-0 max-md:text-label/5 md:max-xl:pr-8">
+        <h3 className="min-h-card-title pr-8 text-lead font-bold md:max-xl:pr-menu">
           {title}
         </h3>
-        <p className="text-body max-md:text-label/5 md:max-xl:pr-2">{text}</p>
+        {meta ? <p className="text-caption text-ink-muted">{meta}</p> : null}
+        {tags && tags.length > 0 ? (
+          <ul className="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-control border border-line px-2 py-1 text-tag"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <p className="text-body md:max-xl:pr-2">{text}</p>
       </div>
-    </a>
+    </Link>
   );
 }
