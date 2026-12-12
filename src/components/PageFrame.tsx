@@ -15,7 +15,7 @@ export type PageFrameProps = {
 /**
  * Спільна обгортка всіх сторінок: фон із розтягуванням макета 1920 на ширину вікна,
  * шапка вгорі, `<main>` зі змістом сторінки, футер унизу.
- * Підключається лише в `src/app/layout.tsx`.
+ * Підключається лише в `src/app/(site)/layout.tsx`.
  */
 export function PageFrame({ header, footer, children }: PageFrameProps) {
   return (

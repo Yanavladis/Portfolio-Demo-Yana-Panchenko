@@ -11,7 +11,7 @@ type StoryProps = {
   lang?: Lang;
 };
 
-// На сайті шапку, футер, фон і мову дає src/app/layout.tsx; тут їх збираємо так само.
+// На сайті шапку, футер, фон і мову дає src/app/(site)/layout.tsx; тут їх збираємо так само.
 function HomePageInLayout({ lang = "uk" }: StoryProps) {
   return (
     <LanguageProvider initialLang={lang}>

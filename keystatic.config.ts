@@ -13,6 +13,8 @@ export default config({
       label: "Work",
       path: "src/content/work/*/",
       slugField: "title",
+      entryLayout: "content",
+      columns: ["order", "draft"],
       format: { contentField: "content" },
       schema: {
         title: fields.slug({

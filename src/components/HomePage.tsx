@@ -7,7 +7,7 @@ import { Services } from "./sections/Services";
 
 /**
  * Зміст головної сторінки `/`: секції зверху вниз.
- * Шапку, футер, фон і мову дає `src/app/layout.tsx`, тут їх немає.
+ * Шапку, футер, фон і мову дає `src/app/(site)/layout.tsx`, тут їх немає.
  */
 export function HomePage() {
   return (
