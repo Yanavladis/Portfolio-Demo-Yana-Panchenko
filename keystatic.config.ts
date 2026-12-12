@@ -63,8 +63,8 @@ export default config({
         cover: fields.image({
           label: "Обкладинка",
           description: "WebP, від 1440 px завширшки.",
-          directory: "public/images/work/{slug}",
-          publicPath: "/images/work/{slug}/",
+          directory: "public/images/work",
+          publicPath: "/images/work/",
           validation: { isRequired: true },
         }),
         coverAlt: fields.text({
@@ -79,8 +79,8 @@ export default config({
             "Задача, процес, рішення, результат. Заголовки розділів став сама.",
           options: {
             image: {
-              directory: "public/images/work/{slug}",
-              publicPath: "/images/work/{slug}/",
+              directory: "public/images/work",
+              publicPath: "/images/work/",
             },
           },
         }),
@@ -93,8 +93,8 @@ export default config({
           label: "Картинка для шерингу (OG)",
           description:
             "JPG або PNG, 1200×630 px: її бачать у месенджері під посиланням.",
-          directory: "public/images/work/{slug}",
-          publicPath: "/images/work/{slug}/",
+          directory: "public/images/work",
+          publicPath: "/images/work/",
         }),
       },
     }),

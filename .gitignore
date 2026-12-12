@@ -50,3 +50,6 @@ Claude outputs/
 
 .vercel
 .env*
+
+# картинки-плейсхолдери для завантаження через адмінку (у репозиторій не йдуть)
+/Claude outputs/dz6-kartynky/
