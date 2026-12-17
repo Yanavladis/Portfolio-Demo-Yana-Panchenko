@@ -1,13 +1,31 @@
 import { collection, config, fields } from "@keystatic/core";
 
+/** Репозиторій, у який адмінка на живому сайті пише кейси (одразу в main, без гілок). */
+const GITHUB_REPO = {
+  owner: "Yanavladis",
+  name: "Portfolio-Demo-Yana-Panchenko",
+} as const;
+
+/**
+ * Режим сховища.
+ * - Збірка й живий сайт (production): GitHub-режим, збереження йдуть комітами в репозиторій.
+ * - Локально (`npm run dev`): локальний режим, файли пишуться в теку проєкту.
+ * - Локально з GitHub-режимом: `NEXT_PUBLIC_KEYSTATIC_GITHUB=1 npm run dev`.
+ *   Потрібно один раз, щоб створити GitHub App з локальної адмінки.
+ */
+const useGitHub =
+  process.env.NODE_ENV === "production" ||
+  process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
+
 /**
  * Контент-модель кейсу (колекція «Work»).
  * Кожен кейс — тека src/content/work/{slug}/ з файлом index.mdoc,
  * картинки кейсу лежать у public/images/work/{slug}/.
- * Поки що адмінка локальна: файли пишуться в теку проєкту на цьому комп'ютері.
  */
 export default config({
-  storage: { kind: "local" },
+  storage: useGitHub
+    ? { kind: "github", repo: GITHUB_REPO }
+    : { kind: "local" },
   collections: {
     work: collection({
       label: "Work",
