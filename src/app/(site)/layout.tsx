@@ -5,10 +5,17 @@ import { PageFrame } from "../../components/PageFrame";
 import { Footer } from "../../components/sections/Footer";
 import { Nav } from "../../components/sections/Nav";
 import { LanguageProvider } from "../../i18n/LanguageProvider";
+import { SITE_NAME, SITE_URL, pageMetadata } from "../../lib/seo";
 
+// Спільні метадані сайту. `metadataBase` робить адреси картинок повними.
+// Кожна сторінка задає свій title і шеринг через `pageMetadata`.
 export const metadata: Metadata = {
-  title: "Яна Панченко — UX/UI дизайнер",
-  description: "Портфоліо UX/UI дизайнерки Яни Панченко",
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({
+    title: SITE_NAME,
+    description: "Портфоліо UX/UI дизайнерки Яни Панченко",
+    path: "/",
+  }),
 };
 
 export default function RootLayout({

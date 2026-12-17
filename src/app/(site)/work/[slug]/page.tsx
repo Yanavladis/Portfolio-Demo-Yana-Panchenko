@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { WorkCase } from "@/components/sections/WorkCase";
 import { WorkContent } from "@/lib/renderWorkContent";
+import { pageMetadata } from "@/lib/seo";
 import { getPublishedWorks, getWorkSummary } from "@/lib/work";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -19,10 +20,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const work = await getWorkSummary(slug);
   if (!work) return {};
-  return {
-    title: `${work.title} — Яна Панченко, UX/UI дизайнер`,
+  const title = `${work.title} — Яна Панченко, UX/UI дизайнер`;
+  // Для шерингу беремо поле OG кейсу, а якщо його немає — спільну картинку сайту.
+  const image = work.ogImage
+    ? {
+        url: work.ogImage.src,
+        width: work.ogImage.width,
+        height: work.ogImage.height,
+        alt: work.coverAlt,
+      }
+    : undefined;
+  return pageMetadata({
+    title,
     description: work.summary,
-  };
+    path: `/work/${work.slug}`,
+    image,
+    type: "article",
+  });
 }
 
 export default async function WorkCasePage({ params }: Props) {
