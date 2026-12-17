@@ -16,69 +16,58 @@ export default config({
       entryLayout: "content",
       columns: ["order", "draft"],
       format: { contentField: "content" },
+      // Порядок полів = порядок у формі: спершу те, що заповнюю для кожного кейсу,
+      // потім картинки, наприкінці порядок і чернетка. Ключі полів не змінювати:
+      // за ними сайт читає наявні кейси.
       schema: {
         title: fields.slug({
           name: {
-            label: "Назва",
-            description: "Що зроблено, а не лише назва компанії.",
+            label: "Title",
+            description:
+              "Say what was done, not just the company name. Example: Merch landing page for Foxtrot",
             validation: { isRequired: true },
           },
           slug: {
-            label: "Адреса (slug)",
+            label: "Address (slug)",
             description:
-              "Латиницею, малими літерами, через дефіс. Стане частиною адреси: /work/ваша-адреса. Впиши сама, автоматичне перетворення кирилиці дає не те.",
+              "Lowercase Latin letters, digits and hyphens only. It becomes the page address: /work/your-slug. Example: foxtrot-merch-landing",
             validation: {
               pattern: {
                 regex: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
                 message:
-                  "Лише латиниця, цифри та дефіс, наприклад food-delivery-redesign",
+                  "Latin letters, digits and hyphens only, for example foxtrot-merch-landing",
               },
             },
           },
         }),
         role: fields.text({
-          label: "Роль",
-          description: "Як звучала в проєкті, наприклад UX/UI designer.",
+          label: "Role",
+          description: "Your role in the project. Example: UX/UI designer",
           validation: { isRequired: true },
         }),
         year: fields.integer({
-          label: "Рік",
+          label: "Year",
+          description:
+            "Type four digits, like 2026. The field may show it as 2,026: that is only how it is displayed.",
           validation: { isRequired: true, min: 2000, max: 2100 },
         }),
-        order: fields.integer({
-          label: "Порядок",
-          description: "Місце в списку робіт: 1 — першим. Номери не повторюй.",
-          validation: { isRequired: true, min: 1 },
-        }),
-        tags: fields.array(fields.text({ label: "Тег" }), {
-          label: "Теги",
-          description: "1–3 теги: платформа й індустрія.",
+        tags: fields.array(fields.text({ label: "Tag" }), {
+          label: "Tags",
+          description:
+            "1 to 3 short tags: type of work or industry. Example: Landing page, Merch",
           itemLabel: (props) => props.value,
           validation: { length: { min: 1, max: 3 } },
         }),
         summary: fields.text({
-          label: "Короткий опис",
+          label: "Short description",
           description:
-            "Одне-два короткі речення в один рядок: текст картки й опис для пошуковиків.",
-          validation: { isRequired: true },
-        }),
-        cover: fields.image({
-          label: "Обкладинка",
-          description: "WebP, від 1440 px завширшки.",
-          directory: "public/images/work",
-          publicPath: "/images/work/",
-          validation: { isRequired: true },
-        }),
-        coverAlt: fields.text({
-          label: "Опис обкладинки (alt)",
-          description:
-            "Для скрінрідера й на випадок, коли картинка не завантажилась.",
+            "One or two short sentences on one line. Shown on the project card and in search results. Example: A bright merch landing with one clear path to checkout.",
           validation: { isRequired: true },
         }),
         content: fields.markdoc({
-          label: "Текст кейсу",
+          label: "Case text",
           description:
-            "Задача, процес, рішення, результат. Заголовки розділів став сама.",
+            "Task, process, solution, result. Add section headings yourself. Images inside the text: WebP.",
           options: {
             image: {
               directory: "public/images/work",
@@ -86,17 +75,38 @@ export default config({
             },
           },
         }),
-        draft: fields.checkbox({
-          label: "Чернетка",
-          description: "Увімкнено: кейс не показується на сайті.",
-          defaultValue: false,
-        }),
-        ogImage: fields.image({
-          label: "Картинка для шерингу (OG)",
+        cover: fields.image({
+          label: "Cover image",
           description:
-            "JPG або PNG, 1200×630 px: її бачать у месенджері під посиланням.",
+            "WebP, at least 1440 px wide. Shown on the card and at the top of the case page.",
           directory: "public/images/work",
           publicPath: "/images/work/",
+          validation: { isRequired: true },
+        }),
+        coverAlt: fields.text({
+          label: "Cover description (alt)",
+          description:
+            "What is in the cover, in one sentence, for screen readers. Example: First screen of the Foxtrot merch landing page",
+          validation: { isRequired: true },
+        }),
+        ogImage: fields.image({
+          label: "Share image (OG)",
+          description:
+            "JPG or PNG, 1200×630 px. Shown under the link in messengers and social networks. If empty, the site's default image is used.",
+          directory: "public/images/work",
+          publicPath: "/images/work/",
+        }),
+        order: fields.integer({
+          label: "Order",
+          description:
+            "Position in the works list: 1 comes first. Do not repeat numbers.",
+          validation: { isRequired: true, min: 1 },
+        }),
+        draft: fields.checkbox({
+          label: "Draft",
+          description:
+            "On: the case is hidden from the site. Turn off to publish.",
+          defaultValue: false,
         }),
       },
     }),
