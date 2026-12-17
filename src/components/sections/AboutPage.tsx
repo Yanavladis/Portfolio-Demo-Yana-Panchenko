@@ -47,26 +47,28 @@ function Intro() {
     <section
       id="about-intro"
       aria-labelledby="about-intro-title"
-      className={`${SECTION} grid grid-cols-1 items-center gap-8 xl:grid-cols-12 xl:gap-x-gutter xl:pt-hero-gap`}
+      className={`${SECTION} grid grid-cols-1 items-center gap-8 max-md:gap-y-4 md:max-xl:grid-cols-12 md:max-xl:gap-y-4 xl:grid-cols-12 xl:gap-x-gutter xl:pt-hero-gap`}
     >
-      <div className="flex flex-col gap-4 xl:col-span-7">
-        <p className="w-fit rounded-control bg-surface/20 px-4 py-3 text-label uppercase shadow-glass">
+      <div className="flex flex-col gap-4 max-xl:contents xl:col-span-7">
+        <p className="edge-fade relative w-fit rounded-control bg-surface/20 px-4 py-3 text-label uppercase shadow-glass md:max-xl:col-span-12">
           {t("about.title")}
         </p>
         <h1
           id="about-intro-title"
-          className="w-fit bg-linear-to-r from-accent to-ink bg-clip-text text-heading font-extrabold uppercase text-transparent md:text-title"
+          className="w-fit bg-linear-to-r from-accent to-ink bg-clip-text text-heading font-extrabold uppercase text-transparent md:text-title md:max-xl:col-span-12"
         >
           {t("about.name")}
         </h1>
-        <p className="text-lead text-ink-muted">{t("about.role")}</p>
-        <div className="flex w-full max-w-chips-width flex-col gap-3">
+        <p className="text-lead text-ink-muted md:max-xl:col-span-12">
+          {t("about.role")}
+        </p>
+        <div className="flex w-full max-w-chips-width flex-col gap-3 max-md:hidden md:max-xl:relative md:max-xl:z-4 md:max-xl:col-span-6 md:max-xl:col-start-1 md:max-xl:row-start-4 md:max-xl:mb-12 md:max-xl:self-end">
           <Chip>{t("chip.city")}</Chip>
           <Chip>{t("chip.mode")}</Chip>
           <Chip>{t("chip.remote")}</Chip>
         </div>
       </div>
-      <div className="relative pb-6 pr-6 md:max-xl:mx-auto md:max-xl:w-3/5 xl:col-span-5">
+      <div className="relative pb-6 pr-6 max-md:col-start-1 max-md:row-start-4 max-md:mt-4 md:max-xl:col-span-8 md:max-xl:col-start-5 md:max-xl:row-start-4 xl:col-span-5">
         <div
           aria-hidden="true"
           className="absolute inset-0 left-6 top-6 rounded-card bg-accent"
@@ -77,6 +79,12 @@ function Intro() {
           priority
           className="relative h-auto w-full rounded-card"
         />
+      </div>
+      {/* На телефоні чипси лежать поверх фото в лівому нижньому куті. */}
+      <div className="relative z-4 col-start-1 row-start-4 mb-10 ml-3 flex w-40 flex-col gap-2 self-end md:hidden">
+        <Chip compact>{t("chip.city")}</Chip>
+        <Chip compact>{t("chip.mode")}</Chip>
+        <Chip compact>{t("chip.remote")}</Chip>
       </div>
     </section>
   );

@@ -15,13 +15,17 @@ import * as ChipStories from "./Chip.stories";
 
 `children`: текст чипса. Чип займає всю ширину контейнера (`w-full`), тому ширину задає батько.
 
+`compact`: менший чип (висота 32 px, текст `text-tag`) (ширину задає батько, тому кілька чипсів поспіль мають однакову ширину). Використовується поверх фото на сторінці «Про мене» на телефоні.
+
 ## Варіанти і стани
 
-Один вигляд, станів немає: компонент не інтерактивний.
+Два розміри: звичайний і `compact`. Станів немає: компонент не інтерактивний.
+
+<Canvas of={ChipStories.Compact} />
 
 ## Токени
 
-`bg-surface/20` (напівпрозора заливка), `bg-accent` (крапка), `rounded-control`, `text-lead`, `shadow-glass`, `h-chip-height`, утиліта `edge-fade` (рамка, що зникає вправо).
+`bg-surface/20` (напівпрозора заливка), `bg-accent` (крапка), `rounded-control` (на телефоні `rounded-chip-small` 8 px, на планшеті `rounded-chip-tablet` 12 px), `text-lead`, `shadow-glass`, `h-chip-height`, утиліта `edge-fade` (рамка, що зникає вправо).
 
 ## Коли використовувати
 

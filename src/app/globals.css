@@ -22,6 +22,8 @@
   --radius-*: initial;
   --radius-control: 16px; /* кнопки, поля */
   --radius-card: 24px; /* картки */
+  --radius-chip-small: 8px; /* чипси на телефоні: менше заокруглення */
+  --radius-chip-tablet: 12px; /* чипси на планшеті */
 
   /* Розміри тексту: розмір + висота рядка + жирність + трекінг */
   --text-*: initial;

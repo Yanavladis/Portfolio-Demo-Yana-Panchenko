@@ -12,7 +12,10 @@ const meta = {
       </div>
     ),
   ],
-  argTypes: { children: { control: "text" } },
+  argTypes: {
+    children: { control: "text" },
+    compact: { control: "boolean" },
+  },
   args: { children: "Київ.Україна" },
 } satisfies Meta<typeof Chip>;
 
@@ -20,3 +23,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+/** Менший чип для розміщення поверх фото. */
+export const Compact: Story = { args: { compact: true } };
