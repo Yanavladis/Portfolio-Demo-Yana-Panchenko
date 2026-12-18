@@ -1,7 +1,7 @@
 import { collection, config, fields } from "@keystatic/core";
 
 /** Репозиторій, у який адмінка на живому сайті пише кейси (одразу в main, без гілок). */
-const GITHUB_REPO = {
+export const GITHUB_REPO = {
   owner: "Yanavladis",
   name: "Portfolio-Demo-Yana-Panchenko",
 } as const;
@@ -13,7 +13,7 @@ const GITHUB_REPO = {
  * - Локально з GitHub-режимом: `NEXT_PUBLIC_KEYSTATIC_GITHUB=1 npm run dev`.
  *   Потрібно один раз, щоб створити GitHub App з локальної адмінки.
  */
-const useGitHub =
+export const useGitHub =
   process.env.NODE_ENV === "production" ||
   process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
 
@@ -34,6 +34,9 @@ export default config({
       entryLayout: "content",
       columns: ["order", "draft"],
       format: { contentField: "content" },
+      // Кнопка «Preview» у формі кейсу відкриває його на сайті в режимі превʼю
+      // (чернетка й свіжі правки видно ще до нового деплою). Див. src/app/api/preview/route.ts.
+      previewUrl: "/api/preview?slug={slug}",
       // Порядок полів = порядок у формі: спершу те, що заповнюю для кожного кейсу,
       // потім картинки, наприкінці порядок і чернетка. Ключі полів не змінювати:
       // за ними сайт читає наявні кейси.

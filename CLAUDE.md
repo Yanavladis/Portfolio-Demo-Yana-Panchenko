@@ -57,7 +57,8 @@
 
 ## Кейси і CMS
 
-- CMS — Keystatic. Адмінка за адресою `/keystatic`, на весь екран, без шапки й футера сайту. Режим сховища (`keystatic.config.ts`): на живому сайті й у збірці — GitHub-режим (збереження комітами одразу в `main`), локально (`npm run dev`) — локальний режим. GitHub-режим локально: `NEXT_PUBLIC_KEYSTATIC_GITHUB=1 npm run dev` (потрібно, щоб створити GitHub App). Змінні `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` лежать лише в `.env.local` і у Vercel, у репозиторій не потрапляють.
+- CMS — Keystatic. Адмінка за адресою `/keystatic`, на весь екран, без шапки й футера сайту. Режим сховища (`keystatic.config.ts`): на живому сайті й у збірці — GitHub-режим (збереження комітами одразу в `main`), локально (`npm run dev`) — локальний режим. GitHub-режим локально: `NEXT_PUBLIC_KEYSTATIC_GITHUB=1 npm run dev` (потрібно, щоб створити GitHub App). Змінні `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` лежать лише в `.env` (його створює Keystatic) і у Vercel, у репозиторій не потрапляють. Нічого з цих значень не показуй і не відкривай `.env`.
+- Превʼю чернеток: кнопка превʼю в адмінці веде на `/api/preview`, далі `src/proxy.ts` підміняє сторінки на `/preview/...`, які читають кейси з GitHub (див. `docs/work.md`). Публічні сторінки лишаються статичними.
 - Конфіг і колекція кейсів `Work`: `keystatic.config.ts` у корені проєкту.
 - Кейси лежать у `src/content/work/{slug}/index.mdoc`. Це файли з полями угорі й текстом кейсу; вручну їх не правимо, лише через адмінку.
 - Картинки кейсів: `public/images/work/{slug}/`. Keystatic сам додає теку зі slug, тож у шляху в конфігу `{slug}` не пишемо. Обкладинка й картинки в тексті у форматі WebP, картинка для шерингу JPG або PNG.

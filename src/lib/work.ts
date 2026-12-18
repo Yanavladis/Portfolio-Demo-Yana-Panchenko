@@ -1,8 +1,9 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { createReader } from "@keystatic/core/reader";
+import { createGitHubReader } from "@keystatic/core/reader/github";
 import { imageSize } from "image-size";
-import keystaticConfig from "../../keystatic.config";
+import keystaticConfig, { GITHUB_REPO } from "../../keystatic.config";
 
 /** Читач кейсів: бере файли з `src/content/work/` у цьому проєкті. */
 export const reader = createReader(process.cwd(), keystaticConfig);
@@ -37,10 +38,11 @@ export async function getImage(src: string): Promise<WorkImage> {
   }
 }
 
-async function toSummary(
-  slug: string,
-  entry: Awaited<ReturnType<typeof reader.collections.work.readOrThrow>>,
-): Promise<WorkSummary> {
+type WorkEntry = Awaited<
+  ReturnType<typeof reader.collections.work.readOrThrow>
+>;
+
+async function toSummary(slug: string, entry: WorkEntry): Promise<WorkSummary> {
   return {
     slug,
     title: entry.title,
@@ -63,6 +65,10 @@ export async function getPublishedWorks(): Promise<WorkSummary[]> {
   const works = await Promise.all(
     published.map(({ slug, entry }) => toSummary(slug, entry)),
   );
+  return sortWorks(works);
+}
+
+function sortWorks(works: WorkSummary[]): WorkSummary[] {
   return works.sort(
     (a, b) => a.order - b.order || a.title.localeCompare(b.title),
   );
@@ -76,4 +82,51 @@ export async function getWorkSummary(
   const entry = await reader.collections.work.read(slug);
   if (!entry || entry.draft) return null;
   return toSummary(slug, entry);
+}
+
+/* ---------- Режим превʼю: чернетки й свіжі правки без нового деплою ---------- */
+
+/**
+ * Звідки читати кейси в режимі превʼю.
+ * - `github`: прямо з репозиторію (гілка main) з токеном входу в адмінку. Так видно правки, які ще не задеплоєні.
+ * - `local`: файли з теки проєкту (локальна адмінка на моєму комп'ютері).
+ */
+export type PreviewSource =
+  { kind: "local" } | { kind: "github"; token: string };
+
+/** Читач для превʼю. Без кешу: кожен запит бере актуальні файли. */
+function previewReader(
+  source: PreviewSource,
+): Pick<typeof reader, "collections"> {
+  if (source.kind === "local") return reader;
+  return createGitHubReader(keystaticConfig, {
+    repo: `${GITHUB_REPO.owner}/${GITHUB_REPO.name}`,
+    token: source.token,
+  });
+}
+
+/** Сирий запис кейсу для превʼю (разом із чернетками). Для нечитабельного slug повертає `null`. */
+export async function getPreviewEntry(slug: string, source: PreviewSource) {
+  return previewReader(source).collections.work.read(slug);
+}
+
+/** Усі кейси для превʼю, разом із чернетками, за порядком. */
+export async function getPreviewWorks(
+  source: PreviewSource,
+): Promise<WorkSummary[]> {
+  const all = await previewReader(source).collections.work.all();
+  const works = await Promise.all(
+    all.map(({ slug, entry }) => toSummary(slug, entry)),
+  );
+  return sortWorks(works);
+}
+
+/** Один кейс для превʼю: дані й ознака чернетки. Якщо запису немає, повертає `null`. */
+export async function getPreviewWork(
+  slug: string,
+  source: PreviewSource,
+): Promise<{ work: WorkSummary; isDraft: boolean } | null> {
+  const entry = await getPreviewEntry(slug, source);
+  if (!entry) return null;
+  return { work: await toSummary(slug, entry), isDraft: entry.draft };
 }

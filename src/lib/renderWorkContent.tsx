@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import type { ReactNode } from "react";
-import { getImage, reader, type WorkImage } from "./work";
+import { getPreviewSource } from "./preview";
+import { getImage, getPreviewEntry, reader, type WorkImage } from "./work";
 
 /** Збирає адреси всіх картинок тексту, щоб знати їхні справжні розміри до рендеру. */
 function collectImages(node: Node, found: Set<string>) {
@@ -49,6 +50,25 @@ export async function WorkContent({ slug }: { slug: string }) {
   "use cache";
   const entry = await reader.collections.work.read(slug);
   if (!entry || entry.draft) return null;
+  return renderEntry(entry);
+}
+
+/**
+ * Текст кейсу для превʼю: читає запис прямо з GitHub (або з теки проєкту локально),
+ * тож чернетки й нові правки видно без нового деплою. Не кешується.
+ */
+export async function PreviewWorkContent({ slug }: { slug: string }) {
+  const source = await getPreviewSource();
+  if (!source) return null;
+  const entry = await getPreviewEntry(slug, source);
+  if (!entry) return null;
+  return renderEntry(entry);
+}
+
+/** Запис кейсу, з якого беремо текст (його віддає будь-який читач Keystatic). */
+type ContentEntry = { content: () => Promise<{ node: Node }> };
+
+async function renderEntry(entry: ContentEntry) {
   const { node } = await entry.content();
   const srcs = new Set<string>();
   collectImages(node, srcs);
