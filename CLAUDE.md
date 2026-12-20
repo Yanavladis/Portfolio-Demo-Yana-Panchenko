@@ -9,6 +9,7 @@
 - Tailwind v4 (токени в `@theme`, файл `src/app/globals.css`)
 - Шрифт Montserrat через `next/font` (`src/app/fonts.ts`)
 - Storybook (`@storybook/nextjs-vite`): `npm run storybook`
+- Анімації: GSAP (`gsap`, `@gsap/react`, плагін ScrollTrigger), підключення в `src/lib/gsap.ts`
 
 ## Робота з Git
 
@@ -55,6 +56,16 @@
 - Секції сторінки лежать у `src/components/sections/`, це не компоненти системи: історій у Storybook вони не потребують.
 - Шапка і футер — лише в `src/app/(site)/layout.tsx`, сторінки їх не повторюють. Сайт і адмінка Keystatic мають окремі кореневі layout через route groups `(site)` і `(admin)`; нові сторінки сайту клади в `src/app/(site)/`. Якорі в навігації й футері пиши з `/` (`/#about`), щоб вони працювали з будь-якої сторінки.
 
+## Анімації
+
+Для всього руху на сайті (поява блоків, послідовна поява карток, скрол) використовуємо тільки GSAP. CSS-анімацій і інших бібліотек руху не додаємо. Правила, структура й заплановані ефекти: `docs/animations.md`. Офіційні скіли GSAP лежать у `.claude/skills/gsap-*`, читай їх перед написанням анімації.
+
+- GSAP імпортуємо лише з `src/lib/gsap.ts` (`import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap"`), не напряму з `gsap`.
+- Код анімацій живе в клієнтських компонентах (`"use client"`) і хуках у `src/lib/animations/`, не в серверних компонентах.
+- Кожна анімація запускається через `useGSAP` з `scope` (ref контейнера): очищення при виході зі сторінки робить хук.
+- Анімуємо лише `opacity` і `transform`. Блок у початковому стані не має ховатись назавжди: після повернення на сторінку він має бути видимий.
+- Зменшений рух (`prefers-reduced-motion`): через `gsap.matchMedia()`, без зсувів і масштабу.
+
 ## Кейси і CMS
 
 - CMS — Keystatic. Адмінка за адресою `/keystatic`, на весь екран, без шапки й футера сайту. Режим сховища (`keystatic.config.ts`): на живому сайті й у збірці — GitHub-режим (збереження комітами одразу в `main`), локально (`npm run dev`) — локальний режим. GitHub-режим локально: `NEXT_PUBLIC_KEYSTATIC_GITHUB=1 npm run dev` (потрібно, щоб створити GitHub App). Змінні `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` лежать лише в `.env` (його створює Keystatic) і у Vercel, у репозиторій не потрапляють. Нічого з цих значень не показуй і не відкривай `.env`.
@@ -83,6 +94,7 @@
 - Опис головної сторінки (секції, `id`, зміст, поведінка на ширинах): `docs/homepage.md`. Сторінку збирай за ним.
 - Шапка, футер і спільна обгортка сторінок (id, зміст, поведінка на ширинах): `docs/layout.md`.
 - Сторінка «Про мене» `/about` (секції, `id`, зміст, поведінка на ширинах): `docs/about.md`. Сторінку збирай за ним.
+- Анімації (GSAP): `docs/animations.md`.
 - Роботи `/work` і сторінка кейсу `/work/[slug]` (дані з Keystatic): `docs/work.md`.
 - Сторінка «Контакти» `/contact` (секції, `id`, зміст, поведінка на ширинах): `docs/contact.md`. Сторінку збирай за ним.
 - Storybook опубліковано разом із сайтом: `https://portfolio-demo-yana-panchenko.vercel.app/storybook/` (збірка в `public/storybook`, у git не потрапляє).
