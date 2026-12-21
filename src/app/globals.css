@@ -456,26 +456,27 @@ body {
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
+  [data-intro-root]:not([data-intro-done]) [data-intro] {
+    clip-path: inset(0% 0% 100% 0%);
+  }
   [data-intro-root]:not([data-intro-done]) [data-intro="title"],
   [data-intro-root]:not([data-intro-done]) [data-intro="media"] {
     opacity: 1;
   }
-  [data-intro-root]:not([data-intro-done]) [data-intro="media"] {
-    clip-path: inset(0% 0% 100% 0%);
+  [data-intro-root]:not([data-intro-done]) [data-intro="title"] {
+    clip-path: none;
   }
   [data-intro-root]:not([data-intro-done]) [data-word] {
     opacity: 0;
-    transform: translateY(130%);
+    transform: translateY(-50%);
   }
 }
-/* Маска слова: обрізає слово, що піднімається; відступ знизу не дає зрізати «хвости» літер. */
+/* Обгортка слова: рахує ширину слова. Нічого не обрізає: інакше з-під неї перший
+   визирає верхній край літери (галочка над «й»). */
 @utility word-mask {
   display: inline-block;
   width: max-content;
-  overflow: hidden;
   vertical-align: top;
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
 }
 /* Саме слово. Клас `inline-block` тут не годиться: у проєкті є токен `--spacing-block`,
    і Tailwind читає `inline-block` ще й як ширину (`inline-size`) у 60px. */

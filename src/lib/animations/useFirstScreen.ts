@@ -20,6 +20,25 @@ export const introRoot = { "data-intro-root": "" } as const;
 /** Увесь вихід не довший за цей час, секунд. */
 const MAX_DURATION = 1.5;
 
+/** Скільки максимум чекаємо картинки, мс: повільна мережа не має зависити анімацію. */
+const IMAGE_WAIT = 1500;
+
+/**
+ * Чекає, поки картинки першого екрана завантажаться й декодуються.
+ * Без цього фото починає розкриватись порожнім, а картинка «блимає» вже після завантаження.
+ */
+function imagesReady(root: HTMLElement): Promise<void> {
+  const imgs = Array.from(
+    root.querySelectorAll<HTMLImageElement>("img"),
+  ).filter((img) => !img.complete || img.naturalWidth === 0);
+  if (imgs.length === 0) return Promise.resolve();
+  const loaded = Promise.all(imgs.map((img) => img.decode().catch(() => {})));
+  const timeout = new Promise<void>((resolve) =>
+    setTimeout(resolve, IMAGE_WAIT),
+  );
+  return Promise.race([loaded.then(() => {}), timeout]);
+}
+
 const pick = (root: HTMLElement, role: string) =>
   Array.from(root.querySelectorAll<HTMLElement>(`[data-intro="${role}"]`));
 
@@ -70,54 +89,64 @@ export function useFirstScreen(scope: RefObject<HTMLElement | null>) {
         });
       };
 
+      // Анімації стартують на паузі й запускаються, коли фото вже завантажене.
+      const pending: gsap.core.Animation[] = [];
+      let cancelled = false;
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const tl = gsap.timeline({
+          paused: true,
           defaults: { ease: "power2.out" },
           onComplete: finish,
         });
-        const rise = {
+        pending.push(tl);
+        // Усе, крім заголовка, розкривається згори вниз і водночас проявляється,
+        // тож краї не різкі. Порядок: мітка, заголовок, текст, кнопки, чипси; фото паралельно.
+        // Стилі після кінця твіна не чистимо: інакше CSS «сховано» поверне елемент назад
+        // до кінця всієї анімації; усе чиститься разом у finish().
+        const hidden = { clipPath: "inset(0% 0% 100% 0%)", opacity: 0 };
+        const reveal = {
+          clipPath: "inset(0% 0% 0% 0%)",
           opacity: 1,
-          y: 0,
           duration: 0.6,
-          clearProps: "transform",
+          ease: "power1.inOut",
         };
-        const from = { opacity: 0, y: 16 };
 
         // Ролі, яких на сторінці немає, пропускаємо: GSAP не любить порожніх цілей.
-        if (tag.length) tl.fromTo(tag, from, rise, 0);
+        if (tag.length) tl.fromTo(tag, hidden, reveal, 0);
         if (words.length) {
           tl.fromTo(
             words,
-            // y: 0 обов'язково: інакше GSAP читає зсув із CSS (130%) як пікселі й слово не доїжджає на місце.
-            { yPercent: 130, y: 0, opacity: 0 },
+            // y: 0 обов'язково: інакше GSAP читає зсув із CSS (-50%) як пікселі й слово не доїжджає на місце.
+            { yPercent: -50, y: 0, opacity: 0 },
             {
               yPercent: 0,
               y: 0,
               opacity: 1,
-              duration: 0.8,
-              ease: "power3.out",
-              stagger: Math.min(0.08, 0.4 / words.length),
+              duration: 0.7,
+              ease: "power2.out",
+              stagger: Math.min(0.1, 0.4 / words.length),
             },
-            0.1,
+            0.25,
           );
         }
-        if (text.length) tl.fromTo(text, from, rise, 0.45);
-        if (cta.length) tl.fromTo(cta, from, rise, 0.6);
+        if (text.length) tl.fromTo(text, hidden, reveal, 0.55);
+        if (cta.length) tl.fromTo(cta, hidden, reveal, 0.65);
         if (extra.length) {
-          tl.fromTo(extra, from, { ...rise, stagger: 0.08 }, 0.65);
+          tl.fromTo(extra, hidden, { ...reveal, stagger: 0.1 }, 0.7);
         }
         if (media.length) {
           tl.fromTo(
             media,
-            { clipPath: "inset(0% 0% 100% 0%)" },
+            { clipPath: hidden.clipPath },
             {
-              clipPath: "inset(0% 0% 0% 0%)",
-              duration: 0.9,
-              ease: "power2.inOut",
+              ...reveal,
+              opacity: undefined,
+              duration: 1,
+              ease: "power1.inOut",
             },
-            0.4,
+            0.3,
           );
         }
 
@@ -126,21 +155,29 @@ export function useFirstScreen(scope: RefObject<HTMLElement | null>) {
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
         const faded = [...tag, ...title, ...text, ...cta, ...extra, ...media];
-        gsap.fromTo(
-          faded,
-          { opacity: 0 },
-          {
-            opacity: 1,
-            duration: 0.4,
-            ease: "power1.out",
-            stagger: 0.05,
-            onComplete: finish,
-          },
+        pending.push(
+          gsap.fromTo(
+            faded,
+            { opacity: 0 },
+            {
+              paused: true,
+              opacity: 1,
+              duration: 0.4,
+              ease: "power1.out",
+              stagger: 0.05,
+              onComplete: finish,
+            },
+          ),
         );
         // Слова не рухаються: їхній стан у CSS при зменшеному русі не сховано.
       });
 
+      void imagesReady(root).then(() => {
+        if (!cancelled) pending.forEach((animation) => animation.play());
+      });
+
       return () => {
+        cancelled = true;
         mm.revert();
         root.removeAttribute("data-intro-done");
         all.forEach((el) => {
