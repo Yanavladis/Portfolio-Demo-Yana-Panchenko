@@ -7,6 +7,7 @@ import { SocialLinks } from "../SocialLinks";
 import { useRef } from "react";
 import { useLanguage } from "../../i18n/LanguageProvider";
 import { Words } from "../../lib/animations/Words";
+import { useGradientFlow } from "../../lib/animations/useGradientFlow";
 import { introRoot, useFirstScreen } from "../../lib/animations/useFirstScreen";
 import portrait from "../../assets/portrait.webp";
 
@@ -67,16 +68,11 @@ function HeroDecor() {
   );
 }
 
-/** Градієнт заголовка задаємо словам (`Words`), а не рядку: так слова можна анімувати. */
-const gradWord =
-  "bg-linear-to-r from-accent to-ink bg-clip-text text-transparent";
-const gradWordMobile =
-  "max-xl:bg-linear-to-r max-xl:from-accent max-xl:to-ink max-xl:bg-clip-text max-xl:text-transparent";
-
 export function Hero() {
   const { t } = useLanguage();
   const ref = useRef<HTMLElement>(null);
   useFirstScreen(ref);
+  useGradientFlow(ref);
   return (
     <section
       ref={ref}
@@ -99,14 +95,14 @@ export function Hero() {
             data-intro="title"
             className="flex flex-col whitespace-nowrap text-heading font-extrabold uppercase max-md:text-heading/12 md:max-xl:text-title xl:text-display"
           >
-            <span className="max-xl:w-max">
-              <Words text={t("hero.t1")} gradient={gradWordMobile} />
+            <span className="w-max">
+              <Words text={t("hero.t1")} gradient />
             </span>
             <span className="w-max max-md:mt-2 md:max-xl:mt-4 xl:mt-4">
-              <Words text={t("hero.t2")} gradient={gradWord} />
+              <Words text={t("hero.t2")} gradient />
             </span>
             <span className="w-max">
-              <Words text={t("hero.t3")} gradient={gradWord} />
+              <Words text={t("hero.t3")} gradient />
             </span>
           </h1>
           <p

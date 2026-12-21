@@ -5,6 +5,7 @@ import { CaseCard } from "../CaseCard";
 import { useLanguage } from "../../i18n/LanguageProvider";
 import type { WorkSummary } from "../../lib/work";
 import { Words } from "../../lib/animations/Words";
+import { useGradientFlow } from "../../lib/animations/useGradientFlow";
 import { introRoot, useFirstScreen } from "../../lib/animations/useFirstScreen";
 
 /** Однакові поля й ширина секцій сторінки (як на «Про мене»). */
@@ -19,6 +20,7 @@ export function WorkList({ works }: { works: WorkSummary[] }) {
   const { t } = useLanguage();
   const ref = useRef<HTMLElement>(null);
   useFirstScreen(ref);
+  useGradientFlow(ref);
   return (
     <section
       ref={ref}
@@ -33,10 +35,7 @@ export function WorkList({ works }: { works: WorkSummary[] }) {
           data-intro="title"
           className="w-fit text-lead font-extrabold uppercase md:text-heading"
         >
-          <Words
-            text={t("workPage.title")}
-            gradient="bg-linear-to-r from-accent to-ink bg-clip-text text-transparent"
-          />
+          <Words text={t("workPage.title")} gradient />
         </h1>
         <p data-intro="text" className="text-body">
           {t("workPage.text")}

@@ -484,3 +484,9 @@ body {
   display: inline-block;
   width: max-content;
 }
+
+/* Зірочки за курсором (src/lib/animations/CursorTrail.tsx): м'яке сяйво, щоб білі зірочки було видно на світлому тлі. */
+@utility cursor-star {
+  filter: drop-shadow(0 0 2px var(--color-surface))
+    drop-shadow(0 0 5px var(--color-accent));
+}

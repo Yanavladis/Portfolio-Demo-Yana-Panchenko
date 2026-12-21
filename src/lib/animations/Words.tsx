@@ -11,13 +11,16 @@ import { Fragment } from "react";
  *
  * Не використовуємо SplitText: React сам змінює текст при перемиканні мови.
  */
+const GRADIENT =
+  "bg-linear-to-r from-accent via-ink to-accent bg-repeat-x bg-clip-text text-transparent";
+
 export function Words({
   text,
   gradient,
 }: {
   text: string;
-  /** Класи градієнта для кожного слова; без них слова мають колір заголовка. */
-  gradient?: string;
+  /** Фіолетовий градієнт на кожному слові; без нього слова мають колір заголовка. */
+  gradient?: boolean;
 }) {
   const words = text.split(" ").filter(Boolean);
   // Частка рядка, яку займає слово (за кількістю літер із пробілами між словами).
@@ -28,28 +31,29 @@ export function Words({
     const share = word.length / total;
     return {
       word,
-      backgroundSize: `${100 / share}% 100%`,
-      backgroundPosition: `${share < 1 ? (start / (1 - share)) * 100 : 0}% 0`,
+      // Плитка градієнта вдвічі ширша за рядок (світлий → темний → світлий), тому
+      // її можна безшовно зсувати: це робить `useGradientFlow` через `--flow`.
+      backgroundSize: `${200 / share}% 100%`,
+      backgroundPosition: `calc(${(start / (2 - share)) * 100}% - var(--flow, 0px)) 0`,
     };
   });
-  return (
-    <>
-      {parts.map(({ word, backgroundSize, backgroundPosition }, i) => (
-        <Fragment key={i}>
-          {i > 0 ? " " : null}
-          <span className="word-mask">
-            <span
-              data-word=""
-              className={gradient ? `word ${gradient}` : "word"}
-              style={
-                gradient ? { backgroundSize, backgroundPosition } : undefined
-              }
-            >
-              {word}
-            </span>
+  const content = parts.map(
+    ({ word, backgroundSize, backgroundPosition }, i) => (
+      <Fragment key={i}>
+        {i > 0 ? " " : null}
+        <span className="word-mask">
+          <span
+            data-word=""
+            className={gradient ? `word ${GRADIENT}` : "word"}
+            style={
+              gradient ? { backgroundSize, backgroundPosition } : undefined
+            }
+          >
+            {word}
           </span>
-        </Fragment>
-      ))}
-    </>
+        </span>
+      </Fragment>
+    ),
   );
+  return gradient ? <span data-flow-line="">{content}</span> : <>{content}</>;
 }

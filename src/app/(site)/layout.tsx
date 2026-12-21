@@ -5,6 +5,7 @@ import { PageFrame } from "../../components/PageFrame";
 import { Footer } from "../../components/sections/Footer";
 import { Nav } from "../../components/sections/Nav";
 import { LanguageProvider } from "../../i18n/LanguageProvider";
+import { CursorTrail } from "../../lib/animations/CursorTrail";
 import { SITE_NAME, SITE_URL, pageMetadata } from "../../lib/seo";
 
 // Спільні метадані сайту. `metadataBase` робить адреси картинок повними.
@@ -30,6 +31,7 @@ export default function RootLayout({
           <PageFrame header={<Nav />} footer={<Footer />}>
             {children}
           </PageFrame>
+          <CursorTrail />
         </LanguageProvider>
       </body>
     </html>

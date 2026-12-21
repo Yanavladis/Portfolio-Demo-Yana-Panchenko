@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "./Button";
 import type { Lang } from "../i18n/dictionary";
 import { Star } from "./Star";
+import { useSpinOnHover } from "../lib/animations/useSpinOnHover";
 
 // Контур фокусу для клавіатури (Tab), як у Button.
 const focusRing =
@@ -51,6 +52,8 @@ export function Header({
   logoHref = "#hero",
 }: HeaderProps) {
   const [open, setOpen] = useState(false);
+  const logoRef = useRef<HTMLAnchorElement>(null);
+  useSpinOnHover(logoRef);
 
   return (
     <header
@@ -60,6 +63,7 @@ export function Header({
     >
       <div className="flex flex-wrap items-center gap-3 max-md:gap-x-6 max-md:gap-y-4 md:max-xl:min-h-btn-tablet md:max-xl:gap-x-0 xl:h-btn-height xl:flex-nowrap xl:gap-0">
         <a
+          ref={logoRef}
           href={logoHref}
           aria-label={`${logoName} — ${logoRole}`}
           className={`mr-auto flex items-center gap-3 max-md:gap-2 ${focusRing}`}

@@ -5,6 +5,7 @@ import { Button } from "../Button";
 import { ContactForm } from "./ContactForm";
 import { useLanguage } from "../../i18n/LanguageProvider";
 import { Words } from "../../lib/animations/Words";
+import { useGradientFlow } from "../../lib/animations/useGradientFlow";
 import { introRoot, useFirstScreen } from "../../lib/animations/useFirstScreen";
 import {
   CONTACT_EMAIL,
@@ -65,6 +66,7 @@ function Intro() {
   const { t } = useLanguage();
   const ref = useRef<HTMLElement>(null);
   useFirstScreen(ref);
+  useGradientFlow(ref);
   return (
     <section
       ref={ref}
@@ -79,10 +81,7 @@ function Intro() {
           data-intro="title"
           className="w-fit text-heading font-extrabold uppercase md:text-title"
         >
-          <Words
-            text={t("contactPage.title")}
-            gradient="bg-linear-to-r from-accent to-ink bg-clip-text text-transparent"
-          />
+          <Words text={t("contactPage.title")} gradient />
         </h1>
         <p data-intro="text" className="text-lead max-md:text-body">
           {t("contactPage.lead")}
