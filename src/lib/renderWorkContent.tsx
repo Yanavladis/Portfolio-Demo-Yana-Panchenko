@@ -82,13 +82,22 @@ async function renderEntry(entry: ContentEntry) {
       <div className="flex flex-col gap-4">{children}</div>
     ),
     Paragraph: ({ children }: { children?: ReactNode }) => (
-      <p className="text-body">{children}</p>
+      <p data-reveal="fade" className="text-body">
+        {children}
+      </p>
     ),
     Heading: ({ level, children }: { level: number; children?: ReactNode }) =>
       level === 2 ? (
-        <h2 className="rule-b pb-3 pt-4 text-lead font-bold">{children}</h2>
+        <h2
+          data-reveal="line fade"
+          className="rule-b pb-3 pt-4 text-lead font-bold"
+        >
+          {children}
+        </h2>
       ) : (
-        <h3 className="pt-2 text-lead font-bold">{children}</h3>
+        <h3 data-reveal="fade" className="pt-2 text-lead font-bold">
+          {children}
+        </h3>
       ),
     List: ({
       ordered,
@@ -98,11 +107,17 @@ async function renderEntry(entry: ContentEntry) {
       children?: ReactNode;
     }) =>
       ordered ? (
-        <ol className="flex list-decimal flex-col gap-2 pl-6 text-body">
+        <ol
+          data-reveal="fade"
+          className="flex list-decimal flex-col gap-2 pl-6 text-body"
+        >
           {children}
         </ol>
       ) : (
-        <ul className="flex list-disc flex-col gap-2 pl-6 text-body">
+        <ul
+          data-reveal="fade"
+          className="flex list-disc flex-col gap-2 pl-6 text-body"
+        >
           {children}
         </ul>
       ),
@@ -131,6 +146,7 @@ async function renderEntry(entry: ContentEntry) {
             width={size.width}
             height={size.height}
             alt={alt ?? ""}
+            data-reveal="photo"
             sizes="(min-width: 1280px) 1430px, 100vw"
             className="h-auto w-full rounded-control"
           />

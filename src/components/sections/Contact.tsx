@@ -33,7 +33,7 @@ export function Contact() {
         className="relative z-3 mx-4 max-md:py-section md:max-xl:mx-tablet-margin md:max-xl:py-section xl:mx-auto xl:max-w-about xl:py-section"
       >
         <ContactForm />
-        <p className="mt-4 text-center text-body">
+        <p data-reveal="fade" className="mt-4 text-center text-body">
           <a
             href="/contact"
             className="block w-full py-2 font-bold text-balance underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"

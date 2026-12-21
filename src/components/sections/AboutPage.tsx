@@ -38,8 +38,12 @@ function Arrow() {
 /** Заголовок секції з градієнтною лінією внизу. */
 function SectionTitle({ id, children }: { id: string; children: string }) {
   return (
-    <h2 id={id} className="rule-b pb-3 text-lead font-bold max-md:text-label/5">
-      {children}
+    <h2
+      id={id}
+      data-reveal="words line"
+      className="rule-b pb-3 text-lead font-bold max-md:text-label/5"
+    >
+      <Words text={children} />
     </h2>
   );
 }
@@ -128,11 +132,14 @@ function Story() {
         <SectionTitle id="about-story-title">
           {t("aboutPage.story.title")}
         </SectionTitle>
-        <p className="text-body max-md:text-caption">
+        <p data-reveal="fade" className="text-body max-md:text-caption">
           {t("aboutPage.story.p1")}
         </p>
       </div>
-      <div className="edge-fade relative rounded-card bg-surface/60 p-6 md:p-8">
+      <div
+        data-reveal="fade"
+        className="edge-fade relative rounded-card bg-surface/60 p-6 md:p-8"
+      >
         <p className="text-lead max-md:text-body">{t("aboutPage.story.p2")}</p>
       </div>
     </section>
@@ -156,11 +163,16 @@ function Principles() {
       <SectionTitle id="about-principles-title">
         {t("aboutPage.principles.title")}
       </SectionTitle>
-      <ul className="grid grid-cols-1 gap-8 max-md:gap-6 xl:grid-cols-3 xl:gap-x-gutter">
+      <ul
+        data-reveal-group=""
+        className="grid grid-cols-1 gap-8 max-md:gap-6 xl:grid-cols-3 xl:gap-x-gutter"
+      >
         {items.map((item) => (
-          <li key={item.n} className="flex flex-col gap-3">
+          <li key={item.n} data-reveal="item" className="flex flex-col gap-3">
             <span className="text-lead font-bold text-ink-muted">{item.n}</span>
-            <h3 className="rule-b pb-2 text-label font-bold">{item.title}</h3>
+            <h3 data-reveal="line" className="rule-b pb-2 text-label font-bold">
+              {item.title}
+            </h3>
             <p className="text-caption">{item.text}</p>
           </li>
         ))}
@@ -187,9 +199,16 @@ function Facts() {
         <SectionTitle id="about-facts-title">
           {t("aboutPage.facts.title")}
         </SectionTitle>
-        <dl className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4 xl:gap-x-gutter">
+        <dl
+          data-reveal-group=""
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4 xl:gap-x-gutter"
+        >
           {facts.map((fact) => (
-            <div key={fact.label} className="flex flex-col gap-2">
+            <div
+              key={fact.label}
+              data-reveal="item"
+              className="flex flex-col gap-2"
+            >
               <dd className="order-1 text-heading max-md:text-lead">
                 {fact.value}
               </dd>
@@ -202,8 +221,11 @@ function Facts() {
             </div>
           ))}
         </dl>
-        <div className="rule-b" aria-hidden="true" />
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div data-reveal="line" className="rule-b" aria-hidden="true" />
+        <div
+          data-reveal="fade"
+          className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+        >
           <div className="flex flex-col gap-1">
             <span className="text-caption">{t("certificate.title")}</span>
             <span className="text-body font-bold">{t("certificate.text")}</span>
@@ -231,6 +253,7 @@ function Cta() {
     <section
       id="about-cta"
       aria-labelledby="about-cta-title"
+      data-reveal="fade"
       className={`${SECTION} edge-fade mb-8 flex flex-col items-center gap-4 rounded-card bg-accent p-8 text-center max-md:p-4`}
     >
       <h2 id="about-cta-title" className="text-lead font-bold md:text-heading">

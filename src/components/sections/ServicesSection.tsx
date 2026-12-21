@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Button } from "../Button";
+import { Words } from "../../lib/animations/Words";
 
 export type ServiceItem = {
   /** Назва послуги. */
@@ -77,9 +78,10 @@ function PartTitle({ id, children }: { id: string; children: string }) {
   return (
     <h2
       id={id}
+      data-reveal="words line"
       className="mb-6 rule-b pb-3 text-lead font-bold max-md:text-label/5 xl:mb-10"
     >
-      {children}
+      <Words text={children} />
     </h2>
   );
 }
@@ -108,9 +110,16 @@ export function ServicesSection({
       <div className="grid grid-cols-1 gap-10 xl:grid-cols-12 xl:items-stretch xl:gap-x-gutter">
         <div className="flex flex-col xl:col-span-6">
           <PartTitle id="services-title">{servicesTitle}</PartTitle>
-          <ul className="grid flex-1 grid-cols-1 gap-8 md:grid-cols-2 md:gap-x-gutter xl:content-between xl:gap-y-10">
+          <ul
+            data-reveal-group=""
+            className="grid flex-1 grid-cols-1 gap-8 md:grid-cols-2 md:gap-x-gutter xl:content-between xl:gap-y-10"
+          >
             {services.map((item) => (
-              <li key={item.title} className="flex items-start gap-4">
+              <li
+                key={item.title}
+                data-reveal="item"
+                className="flex items-start gap-4"
+              >
                 <span
                   aria-hidden="true"
                   className="size-service-icon shrink-0 text-ink-muted max-md:size-12"
@@ -129,10 +138,15 @@ export function ServicesSection({
           <PartTitle id="tools-title">{toolsTitle}</PartTitle>
           <ul
             aria-labelledby="tools-title"
+            data-reveal-group=""
             className="grid flex-1 grid-cols-2 content-between gap-x-4 gap-y-6 rounded-card bg-surface/45 p-4 md:p-8"
           >
             {tools.map((tool) => (
-              <li key={tool.name} className="flex min-w-0 items-center gap-3 max-md:gap-2">
+              <li
+                key={tool.name}
+                data-reveal="item"
+                className="flex min-w-0 items-center gap-3 max-md:gap-2"
+              >
                 <span
                   aria-hidden="true"
                   className="box-border flex size-12 shrink-0 items-center justify-center border-2 border-ink-muted text-ink-muted max-md:size-10"
@@ -145,7 +159,10 @@ export function ServicesSection({
               </li>
             ))}
           </ul>
-          <div className="mt-6 grid grid-cols-icon-text items-start gap-x-4 rounded-card bg-accent p-4 md:gap-x-6 md:p-8">
+          <div
+            data-reveal="fade"
+            className="mt-6 grid grid-cols-icon-text items-start gap-x-4 rounded-card bg-accent p-4 md:gap-x-6 md:p-8"
+          >
             <span
               aria-hidden="true"
               className="flex size-14 shrink-0 items-center justify-center rounded-control bg-ink text-surface md:row-span-3"

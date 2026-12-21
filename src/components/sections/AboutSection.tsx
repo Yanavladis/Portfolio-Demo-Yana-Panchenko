@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { StaticImageData } from "next/image";
 import { Button } from "../Button";
 import { Star } from "../Star";
+import { Words } from "../../lib/animations/Words";
 
 export type AboutStat = {
   /** Велике число, наприклад «8». */
@@ -59,20 +60,28 @@ export function AboutSection({
       aria-labelledby="about-title"
       className="relative z-3 mx-4 mt-sections rounded-card p-4 max-md:px-3 md:max-xl:mx-tablet-margin md:max-xl:px-card-pad md:max-xl:py-section xl:mx-auto xl:max-w-content xl:px-card-pad xl:py-section"
     >
-      <div className="mb-6 flex items-center justify-between gap-4 rule-b pb-3 xl:mb-about-stats">
+      <div
+        data-reveal="line"
+        className="mb-6 flex items-center justify-between gap-4 rule-b pb-3 xl:mb-about-stats"
+      >
         <h2
           id="about-title"
+          data-reveal="words"
           className="text-lead font-bold max-md:text-label/5"
         >
-          {title}
+          <Words text={title} />
         </h2>
         <Star className="size-8 shrink-0 max-md:size-6" />
       </div>
       <div className="xl:mx-auto xl:w-about">
-        <dl className="mb-8 grid grid-cols-2 gap-x-3 gap-y-4 max-md:mb-6 xl:mb-about-body xl:grid-cols-3 xl:gap-x-4">
+        <dl
+          data-reveal-group=""
+          className="mb-8 grid grid-cols-2 gap-x-3 gap-y-4 max-md:mb-6 xl:mb-about-body xl:grid-cols-3 xl:gap-x-4"
+        >
           {stats.map((stat, i) => (
             <div
               key={stat.label}
+              data-reveal="item"
               className={`flex items-start gap-2 ${i === 0 ? "max-xl:col-span-2" : ""}`}
             >
               <dd className="order-1 flex items-start gap-about-mark text-title max-md:text-heading xl:text-display">
@@ -92,22 +101,38 @@ export function AboutSection({
           <Image
             src={image}
             alt=""
+            data-reveal="photo"
             className="mx-auto h-auto w-full object-contain max-md:w-4/5 md:max-xl:w-3/5 xl:col-span-4 xl:h-full xl:min-h-0 xl:object-left"
           />
           <div className="flex flex-col gap-6 xl:col-span-4 xl:justify-between">
-            <p className="text-heading max-xl:text-center max-md:text-lead">
+            <p
+              data-reveal="fade"
+              className="text-heading max-xl:text-center max-md:text-lead"
+            >
               {name}
               <br />
               <span className="w-max bg-linear-to-r from-ink-muted to-ink bg-clip-text text-transparent">
                 {role}
               </span>
             </p>
-            <p className="text-lead max-md:text-label/5">{text}</p>
+            <p data-reveal="fade" className="text-lead max-md:text-label/5">
+              {text}
+            </p>
           </div>
-          <ul className="flex flex-col gap-6 max-md:gap-4 xl:col-span-4 xl:justify-between">
+          <ul
+            data-reveal-group=""
+            className="flex flex-col gap-6 max-md:gap-4 xl:col-span-4 xl:justify-between"
+          >
             {principles.map((item) => (
-              <li key={item.title} className="flex flex-col gap-2">
-                <h3 className="rule-b pb-2 text-label font-bold">
+              <li
+                key={item.title}
+                data-reveal="item"
+                className="flex flex-col gap-2"
+              >
+                <h3
+                  data-reveal="line"
+                  className="rule-b pb-2 text-label font-bold"
+                >
                   {item.title}
                 </h3>
                 <p className="text-caption max-md:text-micro">{item.text}</p>
@@ -115,7 +140,7 @@ export function AboutSection({
             ))}
           </ul>
         </div>
-        <div className="mt-8 flex">
+        <div data-reveal="fade" className="mt-8 flex">
           <Button
             href={moreHref}
             variant="secondary"

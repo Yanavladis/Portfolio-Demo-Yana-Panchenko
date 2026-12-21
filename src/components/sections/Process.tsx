@@ -90,7 +90,7 @@ export function Process() {
         onFocus={(e) => setPaused(e.target.matches(":focus-visible"))}
         onBlur={() => setPaused(false)}
       >
-        <div className="mb-6 rule-b pb-3 xl:mb-8">
+        <div data-reveal="line" className="mb-6 rule-b pb-3 xl:mb-8">
           <h2
             id="process-title"
             className="text-lead font-bold max-md:text-label/5"

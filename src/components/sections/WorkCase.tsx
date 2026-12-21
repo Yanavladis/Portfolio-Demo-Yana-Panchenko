@@ -103,13 +103,17 @@ export function WorkCase({
         >
           <h2
             id="case-others-title"
+            data-reveal="words line"
             className="rule-b pb-3 text-lead font-bold"
           >
-            {t("casePage.others")}
+            <Words text={t("casePage.others")} />
           </h2>
-          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <ul
+            data-reveal-group=""
+            className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"
+          >
             {others.map((other) => (
-              <li key={other.slug}>
+              <li key={other.slug} data-reveal="item">
                 <CaseCard
                   href={`/work/${other.slug}`}
                   image={other.cover}

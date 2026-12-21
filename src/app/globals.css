@@ -229,6 +229,9 @@ body {
       var(--color-ink) 50%,
       rgb(20 0 34 / 0)
     );
+    /* Лінія «малюється» зліва направо: --line від 0 до 1 (src/lib/animations/ScrollReveal.tsx). */
+    transform: scaleX(var(--line, 1));
+    transform-origin: left;
   }
 }
 
@@ -489,4 +492,53 @@ body {
 @utility cursor-star {
   filter: drop-shadow(0 0 2px var(--color-surface))
     drop-shadow(0 0 5px var(--color-accent));
+}
+
+/* ===== Поява при скролі (GSAP, src/lib/animations/ScrollReveal.tsx) =====
+   Мітки в розмітці: data-reveal="words | line | fade | photo | item" (можна кілька через пробіл),
+   data-reveal-group на списку: його item-и з'являються по черзі.
+   Стан «сховано» задаємо тут (щоб не блимало), доки на елементі немає data-revealed.
+   Страховка: якщо скрипт не запустився, через 6 с усе з'являється само.
+   При prefers-reduced-motion нічого не ховаємо. */
+@property --line {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@property --rv {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    --line: 1;
+    --rv: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-revealed]) {
+    animation: reveal-failsafe 0.01s 6s forwards;
+  }
+  [data-reveal~="fade"]:not([data-revealed]),
+  [data-reveal~="item"]:not([data-revealed]) {
+    opacity: 0;
+  }
+  [data-reveal~="photo"]:not([data-revealed]) {
+    opacity: 0;
+    clip-path: inset(0% 0% 100% 0%);
+  }
+  [data-reveal~="line"]:not([data-revealed]) {
+    --line: 0;
+  }
+  [data-reveal~="words"]:not([data-revealed]) {
+    --rv: 0;
+  }
+  [data-reveal~="words"]:not([data-revealed]) [data-word] {
+    opacity: var(--rv);
+    transform: translateY(calc((1 - var(--rv)) * -50%));
+  }
 }

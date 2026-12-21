@@ -113,21 +113,29 @@ export function ContactForm() {
   };
 
   return (
-    <div className="grid gap-3 rounded-card bg-surface p-3 shadow-process md:grid-cols-2">
+    <div
+      data-reveal="fade"
+      className="grid gap-3 rounded-card bg-surface p-3 shadow-process md:grid-cols-2"
+    >
       <Image
         src={lang === "en" ? photoEn : photoUk}
         alt=""
         sizes="(max-width: 767px) 100vw, (max-width: 1279px) 340px, 860px"
         draggable={false}
+        data-reveal="photo"
         className="h-72 w-full select-none rounded-card object-cover object-center md:h-full xl:h-contact-photo"
       />
 
       <form
+        data-reveal-group=""
         noValidate
         onSubmit={onSubmit}
         className="flex w-full flex-col justify-center gap-2 px-3 py-4 md:gap-4 md:px-6 md:py-6 xl:p-8"
       >
-        <div className="mb-2 flex flex-col items-center gap-2 text-center md:gap-4">
+        <div
+          data-reveal="item"
+          className="mb-2 flex flex-col items-center gap-2 text-center md:gap-4"
+        >
           <Star className="size-8 md:size-icon" />
           <h2
             id="contact-title"
@@ -157,7 +165,7 @@ export function ContactForm() {
           </div>
         )}
 
-        <div>
+        <div data-reveal="item">
           <label htmlFor={ids.name} className={labelClass}>
             {t("contact.name.label")}
           </label>
@@ -182,7 +190,7 @@ export function ContactForm() {
           )}
         </div>
 
-        <div>
+        <div data-reveal="item">
           <label htmlFor={ids.email} className={labelClass}>
             {t("contact.email.label")}
           </label>
@@ -207,7 +215,7 @@ export function ContactForm() {
           )}
         </div>
 
-        <div>
+        <div data-reveal="item">
           <label htmlFor={ids.message} className={labelClass}>
             {t("contact.message.label")}
           </label>
@@ -249,7 +257,7 @@ export function ContactForm() {
           />
         </div>
 
-        <div>
+        <div data-reveal="item">
           <Button
             type="submit"
             disabled={status === "sending"}
