@@ -436,3 +436,50 @@ body {
   font-size: 4.4cqw;
   line-height: 1.3;
 }
+
+/* ===== Перший екран: анімація появи (GSAP, src/lib/animations/useFirstScreen.ts) =====
+   Стан «сховано» задаємо тут, а не в JS: тоді екран не блимає до запуску анімації.
+   Коли анімація закінчилась, на секцію ставиться data-intro-done і «сховано» знімається.
+   Страховка: якщо скрипт не запустився, через 4 с усе з'являється само. */
+@keyframes intro-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}
+[data-intro-root]:not([data-intro-done]) [data-intro],
+[data-intro-root]:not([data-intro-done]) [data-word] {
+  animation: intro-failsafe 0.01s 4s forwards;
+}
+[data-intro-root]:not([data-intro-done]) [data-intro] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro-root]:not([data-intro-done]) [data-intro="title"],
+  [data-intro-root]:not([data-intro-done]) [data-intro="media"] {
+    opacity: 1;
+  }
+  [data-intro-root]:not([data-intro-done]) [data-intro="media"] {
+    clip-path: inset(0% 0% 100% 0%);
+  }
+  [data-intro-root]:not([data-intro-done]) [data-word] {
+    opacity: 0;
+    transform: translateY(130%);
+  }
+}
+/* Маска слова: обрізає слово, що піднімається; відступ знизу не дає зрізати «хвости» літер. */
+@utility word-mask {
+  display: inline-block;
+  width: max-content;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+/* Саме слово. Клас `inline-block` тут не годиться: у проєкті є токен `--spacing-block`,
+   і Tailwind читає `inline-block` ще й як ширину (`inline-size`) у 60px. */
+@utility word {
+  display: inline-block;
+  width: max-content;
+}

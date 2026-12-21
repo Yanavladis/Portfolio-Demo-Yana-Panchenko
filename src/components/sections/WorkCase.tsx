@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { CaseCard } from "../CaseCard";
 import { useLanguage } from "../../i18n/LanguageProvider";
 import type { WorkSummary } from "../../lib/work";
+import { Words } from "../../lib/animations/Words";
+import { introRoot, useFirstScreen } from "../../lib/animations/useFirstScreen";
 
 /** Однакові поля й ширина секцій сторінки (як на «Про мене»). */
 const SECTION =
@@ -26,26 +28,35 @@ export function WorkCase({
   children: ReactNode;
 }) {
   const { t } = useLanguage();
+  const ref = useRef<HTMLElement>(null);
+  useFirstScreen(ref);
   return (
     <>
       <article
+        ref={ref}
+        {...introRoot}
         id="case"
         aria-labelledby="case-title"
         className={`${SECTION} flex flex-col gap-6 xl:pt-hero-gap`}
       >
         <Link
           href="/work"
+          data-intro="tag"
           className="inline-flex w-fit items-center py-2 text-caption font-bold underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
         >
           ← {t("casePage.back")}
         </Link>
         <h1
           id="case-title"
+          data-intro="title"
           className="text-lead font-extrabold md:text-heading"
         >
-          {work.title}
+          <Words text={work.title} />
         </h1>
-        <dl className="flex flex-wrap items-center gap-x-6 gap-y-3 text-body">
+        <dl
+          data-intro="text"
+          className="flex flex-wrap items-center gap-x-6 gap-y-3 text-body"
+        >
           <div className="flex gap-2">
             <dt className="font-bold">{t("casePage.role")}:</dt>
             <dd>{work.role}</dd>
@@ -76,6 +87,7 @@ export function WorkCase({
           height={work.cover.height}
           alt={work.coverAlt}
           priority
+          data-intro="media"
           sizes="(min-width: 1280px) 1430px, 100vw"
           className="h-auto w-full rounded-card"
         />

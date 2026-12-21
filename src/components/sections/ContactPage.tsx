@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "../Button";
 import { ContactForm } from "./ContactForm";
 import { useLanguage } from "../../i18n/LanguageProvider";
+import { Words } from "../../lib/animations/Words";
+import { introRoot, useFirstScreen } from "../../lib/animations/useFirstScreen";
 import {
   CONTACT_EMAIL,
   TELEGRAM_NAME,
@@ -61,8 +63,12 @@ function CopyEmailButton() {
 /** Шапка сторінки: заголовок, пояснення і картка зі способами зв'язку. */
 function Intro() {
   const { t } = useLanguage();
+  const ref = useRef<HTMLElement>(null);
+  useFirstScreen(ref);
   return (
     <section
+      ref={ref}
+      {...introRoot}
       id="contact-intro"
       aria-labelledby="contact-intro-title"
       className={`${SECTION} grid grid-cols-1 items-start gap-8 xl:grid-cols-12 xl:gap-x-gutter xl:pt-hero-gap`}
@@ -70,14 +76,25 @@ function Intro() {
       <div className="flex flex-col gap-4 xl:col-span-6">
         <h1
           id="contact-intro-title"
-          className="w-fit bg-linear-to-r from-accent to-ink bg-clip-text text-heading font-extrabold uppercase text-transparent md:text-title"
+          data-intro="title"
+          className="w-fit text-heading font-extrabold uppercase md:text-title"
         >
-          {t("contactPage.title")}
+          <Words
+            text={t("contactPage.title")}
+            gradient="bg-linear-to-r from-accent to-ink bg-clip-text text-transparent"
+          />
         </h1>
-        <p className="text-lead max-md:text-body">{t("contactPage.lead")}</p>
-        <p className="text-body font-semibold">{t("contact.note")}</p>
+        <p data-intro="text" className="text-lead max-md:text-body">
+          {t("contactPage.lead")}
+        </p>
+        <p data-intro="text" className="text-body font-semibold">
+          {t("contact.note")}
+        </p>
       </div>
-      <div className="edge-fade relative rounded-card bg-surface p-6 max-md:p-4 md:p-8 xl:col-span-6">
+      <div
+        data-intro="extra"
+        className="edge-fade relative rounded-card bg-surface p-6 max-md:p-4 md:p-8 xl:col-span-6"
+      >
         <dl className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <dt className="text-caption text-ink-muted">
