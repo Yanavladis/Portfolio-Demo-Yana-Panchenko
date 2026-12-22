@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "./Button";
 
 // Одна історія на компонент: усі варіанти й стани перемикаються в панелі Controls.
-// Hover і focus справжні: наведіть мишу або пройдіть клавішею Tab.
+// Стани справжні (CSS-переходи Tailwind, 200 мс): наведіть мишу, затисніть кнопку або пройдіть клавішею Tab.
+// Hover: заливка й невеликий підйом. Pressed: стискання. Focus: контур одразу. Disabled: вимкнені стани й не реагує.
 // Опис і правила використання: Button.mdx (вкладка Docs).
 const meta = {
   title: "Components/Button",

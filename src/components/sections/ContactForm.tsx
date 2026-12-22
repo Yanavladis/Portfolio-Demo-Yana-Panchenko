@@ -23,6 +23,7 @@ const EMPTY: RequestFields = { name: "", email: "", message: "" };
 
 const fieldClass = [
   "w-full rounded-control border-2 border-transparent bg-accent/15 px-4 py-3 text-body text-ink",
+  "transition-button hover:bg-accent/25 focus-visible:-translate-y-0.5 focus-visible:shadow-cases",
   "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink",
   "aria-invalid:border-danger",
 ].join(" ");
@@ -178,7 +179,6 @@ export function ContactForm() {
             onChange={onChange("name")}
             aria-invalid={errors.name ? true : undefined}
             aria-describedby={describedBy("name")}
-            data-micro="field"
             className={fieldClass}
           />
           {errors.name && (
@@ -204,7 +204,6 @@ export function ContactForm() {
             onChange={onChange("email")}
             aria-invalid={errors.email ? true : undefined}
             aria-describedby={describedBy("email")}
-            data-micro="field"
             className={fieldClass}
           />
           {errors.email && (
@@ -229,7 +228,6 @@ export function ContactForm() {
             onChange={onChange("message")}
             aria-invalid={errors.message ? true : undefined}
             aria-describedby={describedBy("message")}
-            data-micro="field"
             className={fieldClass}
           />
           {errors.message ? (

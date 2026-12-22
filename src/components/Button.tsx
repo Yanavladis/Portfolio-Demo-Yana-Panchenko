@@ -10,22 +10,23 @@ import type {
 const base = [
   "inline-flex items-center justify-center whitespace-nowrap",
   "rounded-control font-semibold uppercase",
-  "transition-button duration-600 ease-out",
+  "transition-button",
+  "hover:-translate-y-0.5 active:translate-y-0 active:scale-95 active:duration-150",
   "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink",
-  "aria-disabled:pointer-events-none",
+  "aria-disabled:pointer-events-none aria-disabled:translate-y-0 aria-disabled:scale-100",
 ].join(" ");
 
 const variants = {
   primary: [
     "bg-ink text-surface",
     "hover:bg-accent hover:text-ink hover:inset-ring-1 hover:inset-ring-ink",
-    "active:bg-ink active:text-surface active:inset-ring-0 active:duration-0",
+    "active:bg-ink active:text-surface active:inset-ring-0",
     "aria-disabled:bg-ink/20 aria-disabled:text-ink/50 aria-disabled:inset-ring-0",
   ].join(" "),
   secondary: [
     "border-2 border-ink-muted bg-transparent text-ink",
     "hover:border-ink hover:bg-accent",
-    "active:bg-transparent active:duration-0",
+    "active:bg-transparent",
     "aria-disabled:border-ink/30 aria-disabled:bg-transparent aria-disabled:text-ink/50",
   ].join(" "),
   ghost: [
@@ -101,7 +102,6 @@ export function Button(props: ButtonProps) {
     return (
       <>
         <a
-          data-micro="press"
           className={classes}
           {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
           {...stateProps}
@@ -114,7 +114,7 @@ export function Button(props: ButtonProps) {
     rest as ButtonHTMLAttributes<HTMLButtonElement>;
   return (
     <>
-      <button type={type} data-micro="press" className={classes} {...buttonRest} {...stateProps} />
+      <button type={type} className={classes} {...buttonRest} {...stateProps} />
       {hint}
     </>
   );
