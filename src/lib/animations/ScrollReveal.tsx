@@ -136,15 +136,17 @@ export function ScrollReveal() {
             const items = [
               ...group.querySelectorAll<HTMLElement>("[data-reveal~='item']"),
             ].filter((el) => !el.hasAttribute("data-revealed"));
+            // Картки кейсів (`data-reveal-group="cards"`) виходять повільніше й помітніше по одній.
+            const cards = group.dataset.revealGroup === "cards";
             gsap.fromTo(
               items,
               { opacity: 0, y: FROM_Y },
               {
                 opacity: 1,
                 y: 0,
-                duration: 0.7,
+                duration: cards ? 0.8 : 0.7,
                 ease: "power2.out",
-                stagger: 0.12,
+                stagger: cards ? 0.25 : 0.12,
                 onComplete: () =>
                   items.forEach((el) => settle(el, "opacity,transform")),
               },

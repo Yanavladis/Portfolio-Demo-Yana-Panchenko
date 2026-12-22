@@ -37,6 +37,7 @@ export function Cases({ works }: { works: WorkSummary[] }) {
             alt={work.coverAlt}
             title={work.title}
             text={work.summary}
+            reveal
           />
         ))}
       </CaseList>

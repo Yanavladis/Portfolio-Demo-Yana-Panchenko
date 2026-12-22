@@ -46,7 +46,7 @@ export function WorkList({ works }: { works: WorkSummary[] }) {
       ) : (
         <ul
           aria-label={t("workPage.list")}
-          data-reveal-group=""
+          data-reveal-group="cards"
           className="edge-fade relative grid grid-cols-1 gap-6 rounded-card bg-linear-to-b from-surface/30 to-canvas/70 p-4 shadow-cases backdrop-blur-md md:grid-cols-2 md:p-6 xl:grid-cols-3"
         >
           {works.map((work) => (

@@ -19,6 +19,8 @@ export type CaseCardProps = {
   year?: number;
   /** Теги: платформа й індустрія. */
   tags?: string[];
+  /** Картка з'являється при скролі по черзі з сусідніми (потрібен `data-reveal-group` на списку). */
+  reveal?: boolean;
 };
 
 /**
@@ -34,12 +36,14 @@ export function CaseCard({
   role,
   year,
   tags,
+  reveal = false,
 }: CaseCardProps) {
   const meta = [role, year].filter(Boolean).join(" · ");
   return (
     <Link
       href={href}
       data-micro="card"
+      {...(reveal ? { "data-reveal": "item" } : {})}
       className="flex flex-col gap-card-pad text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
     >
       <div className="overflow-hidden rounded-control">

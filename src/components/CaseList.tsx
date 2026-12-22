@@ -197,6 +197,7 @@ export function CaseList({
         <div
           ref={listRef}
           onScroll={update}
+          data-reveal-group="cards"
           {...(scrollable
             ? { tabIndex: 0, role: "region", "aria-label": labels.list }
             : {})}
