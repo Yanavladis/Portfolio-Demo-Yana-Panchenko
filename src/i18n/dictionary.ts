@@ -19,8 +19,8 @@ export const dictionary = {
       "Проєктую зрозумілі інтерфейси для бізнесу, допомагаючи ефективно виділитися серед конкурентів.",
     "hero.works": "Дивитись роботи",
     "hero.discuss": "Обговорити проєкт",
-    "chip.city": "Київ.Україна",
-    "chip.mode": "Фріланс/ Найм",
+    "chip.city": "Київ, Україна",
+    "chip.mode": "Фріланс / Найм",
     "chip.remote": "Дистанційно",
     "cases.title": "Кейси",
     "case1.title": "Лендінг мерчу - для Фокстрот",
@@ -47,7 +47,7 @@ export const dictionary = {
     "about.name": "Яна Панченко",
     "about.role": "UX/UI Дизайнер",
     "about.text":
-      "Мій шлях у дизайні базується на унікальному фундаменті: 8 років власного бізнесу в ритейлі. Це дає мені глибоке розуміння комерційних цілей, болів підприємців, поведінки покупців та бізнес-процесів із середини.",
+      "Мій шлях у дизайні базується на унікальному фундаменті: 8 років власного бізнесу в ритейлі. Це дає мені глибоке розуміння комерційних цілей, болів підприємців, поведінки покупців та бізнес-процесів зсередини.",
     "about.stat1.value": "8",
     "about.stat1.label": "років власного бізнесу в ритейлі",
     "about.stat2.value": "5",
@@ -69,7 +69,7 @@ export const dictionary = {
       "Створення інтуїтивно зрозумілих, орієнтованих на користувача інтерфейсів, що залучають та приносять задоволення.",
     "services.s2.title": "Вебдизайн",
     "services.s2.text":
-      "Побудова масштабованих дизайн-систем, що забезпечують цілісність та ефективність.",
+      "Проєктування сучасних адаптивних сайтів та лендінгів, які конвертують відвідувачів у клієнтів.",
     "services.s3.title": "Брендинг",
     "services.s3.text":
       "Побудова візуальної айдентики, яка об'єднує, надихає та залишає незабутнє враження.",
@@ -78,10 +78,10 @@ export const dictionary = {
       "Створення плавної, осмисленої взаємодії, що покращує користувацький досвід.",
     "services.s5.title": "Дизайн-системи",
     "services.s5.text":
-      "Побудова візуальних дизайн-систем, що забезпечують цілісність та ефективність.",
+      "Створення єдиних наборів компонентів і стилів, що забезпечують цілісність та ефективність продукту.",
     "services.s6.title": "Прототипування",
     "services.s6.text":
-      "Перетворення ідей на інтерактивні прототипи для швидкої перевірки.",
+      "Перетворення ідей на інтерактивні прототипи для швидкої перевірки. Тестую сценарії на користувачах до розробки.",
     "tools.title": "Інструменти",
     "certificate.title": "Сертифікат",
     "certificate.text": "Курси UX/UI Дизайн від GoIT",
@@ -107,7 +107,7 @@ export const dictionary = {
     "process.s3.cap2": "референси",
     "process.s4.title": "Концепції",
     "process.s4.text":
-      "Розробляю декілька концепцій на вибір, щоб визначитись яка точно підійде.",
+      "Розробляю декілька концепцій на вибір, щоб визначитись, яка точно підійде.",
     "process.s4.cap1": "Розробляю",
     "process.s4.cap2": "концепції",
     "process.s5.title": "Доробляємо",
@@ -222,7 +222,7 @@ export const dictionary = {
       "I design clear interfaces for business, helping you stand out effectively from the competition.",
     "hero.works": "View works",
     "hero.discuss": "Discuss a project",
-    "chip.city": "Kyiv.Ukraine",
+    "chip.city": "Kyiv, Ukraine",
     "chip.mode": "Freelance / Hire",
     "chip.remote": "Remote",
     "cases.title": "Case studies",
@@ -272,7 +272,7 @@ export const dictionary = {
       "Creating intuitive, user-focused interfaces that engage and delight.",
     "services.s2.title": "Web design",
     "services.s2.text":
-      "Building scalable design systems that keep products consistent and efficient.",
+      "Designing modern responsive websites and landing pages that turn visitors into clients.",
     "services.s3.title": "Branding",
     "services.s3.text":
       "Building a visual identity that unites, inspires and leaves a lasting impression.",
@@ -281,10 +281,10 @@ export const dictionary = {
       "Creating smooth, meaningful interactions that improve the user experience.",
     "services.s5.title": "Design systems",
     "services.s5.text":
-      "Building visual design systems that ensure consistency and efficiency.",
+      "Creating unified sets of components and styles that keep a product consistent and efficient.",
     "services.s6.title": "Prototyping",
     "services.s6.text":
-      "Turning ideas into interactive prototypes for quick validation.",
+      "Turning ideas into interactive prototypes for quick validation. I test scenarios with users before development.",
     "tools.title": "Tools",
     "certificate.title": "Certificate",
     "certificate.text": "UX/UI Design courses by GoIT",

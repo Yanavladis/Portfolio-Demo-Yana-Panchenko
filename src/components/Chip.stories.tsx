@@ -16,7 +16,7 @@ const meta = {
     children: { control: "text" },
     compact: { control: "boolean" },
   },
-  args: { children: "Київ.Україна" },
+  args: { children: "Київ, Україна" },
 } satisfies Meta<typeof Chip>;
 
 export default meta;
