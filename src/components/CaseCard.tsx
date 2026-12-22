@@ -23,7 +23,7 @@ export type CaseCardProps = {
 
 /**
  * Картка кейсу: обкладинка, назва, роль і рік, теги та опис. Вся картка є посиланням.
- * При наведенні трохи піднімається.
+ * При наведенні й фокусі піднімається, обкладинка трохи збільшується (`Microinteractions`).
  */
 export function CaseCard({
   image,
@@ -39,13 +39,17 @@ export function CaseCard({
   return (
     <Link
       href={href}
-      className="flex flex-col gap-card-pad text-ink transition-transform hover:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
+      data-micro="card"
+      className="flex flex-col gap-card-pad text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
     >
-      <Image
-        src={image}
-        alt={alt}
-        className="aspect-cover w-full rounded-control object-cover"
-      />
+      <div className="overflow-hidden rounded-control">
+        <Image
+          src={image}
+          alt={alt}
+          data-micro-media=""
+          className="aspect-cover w-full object-cover"
+        />
+      </div>
       <div className="flex flex-col gap-2">
         <h3 className="min-h-card-title pr-8 text-lead font-bold md:max-xl:pr-menu">
           {title}

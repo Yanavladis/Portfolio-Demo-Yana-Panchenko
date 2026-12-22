@@ -109,6 +109,7 @@ export function SocialLinks({ links = defaultLinks }: SocialLinksProps) {
           <li key={network}>
             <a
               href={href}
+              data-micro="icon"
               aria-label={labels[network]}
               target="_blank"
               rel="noopener noreferrer"

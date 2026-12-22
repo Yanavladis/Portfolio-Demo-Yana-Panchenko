@@ -6,6 +6,7 @@ import { Footer } from "../../components/sections/Footer";
 import { Nav } from "../../components/sections/Nav";
 import { LanguageProvider } from "../../i18n/LanguageProvider";
 import { CursorTrail } from "../../lib/animations/CursorTrail";
+import { Microinteractions } from "../../lib/animations/Microinteractions";
 import { ScrollReveal } from "../../lib/animations/ScrollReveal";
 import { SITE_NAME, SITE_URL, pageMetadata } from "../../lib/seo";
 
@@ -34,6 +35,7 @@ export default function RootLayout({
           </PageFrame>
           <CursorTrail />
           <ScrollReveal />
+          <Microinteractions />
         </LanguageProvider>
       </body>
     </html>

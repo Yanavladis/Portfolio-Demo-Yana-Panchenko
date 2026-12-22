@@ -101,6 +101,7 @@ export function Button(props: ButtonProps) {
     return (
       <>
         <a
+          data-micro="press"
           className={classes}
           {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
           {...stateProps}
@@ -113,7 +114,7 @@ export function Button(props: ButtonProps) {
     rest as ButtonHTMLAttributes<HTMLButtonElement>;
   return (
     <>
-      <button type={type} className={classes} {...buttonRest} {...stateProps} />
+      <button type={type} data-micro="press" className={classes} {...buttonRest} {...stateProps} />
       {hint}
     </>
   );
