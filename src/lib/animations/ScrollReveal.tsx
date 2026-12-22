@@ -11,6 +11,8 @@ import { gsap, ScrollTrigger, useGSAP } from "../gsap";
  *  - `fade`: блок плавно з'являється;
  *  - `photo`: фото розкривається зверху вниз і трохи рухається за скролом;
  *  - `item` у списку з `data-reveal-group`: рядки/картки виходять по черзі.
+ * Зменшений рух (`prefers-reduced-motion: reduce`): усе лише проявляється на місці (opacity),
+ * без зсувів, розкриття, малювання ліній і руху за скролом.
  * Стан «сховано» задає CSS (globals.css), тут лише програємо появу. Кожен елемент
  * з'являється один раз і лишається видимим (`data-revealed`). Блоки «Кейси» і
  * «Процес» не мають міток і не чіпаються.
@@ -214,6 +216,68 @@ export function ScrollReveal() {
             }
           });
         };
+      });
+
+      mm.add("(prefers-reduced-motion: reduce)", (_ctx, contextSafe) => {
+        const main = document.querySelector("main");
+        if (!main) return;
+        let timer = 0;
+        const fade = contextSafe!((els: HTMLElement[]) => {
+          gsap.fromTo(
+            els,
+            { opacity: 0 },
+            {
+              opacity: 1,
+              duration: 0.6,
+              ease: "power1.out",
+              stagger: els.length > 1 ? 0.12 : 0,
+              onComplete: () => els.forEach((el) => settle(el, "opacity")),
+            },
+          );
+        }) as (els: HTMLElement[]) => void;
+        const setup = contextSafe!((targets: HTMLElement[]) => {
+          targets.forEach((el) => (el.style.animation = "none"));
+          const seen = new Set<HTMLElement>();
+          targets.forEach((el) => {
+            const group = tokensOf(el).has("item")
+              ? el.closest<HTMLElement>("[data-reveal-group]")
+              : null;
+            if (group) {
+              if (seen.has(group)) return;
+              seen.add(group);
+              const items = targets.filter((t) => group.contains(t));
+              ScrollTrigger.create({
+                trigger: group,
+                start: START,
+                once: true,
+                onEnter: () => fade(items),
+              });
+              return;
+            }
+            ScrollTrigger.create({
+              trigger: el,
+              start: START,
+              once: true,
+              onEnter: () => fade([el]),
+            });
+          });
+          void document.fonts?.ready.then(() => ScrollTrigger.refresh());
+        }) as (targets: HTMLElement[]) => void;
+        const begin = (tries: number) => {
+          const all = [
+            ...main.querySelectorAll<HTMLElement>(
+              "[data-reveal]:not([data-revealed])",
+            ),
+          ].filter(isVisible);
+          const ready = all.filter(isHydrated);
+          if (ready.length < all.length && tries < 40) {
+            timer = window.setTimeout(() => begin(tries + 1), 100);
+            return;
+          }
+          setup(ready);
+        };
+        begin(0);
+        return () => window.clearTimeout(timer);
       });
       return () => mm.revert();
     },

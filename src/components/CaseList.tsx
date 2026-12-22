@@ -100,7 +100,11 @@ export function CaseList({
         ? (items[1] as HTMLElement).offsetLeft -
           (items[0] as HTMLElement).offsetLeft
         : el.clientWidth;
-    el.scrollBy({ left: direction * step, behavior: "smooth" });
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({
+      left: direction * step,
+      behavior: calm ? "instant" : "smooth",
+    });
   };
 
   // Автогортання тільки нижче десктопа: пауза, поки на списку курсор, палець чи фокус,

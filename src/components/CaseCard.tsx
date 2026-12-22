@@ -46,12 +46,12 @@ export function CaseCard({
       className="group block text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
     >
       {/* Рух робить внутрішній блок: сама посилання лишається вільною для появи при скролі. */}
-      <div className="flex flex-col gap-card-pad transition-transform duration-300 ease-out group-hover:-translate-y-1 group-focus-visible:-translate-y-1 group-active:translate-y-0 group-active:scale-98 motion-reduce:transition-none motion-reduce:transform-none">
+      <div className="flex flex-col gap-card-pad transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-focus-visible:-translate-y-1 motion-safe:group-active:translate-y-0 motion-safe:group-active:scale-98 motion-reduce:transition-none motion-reduce:transform-none">
         <div className="overflow-hidden rounded-control">
           <Image
             src={image}
             alt={alt}
-            className="aspect-cover w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none motion-reduce:transform-none"
+            className="aspect-cover w-full object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105 motion-reduce:transition-none motion-reduce:transform-none"
           />
         </div>
         <div className="flex flex-col gap-2">

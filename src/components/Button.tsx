@@ -11,7 +11,7 @@ const base = [
   "inline-flex items-center justify-center whitespace-nowrap",
   "rounded-control font-semibold uppercase",
   "transition-button",
-  "hover:-translate-y-0.5 active:translate-y-0 active:scale-95 active:duration-150",
+  "motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-95 active:duration-150",
   "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink",
   "aria-disabled:pointer-events-none aria-disabled:translate-y-0 aria-disabled:scale-100",
 ].join(" ");

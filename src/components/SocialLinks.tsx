@@ -111,7 +111,7 @@ export function SocialLinks({ links = defaultLinks }: SocialLinksProps) {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="block size-icon p-3 text-ink max-md:size-8 max-md:p-0 transition-button hover:scale-115 hover:opacity-60 active:scale-90 active:duration-150 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
+              className="block size-icon p-3 text-ink max-md:size-8 max-md:p-0 transition-button motion-safe:hover:scale-115 hover:opacity-60 motion-safe:active:scale-90 active:duration-150 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
             >
               <span className="block size-full md:max-xl:scale-115">
                 <Icon network={network} />
