@@ -39,9 +39,9 @@ function settle(el: HTMLElement, props: string) {
 }
 
 function settleWords(el: HTMLElement) {
-  gsap.set(el.querySelectorAll("[data-word]"), {
-    clearProps: "opacity,transform",
-  });
+  const words = el.querySelectorAll("[data-word]");
+  if (!words.length) return;
+  gsap.set(words, { clearProps: "opacity,transform" });
 }
 
 export function ScrollReveal() {
@@ -140,6 +140,7 @@ export function ScrollReveal() {
             ].filter((el) => !el.hasAttribute("data-revealed"));
             // Картки кейсів (`data-reveal-group="cards"`) виходять повільніше й помітніше по одній.
             const cards = group.dataset.revealGroup === "cards";
+            if (!items.length) return;
             gsap.fromTo(
               items,
               { opacity: 0, y: FROM_Y },
