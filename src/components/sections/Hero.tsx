@@ -85,7 +85,7 @@ export function Hero() {
         src={portrait}
         alt="Яна Панченко — UX/UI дизайнер"
         priority
-        data-intro="media"
+        data-intro="fade"
         className="z-1 mx-auto mt-6 h-auto w-full max-w-lg max-md:absolute max-md:right-photo-mobile-right max-md:top-photo-mobile-top max-md:m-0 max-md:w-photo-mobile-width max-md:max-w-none md:max-xl:absolute md:max-xl:right-photo-tablet-right md:max-xl:top-photo-tablet-top md:max-xl:m-0 md:max-xl:w-photo-tablet-width md:max-xl:max-w-none xl:absolute xl:right-photo-right xl:top-photo-top xl:m-0 xl:h-photo-height xl:w-photo-width xl:max-w-none"
       />
 

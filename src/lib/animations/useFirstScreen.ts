@@ -12,6 +12,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
  *   cta     кнопки
  *   extra   чипси, соцмережі, картки поруч
  *   media   фото (розкривається згори вниз)
+ *   fade    фото, що просто проявляється з прозорості (opacity від 0 до 1)
  * Початковий стан «сховано» задає CSS (`globals.css`, блок «Перший екран»),
  * тому екран не блимає до запуску анімації.
  */
@@ -60,6 +61,7 @@ export function useFirstScreen(scope: RefObject<HTMLElement | null>) {
       const cta = pick(root, "cta");
       const extra = pick(root, "extra");
       const media = pick(root, "media");
+      const fade = pick(root, "fade");
       const words = Array.from(
         root.querySelectorAll<HTMLElement>("[data-word]"),
       );
@@ -70,6 +72,7 @@ export function useFirstScreen(scope: RefObject<HTMLElement | null>) {
         ...cta,
         ...extra,
         ...media,
+        ...fade,
         ...words,
       ];
       if (all.length === 0) return;
@@ -136,6 +139,14 @@ export function useFirstScreen(scope: RefObject<HTMLElement | null>) {
         if (extra.length) {
           tl.fromTo(extra, hidden, { ...reveal, stagger: 0.1 }, 0.7);
         }
+        if (fade.length) {
+          tl.fromTo(
+            fade,
+            { opacity: 0 },
+            { opacity: 1, duration: 1, ease: "power1.inOut" },
+            0.3,
+          );
+        }
         if (media.length) {
           tl.fromTo(
             media,
@@ -154,7 +165,15 @@ export function useFirstScreen(scope: RefObject<HTMLElement | null>) {
       });
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
-        const faded = [...tag, ...title, ...text, ...cta, ...extra, ...media];
+        const faded = [
+          ...tag,
+          ...title,
+          ...text,
+          ...cta,
+          ...extra,
+          ...media,
+          ...fade,
+        ];
         pending.push(
           gsap.fromTo(
             faded,

@@ -474,7 +474,8 @@ body {
   [data-intro-root]:not([data-intro-done]) [data-intro="media"] {
     opacity: 1;
   }
-  [data-intro-root]:not([data-intro-done]) [data-intro="title"] {
+  [data-intro-root]:not([data-intro-done]) [data-intro="title"],
+  [data-intro-root]:not([data-intro-done]) [data-intro="fade"] {
     clip-path: none;
   }
   [data-intro-root]:not([data-intro-done]) [data-word] {
