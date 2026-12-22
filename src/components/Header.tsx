@@ -57,6 +57,7 @@ export function Header({
 
   return (
     <header
+      data-site-header=""
       onKeyDown={(event) => {
         if (event.key === "Escape") setOpen(false);
       }}

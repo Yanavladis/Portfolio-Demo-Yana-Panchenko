@@ -551,3 +551,49 @@ body {
     transform: translateY(calc((1 - var(--rv)) * -50%));
   }
 }
+
+/* ===== Перехід між сторінками: легке перетікання (crossfade) =====
+   Посилання в шапці й футері відкривають сторінку заново, тому тут працює перехід між
+   документами: `@view-transition` (браузер сам робить crossfade старої й нової сторінки).
+   Переходи через `Link` (картки кейсів) робить React ViewTransition у src/app/(site)/layout.tsx.
+   Адмінка /keystatic цей файл не підключає, тому її перехід не зачіпає.
+   Старі браузери без підтримки просто відкривають сторінку як раніше.
+   При prefers-reduced-motion переходу немає. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(.page-fade),
+::view-transition-new(.page-fade) {
+  animation-duration: 300ms;
+  animation-timing-function: ease-in-out;
+}
+/* Шапка однакова на всіх сторінках, але маркер активного пункту зсуває підписи:
+   при crossfade вони б двоїлись. Тому шапка переходить окремо й без згасання. */
+[data-site-header] {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  animation-duration: 0s;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* Висота сторінок різна: рамку не «розтягуємо», лишається лише згасання й проявлення. */
+::view-transition-group(.page-fade) {
+  animation-duration: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

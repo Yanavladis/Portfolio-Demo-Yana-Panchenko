@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import { montserrat } from "../fonts";
 import "../globals.css";
 import { PageFrame } from "../../components/PageFrame";
@@ -30,7 +31,8 @@ export default function RootLayout({
       <body className="bg-canvas font-sans text-ink antialiased">
         <LanguageProvider>
           <PageFrame header={<Nav />} footer={<Footer />}>
-            {children}
+            {/* Перехід між сторінками: легке перетікання. Шапка й футер лишаються на місці. */}
+            <ViewTransition default="page-fade">{children}</ViewTransition>
           </PageFrame>
           <CursorTrail />
           <ScrollReveal />

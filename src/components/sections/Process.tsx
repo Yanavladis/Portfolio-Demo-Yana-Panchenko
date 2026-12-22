@@ -30,7 +30,7 @@ const STEPS = [
 const COUNT = STEPS.length;
 
 /** Через скільки мілісекунд картки самі переходять до наступної. */
-const AUTOPLAY_MS = 4500;
+const AUTOPLAY_MS = 3500;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
