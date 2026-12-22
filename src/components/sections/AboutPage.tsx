@@ -4,6 +4,14 @@ import Image from "next/image";
 import { useRef } from "react";
 import { Button } from "../Button";
 import { Chip } from "../Chip";
+import {
+  ChatGptIcon,
+  ClaudeIcon,
+  FigmaIcon,
+  GeminiIcon,
+  IllustratorIcon,
+  PhotoshopIcon,
+} from "./ToolIcons";
 import { useLanguage } from "../../i18n/LanguageProvider";
 import { Words } from "../../lib/animations/Words";
 import { useGradientFlow } from "../../lib/animations/useGradientFlow";
@@ -12,6 +20,15 @@ import aboutPhoto from "../../assets/about-photo-2.webp";
 
 const CERTIFICATE_URL =
   "https://docs.google.com/document/d/1qCOdJOiGG_Fs3zGsIclE8sX-hOJrafu_w2bOfwv2wuw/edit?usp=sharing";
+
+const TOOLS = [
+  { name: "Figma", Icon: FigmaIcon },
+  { name: "Adobe Photoshop", Icon: PhotoshopIcon },
+  { name: "Adobe Illustrator", Icon: IllustratorIcon },
+  { name: "Claude", Icon: ClaudeIcon },
+  { name: "Chat GPT", Icon: ChatGptIcon },
+  { name: "Gemini", Icon: GeminiIcon },
+];
 
 /** Однакові поля й ширина всіх секцій сторінки (як у секціях головної). */
 const SECTION =
@@ -181,6 +198,42 @@ function Principles() {
   );
 }
 
+/** «Інструменти»: шість програм, з якими я працюю. */
+function Tools() {
+  const { t } = useLanguage();
+  return (
+    <section
+      id="about-tools"
+      aria-labelledby="about-tools-title"
+      className={`${SECTION} flex flex-col gap-6`}
+    >
+      <SectionTitle id="about-tools-title">{t("tools.title")}</SectionTitle>
+      <ul
+        data-reveal-group=""
+        className="grid grid-cols-2 gap-x-4 gap-y-6 rounded-card bg-surface/45 p-4 md:grid-cols-3 md:p-8 xl:grid-cols-6"
+      >
+        {TOOLS.map(({ name, Icon }) => (
+          <li
+            key={name}
+            data-reveal="item"
+            className="flex min-w-0 items-center gap-3 max-md:gap-2"
+          >
+            <span
+              aria-hidden="true"
+              className="box-border flex size-12 shrink-0 items-center justify-center border-2 border-ink-muted text-ink-muted max-md:size-10"
+            >
+              <Icon className="size-full" />
+            </span>
+            <span className="min-w-0 text-body font-bold max-md:text-caption">
+              {name}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 /** «Коротко про мене»: чотири факти й сертифікат. */
 function Facts() {
   const { t } = useLanguage();
@@ -272,13 +325,14 @@ function Cta() {
   );
 }
 
-/** Сторінка «Про мене»: п'ять секцій одна під одною. Шапку й футер дає layout. */
+/** Сторінка «Про мене»: шість секцій одна під одною. Шапку й футер дає layout. */
 export function AboutPage() {
   return (
     <>
       <Intro />
       <Story />
       <Principles />
+      <Tools />
       <Facts />
       <Cta />
     </>
