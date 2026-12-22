@@ -102,14 +102,13 @@ export function SocialLinks({ links = defaultLinks }: SocialLinksProps) {
   return (
     <div className="relative">
       <ul
-        aria-label="Social"
+        aria-label="Соцмережі"
         className="flex items-center gap-2 p-2 pb-3 max-md:gap-3 max-md:pb-2 md:max-xl:pb-2"
       >
         {links.map(({ network, href }) => (
           <li key={network}>
             <a
               href={href}
-              aria-label={labels[network]}
               target="_blank"
               rel="noopener noreferrer"
               className="block size-icon p-3 text-ink max-md:size-8 max-md:p-0 transition-button hover:scale-115 hover:opacity-60 active:scale-90 active:duration-150 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
@@ -117,6 +116,7 @@ export function SocialLinks({ links = defaultLinks }: SocialLinksProps) {
               <span className="block size-full md:max-xl:scale-115">
                 <Icon network={network} />
               </span>
+              <span className="sr-only">{labels[network]}</span>
             </a>
           </li>
         ))}
