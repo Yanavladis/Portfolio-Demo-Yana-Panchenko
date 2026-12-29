@@ -254,25 +254,25 @@ function Facts() {
         </SectionTitle>
         <dl
           data-reveal-group=""
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4 xl:gap-x-gutter"
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-gutter md:gap-y-8"
         >
           {facts.map((fact) => (
             <div
               key={fact.label}
               data-reveal="item"
-              className="flex flex-col gap-2"
+              className="grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-1 md:gap-x-4"
             >
-              <dd className="order-1 flex items-start gap-about-mark text-heading max-md:text-lead">
+              <dd className="col-start-1 row-span-2 row-start-1 flex items-start gap-about-mark text-heading max-md:text-lead">
                 <span
                   aria-hidden="true"
                   className="mt-3 size-2.5 shrink-0 bg-ink-muted max-md:mt-2 max-md:size-2"
                 />
                 {fact.value}
               </dd>
-              <dt className="order-2 text-label font-bold uppercase">
+              <dt className="col-start-2 row-start-1 text-label font-bold uppercase max-md:pt-1 md:pt-2 xl:pt-3">
                 {fact.label}
               </dt>
-              <dd className="order-3 text-caption text-ink-muted">
+              <dd className="col-start-2 row-start-2 text-caption text-ink-muted">
                 {fact.text}
               </dd>
             </div>
