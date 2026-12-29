@@ -260,7 +260,7 @@ function Facts() {
             <div
               key={fact.label}
               data-reveal="item"
-              className="grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-2 md:gap-x-4"
+              className="grid grid-cols-[auto_1fr] content-start items-start gap-x-3 gap-y-2 md:gap-x-4"
             >
               <dd className="col-start-1 row-start-1 flex items-start gap-about-mark text-heading max-md:text-lead">
                 <span
