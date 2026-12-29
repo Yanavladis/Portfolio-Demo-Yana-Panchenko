@@ -172,7 +172,7 @@ export const dictionary = {
     "aboutPage.fact4.value": "2008",
     "aboutPage.fact4.label": "освіта",
     "aboutPage.fact4.text":
-      "Бакалавр, «Фінанси», Херсонський національний технічний університет",
+      "Бакалавр, «Фінанси», Херсонський національний технічний університет. Курси UX/UI Design від GoIT, 2025–2026",
     "aboutPage.cta.title": "Є проєкт чи ідея?",
     "aboutPage.cta.text": "Напишіть мені, і ми з'ясуємо, чим я можу допомогти",
     "aboutPage.cta.button": "Написати мені",
@@ -375,7 +375,7 @@ export const dictionary = {
     "aboutPage.fact4.value": "2008",
     "aboutPage.fact4.label": "education",
     "aboutPage.fact4.text":
-      "Bachelor's, Finance, Kherson National Technical University",
+      "Bachelor's, Finance, Kherson National Technical University. UX/UI Design courses from GoIT, 2025–2026",
     "aboutPage.cta.title": "Have a project or an idea?",
     "aboutPage.cta.text": "Write to me and we will find out how I can help",
     "aboutPage.cta.button": "Write to me",

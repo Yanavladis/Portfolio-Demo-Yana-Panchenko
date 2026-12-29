@@ -262,7 +262,11 @@ function Facts() {
               data-reveal="item"
               className="flex flex-col gap-2"
             >
-              <dd className="order-1 text-heading max-md:text-lead">
+              <dd className="order-1 flex items-start gap-about-mark text-heading max-md:text-lead">
+                <span
+                  aria-hidden="true"
+                  className="mt-3 size-2.5 shrink-0 bg-ink-muted max-md:mt-2 max-md:size-2"
+                />
                 {fact.value}
               </dd>
               <dt className="order-2 text-label font-bold uppercase">
